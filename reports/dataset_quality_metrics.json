@@ -1,0 +1,1193 @@
+{
+  "integrity": {
+    "raw_data_path": "data/raw/car_price_dataset.csv",
+    "file_size_bytes": 1401533,
+    "expected_sha256": "4208D2673CF4D9C8D3D6042DC8A1B97004671812441975F5879550059FBCE1AB",
+    "actual_sha256": "4208D2673CF4D9C8D3D6042DC8A1B97004671812441975F5879550059FBCE1AB",
+    "checksum_matches_task02": true
+  },
+  "structure": {
+    "rows": 9788,
+    "columns": 17,
+    "column_names": [
+      "Unnamed: 0",
+      "Brand",
+      "Model",
+      "YOM",
+      "Engine (cc)",
+      "Gear",
+      "Fuel Type",
+      "Millage(KM)",
+      "Town",
+      "Date",
+      "Leasing",
+      "Condition",
+      "AIR CONDITION",
+      "POWER STEERING",
+      "POWER MIRROR",
+      "POWER WINDOW",
+      "Price"
+    ],
+    "numeric_columns": [
+      "Unnamed: 0",
+      "YOM",
+      "Engine (cc)",
+      "Millage(KM)",
+      "Price"
+    ],
+    "categorical_or_text_columns": [
+      "Brand",
+      "Model",
+      "Gear",
+      "Fuel Type",
+      "Town",
+      "Date",
+      "Leasing",
+      "Condition",
+      "AIR CONDITION",
+      "POWER STEERING",
+      "POWER MIRROR",
+      "POWER WINDOW"
+    ],
+    "column_details": [
+      {
+        "name": "Unnamed: 0",
+        "inferred_dtype": "int64",
+        "expected_type": "index artifact (not a modeling feature)",
+        "role": "numeric",
+        "non_null_count": 9788,
+        "unique_count": 9788
+      },
+      {
+        "name": "Brand",
+        "inferred_dtype": "str",
+        "expected_type": "categorical (string)",
+        "role": "categorical_or_text",
+        "non_null_count": 9788,
+        "unique_count": 50
+      },
+      {
+        "name": "Model",
+        "inferred_dtype": "str",
+        "expected_type": "categorical (string)",
+        "role": "categorical_or_text",
+        "non_null_count": 9788,
+        "unique_count": 1555
+      },
+      {
+        "name": "YOM",
+        "inferred_dtype": "int64",
+        "expected_type": "numeric (integer year)",
+        "role": "numeric",
+        "non_null_count": 9788,
+        "unique_count": 62
+      },
+      {
+        "name": "Engine (cc)",
+        "inferred_dtype": "float64",
+        "expected_type": "numeric (float/int)",
+        "role": "numeric",
+        "non_null_count": 9788,
+        "unique_count": 278
+      },
+      {
+        "name": "Gear",
+        "inferred_dtype": "str",
+        "expected_type": "categorical (string)",
+        "role": "categorical_or_text",
+        "non_null_count": 9788,
+        "unique_count": 2
+      },
+      {
+        "name": "Fuel Type",
+        "inferred_dtype": "str",
+        "expected_type": "categorical (string)",
+        "role": "categorical_or_text",
+        "non_null_count": 9788,
+        "unique_count": 4
+      },
+      {
+        "name": "Millage(KM)",
+        "inferred_dtype": "float64",
+        "expected_type": "numeric (float/int)",
+        "role": "numeric",
+        "non_null_count": 9788,
+        "unique_count": 62
+      },
+      {
+        "name": "Town",
+        "inferred_dtype": "str",
+        "expected_type": "categorical (string)",
+        "role": "categorical_or_text",
+        "non_null_count": 9788,
+        "unique_count": 107
+      },
+      {
+        "name": "Date",
+        "inferred_dtype": "str",
+        "expected_type": "temporal (date)",
+        "role": "categorical_or_text",
+        "non_null_count": 9788,
+        "unique_count": 65
+      },
+      {
+        "name": "Leasing",
+        "inferred_dtype": "str",
+        "expected_type": "categorical (string)",
+        "role": "categorical_or_text",
+        "non_null_count": 9788,
+        "unique_count": 2
+      },
+      {
+        "name": "Condition",
+        "inferred_dtype": "str",
+        "expected_type": "categorical (string)",
+        "role": "categorical_or_text",
+        "non_null_count": 9788,
+        "unique_count": 2
+      },
+      {
+        "name": "AIR CONDITION",
+        "inferred_dtype": "str",
+        "expected_type": "binary categorical (string)",
+        "role": "categorical_or_text",
+        "non_null_count": 9788,
+        "unique_count": 2
+      },
+      {
+        "name": "POWER STEERING",
+        "inferred_dtype": "str",
+        "expected_type": "binary categorical (string)",
+        "role": "categorical_or_text",
+        "non_null_count": 9788,
+        "unique_count": 2
+      },
+      {
+        "name": "POWER MIRROR",
+        "inferred_dtype": "str",
+        "expected_type": "binary categorical (string)",
+        "role": "categorical_or_text",
+        "non_null_count": 9788,
+        "unique_count": 2
+      },
+      {
+        "name": "POWER WINDOW",
+        "inferred_dtype": "str",
+        "expected_type": "binary categorical (string)",
+        "role": "categorical_or_text",
+        "non_null_count": 9788,
+        "unique_count": 2
+      },
+      {
+        "name": "Price",
+        "inferred_dtype": "float64",
+        "expected_type": "numeric target (float)",
+        "role": "numeric",
+        "non_null_count": 9788,
+        "unique_count": 1697
+      }
+    ],
+    "potential_index_artifacts": [
+      {
+        "column": "Unnamed: 0",
+        "dtype": "int64",
+        "unique_count": 9788,
+        "is_exact_zero_based_sequence": false,
+        "min": 0,
+        "max": 9788
+      }
+    ],
+    "unexpected_columns": []
+  },
+  "missing_and_invalid": {
+    "total_null_cells": 0,
+    "total_empty_or_whitespace_cells": 0,
+    "total_placeholder_cells": 0,
+    "per_column": {
+      "Unnamed: 0": {
+        "null_count": 0,
+        "null_pct": 0.0,
+        "empty_or_whitespace_count": 0,
+        "placeholder_count": 0,
+        "placeholder_values_found": {}
+      },
+      "Brand": {
+        "null_count": 0,
+        "null_pct": 0.0,
+        "empty_or_whitespace_count": 0,
+        "placeholder_count": 0,
+        "placeholder_values_found": {}
+      },
+      "Model": {
+        "null_count": 0,
+        "null_pct": 0.0,
+        "empty_or_whitespace_count": 0,
+        "placeholder_count": 0,
+        "placeholder_values_found": {}
+      },
+      "YOM": {
+        "null_count": 0,
+        "null_pct": 0.0,
+        "empty_or_whitespace_count": 0,
+        "placeholder_count": 0,
+        "placeholder_values_found": {}
+      },
+      "Engine (cc)": {
+        "null_count": 0,
+        "null_pct": 0.0,
+        "empty_or_whitespace_count": 0,
+        "placeholder_count": 0,
+        "placeholder_values_found": {}
+      },
+      "Gear": {
+        "null_count": 0,
+        "null_pct": 0.0,
+        "empty_or_whitespace_count": 0,
+        "placeholder_count": 0,
+        "placeholder_values_found": {}
+      },
+      "Fuel Type": {
+        "null_count": 0,
+        "null_pct": 0.0,
+        "empty_or_whitespace_count": 0,
+        "placeholder_count": 0,
+        "placeholder_values_found": {}
+      },
+      "Millage(KM)": {
+        "null_count": 0,
+        "null_pct": 0.0,
+        "empty_or_whitespace_count": 0,
+        "placeholder_count": 0,
+        "placeholder_values_found": {}
+      },
+      "Town": {
+        "null_count": 0,
+        "null_pct": 0.0,
+        "empty_or_whitespace_count": 0,
+        "placeholder_count": 0,
+        "placeholder_values_found": {}
+      },
+      "Date": {
+        "null_count": 0,
+        "null_pct": 0.0,
+        "empty_or_whitespace_count": 0,
+        "placeholder_count": 0,
+        "placeholder_values_found": {}
+      },
+      "Leasing": {
+        "null_count": 0,
+        "null_pct": 0.0,
+        "empty_or_whitespace_count": 0,
+        "placeholder_count": 0,
+        "placeholder_values_found": {}
+      },
+      "Condition": {
+        "null_count": 0,
+        "null_pct": 0.0,
+        "empty_or_whitespace_count": 0,
+        "placeholder_count": 0,
+        "placeholder_values_found": {}
+      },
+      "AIR CONDITION": {
+        "null_count": 0,
+        "null_pct": 0.0,
+        "empty_or_whitespace_count": 0,
+        "placeholder_count": 0,
+        "placeholder_values_found": {}
+      },
+      "POWER STEERING": {
+        "null_count": 0,
+        "null_pct": 0.0,
+        "empty_or_whitespace_count": 0,
+        "placeholder_count": 0,
+        "placeholder_values_found": {}
+      },
+      "POWER MIRROR": {
+        "null_count": 0,
+        "null_pct": 0.0,
+        "empty_or_whitespace_count": 0,
+        "placeholder_count": 0,
+        "placeholder_values_found": {}
+      },
+      "POWER WINDOW": {
+        "null_count": 0,
+        "null_pct": 0.0,
+        "empty_or_whitespace_count": 0,
+        "placeholder_count": 0,
+        "placeholder_values_found": {}
+      },
+      "Price": {
+        "null_count": 0,
+        "null_pct": 0.0,
+        "empty_or_whitespace_count": 0,
+        "placeholder_count": 0,
+        "placeholder_values_found": {}
+      }
+    },
+    "numeric_invalid_string_counts": {
+      "Unnamed: 0": 0,
+      "YOM": 0,
+      "Engine (cc)": 0,
+      "Millage(KM)": 0,
+      "Price": 0
+    },
+    "zero_and_negative_counts": {
+      "Unnamed: 0": {
+        "zero_count": 1,
+        "negative_count": 0
+      },
+      "YOM": {
+        "zero_count": 0,
+        "negative_count": 0
+      },
+      "Engine (cc)": {
+        "zero_count": 0,
+        "negative_count": 0
+      },
+      "Millage(KM)": {
+        "zero_count": 0,
+        "negative_count": 0
+      },
+      "Price": {
+        "zero_count": 0,
+        "negative_count": 0
+      }
+    },
+    "suspicious_domain_checks": {
+      "yom": {
+        "min": 1956,
+        "max": 2024,
+        "below_1950_count": 0,
+        "below_1980_count": 75,
+        "above_2025_count": 0,
+        "above_2026_count": 0
+      },
+      "engine_cc": {
+        "min": 573.0,
+        "max": 4800.0,
+        "zero_count_total": 0,
+        "zero_count_electric": 0,
+        "zero_count_non_electric": 0,
+        "negative_count": 0,
+        "below_100_non_zero_count": 0,
+        "above_6000_count": 0,
+        "above_8000_count": 0
+      },
+      "mileage_km": {
+        "min": 11000.0,
+        "max": 759000.0,
+        "negative_count": 0,
+        "zero_count_total": 0,
+        "zero_count_used": 0,
+        "zero_count_new": 0,
+        "below_100_used_count": 0,
+        "above_500000_count": 75,
+        "above_1000000_count": 0
+      }
+    }
+  },
+  "duplicates": {
+    "exact_full_row_duplicates": {
+      "subset": [
+        "Unnamed: 0",
+        "Brand",
+        "Model",
+        "YOM",
+        "Engine (cc)",
+        "Gear",
+        "Fuel Type",
+        "Millage(KM)",
+        "Town",
+        "Date",
+        "Leasing",
+        "Condition",
+        "AIR CONDITION",
+        "POWER STEERING",
+        "POWER MIRROR",
+        "POWER WINDOW",
+        "Price"
+      ],
+      "available": true,
+      "extra_duplicate_rows": 0,
+      "total_rows_in_duplicate_groups": 0,
+      "duplicate_group_count": 0
+    },
+    "confirmed_duplicates_excluding_index": {
+      "subset": [
+        "Brand",
+        "Model",
+        "YOM",
+        "Engine (cc)",
+        "Gear",
+        "Fuel Type",
+        "Millage(KM)",
+        "Town",
+        "Date",
+        "Leasing",
+        "Condition",
+        "AIR CONDITION",
+        "POWER STEERING",
+        "POWER MIRROR",
+        "POWER WINDOW",
+        "Price"
+      ],
+      "available": true,
+      "extra_duplicate_rows": 18,
+      "total_rows_in_duplicate_groups": 36,
+      "duplicate_group_count": 18
+    },
+    "possible_duplicates_excluding_index_and_date": {
+      "subset": [
+        "Brand",
+        "Model",
+        "YOM",
+        "Engine (cc)",
+        "Gear",
+        "Fuel Type",
+        "Millage(KM)",
+        "Town",
+        "Leasing",
+        "Condition",
+        "AIR CONDITION",
+        "POWER STEERING",
+        "POWER MIRROR",
+        "POWER WINDOW",
+        "Price"
+      ],
+      "available": true,
+      "extra_duplicate_rows": 252,
+      "total_rows_in_duplicate_groups": 455,
+      "duplicate_group_count": 203
+    },
+    "possible_duplicates_core_vehicle_attributes": {
+      "subset": [
+        "Brand",
+        "Model",
+        "YOM",
+        "Engine (cc)",
+        "Gear",
+        "Fuel Type",
+        "Millage(KM)",
+        "Town",
+        "Condition"
+      ],
+      "available": true,
+      "extra_duplicate_rows": 1099,
+      "total_rows_in_duplicate_groups": 1837,
+      "duplicate_group_count": 738
+    }
+  },
+  "target_price": {
+    "available": true,
+    "dtype": "float64",
+    "non_null_count": 9788,
+    "missing_count": 0,
+    "invalid_non_numeric_count": 0,
+    "min": 2.65,
+    "max": 790.0,
+    "mean": 53.4643,
+    "median": 43.0,
+    "std": 43.625,
+    "skewness": 3.4596,
+    "percentiles": {
+      "p1": 6.2435,
+      "p5": 10.5,
+      "p10": 15.0,
+      "p25": 26.25,
+      "p50": 43.0,
+      "p75": 69.75,
+      "p90": 95.0,
+      "p95": 125.0,
+      "p99": 225.0
+    },
+    "iqr": 43.5,
+    "iqr_lower_fence": -39.0,
+    "iqr_upper_fence": 135.0,
+    "below_iqr_fence_count": 0,
+    "above_iqr_fence_count": 383,
+    "zero_count": 0,
+    "negative_count": 0,
+    "extreme_low_below_1_count": 0,
+    "extreme_low_below_5_count": 40,
+    "extreme_high_above_300_count": 46,
+    "extreme_high_above_500_count": 3,
+    "extreme_high_above_1000_count": 0,
+    "price_unit_verification": {
+      "status": "unverified",
+      "currency_conversion_performed": false,
+      "supporting_observation": "Observed Price values (e.g., median and quartiles around tens to low hundreds) are numerically consistent with Sri Lankan Rupees scaled in lakhs (100,000 LKR), where 100.0 would correspond to 10,000,000 LKR. However, neither the CSV header nor the available Kaggle dataset page screenshot explicitly states the unit.",
+      "required_confirmation": "Confirm the exact Price unit directly from the Kaggle publisher or cross-check original Ikman.lk / Riyasewana.com listings before presenting currency-converted figures in the final UI or report."
+    }
+  },
+  "condition_scope": {
+    "available": true,
+    "raw_value_counts": {
+      "USED": 9694,
+      "NEW": 94
+    },
+    "normalized_value_counts": {
+      "USED": 9694,
+      "NEW": 94
+    },
+    "leading_or_trailing_whitespace_count": 0,
+    "capitalization_inconsistency_detected": false,
+    "scope_scenarios": {
+      "all_records_unfiltered": 9788,
+      "used_only": 9694,
+      "used_and_reconditioned": 9694,
+      "excluding_new_and_brand_new": 9694
+    },
+    "recommendation": "Filter to Condition == 'USED' in Task 04 to align strictly with the project scope (Sri Lankan Used Vehicle Price Prediction), while documenting the exact count of excluded non-used records."
+  },
+  "temporal": {
+    "available": true,
+    "format_pattern_counts": {
+      "YYYY-MM-DD": 9788
+    },
+    "valid_parsed_count": 9788,
+    "missing_count": 0,
+    "invalid_unparseable_count": 0,
+    "ambiguous_format_count": 0,
+    "earliest_valid_date": "2024-12-03",
+    "latest_valid_date": "2025-02-05",
+    "date_span_days": 64,
+    "year_month_distribution": {
+      "2024-12": 2871,
+      "2025-01": 4485,
+      "2025-02": 2432
+    },
+    "yom_vs_listing_year": {
+      "yom_greater_than_listing_year_count": 0,
+      "yom_equal_to_listing_year_count": 3,
+      "yom_less_than_listing_year_count": 9785
+    },
+    "split_recommendation": "Use a deduplicated, group-aware and/or chronological split strategy in Task 05. Deduplicate confirmed duplicate rows first, and group potential relisted vehicles so the same listing never spans both train and test sets. If temporal drift across months is significant, evaluate a chronological holdout alongside grouped CV."
+  },
+  "features": {
+    "categorical": {
+      "Brand": {
+        "unique_count": 50,
+        "rare_categories_lt_10_count": 19,
+        "rare_categories_lt_1pct_count": 38,
+        "leading_or_trailing_whitespace_count": 0,
+        "case_or_whitespace_collision_count": 0,
+        "top_categories": [
+          {
+            "value": "TOYOTA",
+            "count": 3089,
+            "pct": 31.56
+          },
+          {
+            "value": "SUZUKI",
+            "count": 2473,
+            "pct": 25.27
+          },
+          {
+            "value": "NISSAN",
+            "count": 1248,
+            "pct": 12.75
+          },
+          {
+            "value": "HONDA",
+            "count": 681,
+            "pct": 6.96
+          },
+          {
+            "value": "MITSUBISHI",
+            "count": 284,
+            "pct": 2.9
+          },
+          {
+            "value": "PERODUA",
+            "count": 257,
+            "pct": 2.63
+          },
+          {
+            "value": "MICRO",
+            "count": 244,
+            "pct": 2.49
+          },
+          {
+            "value": "HYUNDAI",
+            "count": 189,
+            "pct": 1.93
+          },
+          {
+            "value": "MAZDA",
+            "count": 181,
+            "pct": 1.85
+          },
+          {
+            "value": "MERCEDES-BENZ",
+            "count": 168,
+            "pct": 1.72
+          }
+        ]
+      },
+      "Model": {
+        "unique_count": 1555,
+        "rare_categories_lt_10_count": 1378,
+        "rare_categories_lt_1pct_count": 1539,
+        "leading_or_trailing_whitespace_count": 0,
+        "case_or_whitespace_collision_count": 0,
+        "top_categories": [
+          {
+            "value": "ALTO",
+            "count": 392,
+            "pct": 4.0
+          },
+          {
+            "value": "VITZ",
+            "count": 366,
+            "pct": 3.74
+          },
+          {
+            "value": "WAGON R STINGRAY",
+            "count": 282,
+            "pct": 2.88
+          },
+          {
+            "value": "MARUTI",
+            "count": 229,
+            "pct": 2.34
+          },
+          {
+            "value": "WAGON R",
+            "count": 204,
+            "pct": 2.08
+          },
+          {
+            "value": "VIVA ELITE",
+            "count": 169,
+            "pct": 1.73
+          },
+          {
+            "value": "AQUA",
+            "count": 167,
+            "pct": 1.71
+          },
+          {
+            "value": "SWIFT",
+            "count": 158,
+            "pct": 1.61
+          },
+          {
+            "value": "AXIO",
+            "count": 148,
+            "pct": 1.51
+          },
+          {
+            "value": "FB15",
+            "count": 123,
+            "pct": 1.26
+          }
+        ]
+      },
+      "Gear": {
+        "unique_count": 2,
+        "rare_categories_lt_10_count": 0,
+        "rare_categories_lt_1pct_count": 0,
+        "leading_or_trailing_whitespace_count": 0,
+        "case_or_whitespace_collision_count": 0,
+        "top_categories": [
+          {
+            "value": "Automatic",
+            "count": 6305,
+            "pct": 64.42
+          },
+          {
+            "value": "Manual",
+            "count": 3483,
+            "pct": 35.58
+          }
+        ]
+      },
+      "Fuel Type": {
+        "unique_count": 4,
+        "rare_categories_lt_10_count": 0,
+        "rare_categories_lt_1pct_count": 1,
+        "leading_or_trailing_whitespace_count": 0,
+        "case_or_whitespace_collision_count": 0,
+        "top_categories": [
+          {
+            "value": "Petrol",
+            "count": 7866,
+            "pct": 80.36
+          },
+          {
+            "value": "Hybrid",
+            "count": 1239,
+            "pct": 12.66
+          },
+          {
+            "value": "Diesel",
+            "count": 614,
+            "pct": 6.27
+          },
+          {
+            "value": "Electric",
+            "count": 69,
+            "pct": 0.7
+          }
+        ]
+      },
+      "Town": {
+        "unique_count": 107,
+        "rare_categories_lt_10_count": 19,
+        "rare_categories_lt_1pct_count": 81,
+        "leading_or_trailing_whitespace_count": 0,
+        "case_or_whitespace_collision_count": 0,
+        "top_categories": [
+          {
+            "value": "Colombo",
+            "count": 1038,
+            "pct": 10.6
+          },
+          {
+            "value": "Gampaha",
+            "count": 657,
+            "pct": 6.71
+          },
+          {
+            "value": "Kurunegala",
+            "count": 646,
+            "pct": 6.6
+          },
+          {
+            "value": "Kandy",
+            "count": 637,
+            "pct": 6.51
+          },
+          {
+            "value": "Matara",
+            "count": 319,
+            "pct": 3.26
+          },
+          {
+            "value": "Malabe",
+            "count": 273,
+            "pct": 2.79
+          },
+          {
+            "value": "Galle",
+            "count": 253,
+            "pct": 2.58
+          },
+          {
+            "value": "Kadawatha",
+            "count": 235,
+            "pct": 2.4
+          },
+          {
+            "value": "Negombo",
+            "count": 228,
+            "pct": 2.33
+          },
+          {
+            "value": "Anuradapura",
+            "count": 213,
+            "pct": 2.18
+          }
+        ]
+      },
+      "Leasing": {
+        "unique_count": 2,
+        "rare_categories_lt_10_count": 0,
+        "rare_categories_lt_1pct_count": 0,
+        "leading_or_trailing_whitespace_count": 0,
+        "case_or_whitespace_collision_count": 0,
+        "top_categories": [
+          {
+            "value": "No Leasing",
+            "count": 9384,
+            "pct": 95.87
+          },
+          {
+            "value": "Ongoing Lease",
+            "count": 404,
+            "pct": 4.13
+          }
+        ]
+      },
+      "Condition": {
+        "unique_count": 2,
+        "rare_categories_lt_10_count": 0,
+        "rare_categories_lt_1pct_count": 1,
+        "leading_or_trailing_whitespace_count": 0,
+        "case_or_whitespace_collision_count": 0,
+        "top_categories": [
+          {
+            "value": "USED",
+            "count": 9694,
+            "pct": 99.04
+          },
+          {
+            "value": "NEW",
+            "count": 94,
+            "pct": 0.96
+          }
+        ]
+      },
+      "AIR CONDITION": {
+        "unique_count": 2,
+        "rare_categories_lt_10_count": 0,
+        "rare_categories_lt_1pct_count": 0,
+        "leading_or_trailing_whitespace_count": 0,
+        "case_or_whitespace_collision_count": 0,
+        "top_categories": [
+          {
+            "value": "Available",
+            "count": 9590,
+            "pct": 97.98
+          },
+          {
+            "value": "Not_Available",
+            "count": 198,
+            "pct": 2.02
+          }
+        ]
+      },
+      "POWER STEERING": {
+        "unique_count": 2,
+        "rare_categories_lt_10_count": 0,
+        "rare_categories_lt_1pct_count": 0,
+        "leading_or_trailing_whitespace_count": 0,
+        "case_or_whitespace_collision_count": 0,
+        "top_categories": [
+          {
+            "value": "Available",
+            "count": 8918,
+            "pct": 91.11
+          },
+          {
+            "value": "Not_Available",
+            "count": 870,
+            "pct": 8.89
+          }
+        ]
+      },
+      "POWER MIRROR": {
+        "unique_count": 2,
+        "rare_categories_lt_10_count": 0,
+        "rare_categories_lt_1pct_count": 0,
+        "leading_or_trailing_whitespace_count": 0,
+        "case_or_whitespace_collision_count": 0,
+        "top_categories": [
+          {
+            "value": "Available",
+            "count": 7281,
+            "pct": 74.39
+          },
+          {
+            "value": "Not_Available",
+            "count": 2507,
+            "pct": 25.61
+          }
+        ]
+      },
+      "POWER WINDOW": {
+        "unique_count": 2,
+        "rare_categories_lt_10_count": 0,
+        "rare_categories_lt_1pct_count": 0,
+        "leading_or_trailing_whitespace_count": 0,
+        "case_or_whitespace_collision_count": 0,
+        "top_categories": [
+          {
+            "value": "Available",
+            "count": 8003,
+            "pct": 81.76
+          },
+          {
+            "value": "Not_Available",
+            "count": 1785,
+            "pct": 18.24
+          }
+        ]
+      }
+    },
+    "brand_model_relationship": {
+      "unique_brands": 50,
+      "unique_models": 1555,
+      "unique_brand_model_pairs": 1572,
+      "models_associated_with_multiple_brands_count": 14,
+      "sample_shared_model_names": [
+        "6",
+        "AK12",
+        "AMERICAN WILLYS",
+        "B310",
+        "MARK 2",
+        "MINI",
+        "MINI COOPER",
+        "PROTON SAGA",
+        "SAGA",
+        "SPORT"
+      ]
+    },
+    "binary_equipment_features": {
+      "AIR CONDITION": {
+        "Available": 9590,
+        "Not_Available": 198
+      },
+      "POWER STEERING": {
+        "Available": 8918,
+        "Not_Available": 870
+      },
+      "POWER MIRROR": {
+        "Available": 7281,
+        "Not_Available": 2507
+      },
+      "POWER WINDOW": {
+        "Available": 8003,
+        "Not_Available": 1785
+      }
+    },
+    "leasing_feature": {
+      "value_counts": {
+        "No Leasing": 9384,
+        "Ongoing Lease": 404
+      },
+      "encoding_note": "Observed categorical labels describe whether a vehicle listing has an ongoing lease or no leasing attached, rather than a simple Yes/No flag."
+    },
+    "numerical": {
+      "YOM": {
+        "count": 9788,
+        "mean": 2006.7591,
+        "std": 9.8316,
+        "min": 1956.0,
+        "q1": 2001.0,
+        "median": 2009.0,
+        "q3": 2015.0,
+        "max": 2024.0,
+        "iqr": 14.0,
+        "iqr_lower_fence": 1980.0,
+        "iqr_upper_fence": 2036.0,
+        "below_iqr_fence_count": 75,
+        "above_iqr_fence_count": 0
+      },
+      "Engine (cc)": {
+        "count": 9788,
+        "mean": 1260.4424,
+        "std": 403.7691,
+        "min": 573.0,
+        "q1": 1000.0,
+        "median": 1300.0,
+        "q3": 1500.0,
+        "max": 4800.0,
+        "iqr": 500.0,
+        "iqr_lower_fence": 250.0,
+        "iqr_upper_fence": 2250.0,
+        "below_iqr_fence_count": 0,
+        "above_iqr_fence_count": 110
+      },
+      "Millage(KM)": {
+        "count": 9788,
+        "mean": 200649.9796,
+        "std": 108147.3149,
+        "min": 11000.0,
+        "q1": 110000.0,
+        "median": 176000.0,
+        "q3": 264000.0,
+        "max": 759000.0,
+        "iqr": 154000.0,
+        "iqr_lower_fence": -121000.0,
+        "iqr_upper_fence": 495000.0,
+        "below_iqr_fence_count": 0,
+        "above_iqr_fence_count": 75
+      },
+      "Price": {
+        "count": 9788,
+        "mean": 53.4643,
+        "std": 43.625,
+        "min": 2.65,
+        "q1": 26.25,
+        "median": 43.0,
+        "q3": 69.75,
+        "max": 790.0,
+        "iqr": 43.5,
+        "iqr_lower_fence": -39.0,
+        "iqr_upper_fence": 135.0,
+        "below_iqr_fence_count": 0,
+        "above_iqr_fence_count": 383
+      }
+    },
+    "yom_mileage_collinearity": {
+      "pearson_correlation": -1.0,
+      "exact_linear_formula_match_count": 9788,
+      "valid_pair_count": 9788,
+      "is_exact_deterministic_formula": true,
+      "formula_observed": "Millage(KM) == (2025 - YOM) * 11000"
+    }
+  },
+  "leakage_assessment": {
+    "risks": [
+      {
+        "category": "Exported Index Artifact (`Unnamed: 0`)",
+        "status": "Confirmed artifact \u2014 exclude from modeling",
+        "detail": "`Unnamed: 0` is an exported row index. If rows are ordered by Brand, Date, or Price, retaining it can leak row-ordering patterns into tree-based models."
+      },
+      {
+        "category": "Duplicate & Relisted Vehicles Across Splits",
+        "status": "Confirmed risk if not deduplicated/grouped before splitting",
+        "detail": "Detected 18 confirmed extra duplicate rows (excluding `Unnamed: 0`) and 1099 additional potential duplicate rows sharing core vehicle attributes. Random splitting without deduplication/grouping would leak identical vehicles across train and test sets."
+      },
+      {
+        "category": "Target-Derived Features",
+        "status": "No confirmed target-derived feature columns detected",
+        "detail": "None of the 15 vehicle/listing feature columns is mathematically derived from `Price`. Any target encoding or scaling in later tasks must be fit strictly inside training folds."
+      },
+      {
+        "category": "Leasing Status (`Leasing`)",
+        "status": "Potential risk \u2014 not confirmed without domain/data evidence",
+        "detail": "`Leasing` ('No Leasing' vs 'Ongoing Lease') reflects the seller's financing status on the vehicle rather than a direct calculation from `Price`. However, if ongoing-lease listings quote down-payment/hand-price instead of full vehicle price, it could distort the target distribution and must be verified in Task 04."
+      },
+      {
+        "category": "Prediction-Time Feature Availability (`Date`)",
+        "status": "Potential deployment mismatch \u2014 handle explicitly",
+        "detail": "`Date` reflects historical listing posting dates (2024-12-03 to 2025-02-05). Raw listing date should not be used directly as an uncalibrated user input for future predictions unless modeled carefully or excluded from user-facing inputs."
+      },
+      {
+        "category": "Temporal Leakage",
+        "status": "Potential risk \u2014 evaluate chronological split",
+        "detail": "Random splits mix earlier and later listing dates across train and test sets. If Sri Lankan vehicle listing prices shifted over the collection window, a chronological holdout should be evaluated alongside grouped cross-validation."
+      }
+    ],
+    "proposed_feature_table": [
+      {
+        "column": "Unnamed: 0",
+        "decision": "Exclude",
+        "reason": "Exported row index artifact; potential ordering leakage."
+      },
+      {
+        "column": "Brand",
+        "decision": "Include",
+        "reason": "Core vehicle attribute available at prediction time."
+      },
+      {
+        "column": "Model",
+        "decision": "Include",
+        "reason": "Core vehicle attribute; consider pairing/normalizing with Brand."
+      },
+      {
+        "column": "YOM",
+        "decision": "Include",
+        "reason": "Core age-related attribute; audit/handle any invalid years."
+      },
+      {
+        "column": "Engine (cc)",
+        "decision": "Include",
+        "reason": "Core technical specification; interpret 0 cc carefully for EVs."
+      },
+      {
+        "column": "Gear",
+        "decision": "Include",
+        "reason": "Core transmission attribute available at prediction time."
+      },
+      {
+        "column": "Fuel Type",
+        "decision": "Include",
+        "reason": "Core powertrain attribute available at prediction time."
+      },
+      {
+        "column": "Millage(KM)",
+        "decision": "Exclude (Redundant / Collinear)",
+        "reason": "Deterministic function of YOM ((2025 - YOM) * 11,000; r = -1.0) across all rows; adds no independent signal and causes exact multicollinearity in Linear Regression."
+      },
+      {
+        "column": "Town",
+        "decision": "Include (Review rare)",
+        "reason": "Location signal; rare towns may need grouping."
+      },
+      {
+        "column": "Date",
+        "decision": "Exclude from UI / Use for Split & Audit",
+        "reason": "Historical posting date; use for temporal validation/age calculation rather than raw future prediction input."
+      },
+      {
+        "column": "Leasing",
+        "decision": "Review before Inclusion",
+        "reason": "Verify in Task 04 whether 'Ongoing Lease' listings report full vehicle price or hand/down-payment price."
+      },
+      {
+        "column": "Condition",
+        "decision": "Use for Scope Filter",
+        "reason": "If Task 04 filters to 'USED' only, column becomes constant and is dropped from features."
+      },
+      {
+        "column": "AIR CONDITION",
+        "decision": "Include",
+        "reason": "Binary equipment feature available at prediction time."
+      },
+      {
+        "column": "POWER STEERING",
+        "decision": "Include",
+        "reason": "Binary equipment feature available at prediction time."
+      },
+      {
+        "column": "POWER MIRROR",
+        "decision": "Include",
+        "reason": "Binary equipment feature available at prediction time."
+      },
+      {
+        "column": "POWER WINDOW",
+        "decision": "Include",
+        "reason": "Binary equipment feature available at prediction time."
+      },
+      {
+        "column": "Price",
+        "decision": "Target Variable",
+        "reason": "Supervised regression target (listing price; unit unverified)."
+      }
+    ]
+  },
+  "task04_cleaning_plan": [
+    {
+      "issue": "Exported index column (`Unnamed: 0`)",
+      "affected_records": 9788,
+      "recommended_action": "Drop `Unnamed: 0` before modeling.",
+      "justification": "Confirmed exported row index artifact; not a vehicle attribute and poses row-ordering leakage risk.",
+      "confirmation_status": "Confirmed"
+    },
+    {
+      "issue": "Confirmed duplicate rows (excluding `Unnamed: 0`)",
+      "affected_records": 18,
+      "recommended_action": "Remove exact duplicate rows (keep first occurrence) before splitting.",
+      "justification": "Identical across all 16 non-index columns; retaining them inflates evaluation metrics via train/test leakage.",
+      "confirmation_status": "Confirmed"
+    },
+    {
+      "issue": "Possible duplicate / relisted vehicles sharing core attributes",
+      "affected_records": 1081,
+      "recommended_action": "Use group-aware splitting (or deduplicate after verifying whether records are relistings vs distinct vehicles).",
+      "justification": "Prevents the same vehicle listed on multiple dates or platforms from leaking across train and test folds.",
+      "confirmation_status": "Requires further evidence"
+    },
+    {
+      "issue": "Non-used vehicle records in `Condition` (e.g., `NEW`)",
+      "affected_records": 94,
+      "recommended_action": "Filter dataset to `Condition == 'USED'` (and drop constant `Condition` column) to match project scope.",
+      "justification": "Project objective is Sri Lankan *used* vehicle price prediction; new vehicles follow a distinct pricing distribution.",
+      "confirmation_status": "Confirmed (pending final scope sign-off)"
+    },
+    {
+      "issue": "Exact collinearity / synthetic derivation of `Millage(KM)` from `YOM`",
+      "affected_records": 9788,
+      "recommended_action": "Drop `Millage(KM)` before modeling (especially for Linear Regression) and document as a dataset limitation.",
+      "justification": "Every record satisfies `Millage(KM) = (2025 - YOM) * 11,000` (Pearson r = -1.0), proving mileage is not an independent odometer measurement and causes exact multicollinearity.",
+      "confirmation_status": "Confirmed"
+    },
+    {
+      "issue": "Unverified `Price` unit and extreme values",
+      "affected_records": 9788,
+      "recommended_action": "Keep `Price` in its original numeric scale until unit is confirmed; inspect extreme low/high values rather than blindly dropping all IQR outliers.",
+      "justification": "Avoids introducing unverified currency assumptions and preserves legitimate luxury vehicles in the Sri Lankan market.",
+      "confirmation_status": "Requires further evidence"
+    },
+    {
+      "issue": "`Ongoing Lease` listings in `Leasing` column",
+      "affected_records": 404,
+      "recommended_action": "Compare `Price` distributions of `Ongoing Lease` vs `No Leasing` in Task 04 to verify whether leased listings quote hand/down-payment prices.",
+      "justification": "If `Ongoing Lease` quotes partial down-payments rather than full vehicle prices, mixing them with full prices would corrupt regression targets.",
+      "confirmation_status": "Requires further evidence"
+    }
+  ]
+}

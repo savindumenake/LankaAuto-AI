@@ -15,10 +15,10 @@
 - **Publisher:** Prasad Nirmal (Kaggle)
 - **Source URL:** https://www.kaggle.com/datasets/prasadnirmal/srilankan-second-vehiclecar-price-dataset
 - **Original Marketplaces:** Ikman.lk and Riyasewana.com
-- **Verified Local File:** `data/raw/car_price_dataset.csv` (`9,788` rows × `17` columns, `1,401,533` bytes; excluded from Git)
-- **Target Variable:** `Price` (vehicle **listing price**, not confirmed transaction or selling price; unit verification pending Task 03)
+- **Verified Local File:** `data/raw/car_price_dataset.csv` (`9,788` rows × `17` columns, `1,401,533` bytes; listing dates `2024-12-03` to `2025-02-05`; excluded from Git)
+- **Target Variable:** `Price` (vehicle **listing price**, not confirmed transaction or selling price; range `2.65`–`790.0`, unit unverified)
 - **License & Governance Status:** Declared **MIT** on Kaggle (confirmed via project owner screenshot), while original marketplace redistribution permissions remain **unverified**. Raw and unverified processed datasets are excluded from Git tracking.
-- **Documentation:** See `data/DATA_CARD.md`, `data/SOURCES.md`, `data/LICENSE_NOTICE.md`, `data/dataset_metadata.json`, and `reports/dataset_acquisition.md`.
+- **Documentation:** See `data/DATA_CARD.md`, `data/SOURCES.md`, `data/LICENSE_NOTICE.md`, `data/dataset_metadata.json`, `reports/dataset_acquisition.md`, and `reports/dataset_quality_audit.md`.
 
 ## Proposed Technology Stack
 
@@ -47,10 +47,14 @@ LankaAuto-AI/
 ├── models/                      # Serialized model artifacts (excluded from Git by default)
 ├── notebooks/                   # Exploratory data analysis and experimentation notebooks
 ├── reports/
-│   ├── figures/                 # Generated charts and report figures
-│   └── dataset_acquisition.md   # Task 02 acquisition and verification report
-├── src/                 # Modular Python source code
-├── tests/               # Automated unit and integration tests
+│   ├── figures/                       # Generated charts and report figures
+│   ├── dataset_acquisition.md         # Task 02 acquisition and verification report
+│   ├── dataset_quality_audit.md       # Task 03 human-readable quality audit report
+│   └── dataset_quality_metrics.json   # Task 03 machine-readable audit metrics
+├── src/
+│   └── data_audit.py                  # Reproducible Task 03 dataset quality audit
+├── tests/
+│   └── test_data_audit.py             # Unit tests for dataset quality audit
 ├── app.py               # Streamlit application entry point
 ├── PROJECT_STATUS.md    # Incremental task progress and validation log
 ├── README.md            # Project documentation
@@ -90,7 +94,14 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-### 4. Run the Streamlit Application
+### 4. Run the Reproducible Dataset Quality Audit & Tests
+
+```powershell
+python -m src.data_audit
+pytest -v
+```
+
+### 5. Run the Streamlit Application
 
 ```powershell
 streamlit run app.py
@@ -98,7 +109,8 @@ streamlit run app.py
 
 ## Current Limitations
 
-- **Development Stage:** Tasks 01 and 02 are complete (environment setup, dataset acquisition, and license documentation). Data quality auditing, preprocessing, and modeling have not started.
-- **Dataset & Licensing:** `data/raw/car_price_dataset.csv` is acquired locally and verified with `pandas`, with a declared MIT license on Kaggle. However, upstream redistribution permissions from Ikman.lk and Riyasewana.com have not been independently verified, so raw and unverified processed datasets remain excluded from Git.
-- **Unresolved Data Questions:** Exact `Price` units/scaling and vehicle `Condition` scope (`USED`, `NEW`, or Reconditioned) require formal auditing in Task 03.
+- **Development Stage:** Tasks 01–03 are complete (environment setup, dataset acquisition/license documentation, and dataset quality audit). Data cleaning, preprocessing, and modeling have not started.
+- **Historical Snapshot Only:** The verified listing dates span `2024-12-03` to `2025-02-05` (`64` days) and do not represent current market data.
+- **Synthetic Mileage Artifact:** `Millage(KM)` is an exact deterministic function of `YOM` (`(2025 - YOM) * 11,000`, `r = -1.0`) across all `9,788` rows and must be excluded from modeling.
+- **Dataset & Licensing:** Upstream redistribution permissions from Ikman.lk and Riyasewana.com remain unverified, so raw and unverified processed datasets stay excluded from Git. `Price` units remain unverified.
 - **No Trained Models:** Neither the Linear Regression baseline nor the CatBoost Regressor has been trained yet. `app.py` currently displays an honest initial status page without generating predictions.

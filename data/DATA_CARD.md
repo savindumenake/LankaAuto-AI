@@ -27,11 +27,11 @@ The table below reflects the exact original column names, pandas-inferred data t
 | 5 | `Engine (cc)` | `float64` | Engine capacity in cubic centimeters (cc). | `990.0`, `1000.0`, `1500.0`, `1750.0`, `999.0` |
 | 6 | `Gear` | `str` | Transmission type. | `'Automatic'`, `'Manual'` |
 | 7 | `Fuel Type` | `str` | Fuel or powertrain category. | `'Petrol'`, `'Diesel'`, `'Hybrid'`, `'Electric'` |
-| 8 | `Millage(KM)` | `float64` | Vehicle odometer reading in kilometers (original column spelling retained). | `99000.0`, `88000.0`, `77000.0`, `110000.0`, `264000.0` |
+| 8 | `Millage(KM)` | `float64` | **Audit finding (Task 03):** Exact deterministic function `(2025 - YOM) * 11,000` (`r = -1.0`) across all `9,788` rows rather than independent odometer readings. | `99000.0`, `88000.0`, `77000.0`, `110000.0`, `264000.0` |
 | 9 | `Town` | `str` | Sri Lankan town or city listed for the vehicle. | `'Gampaha'`, `'Colombo'`, `'Dehiwala-Mount-Lavinia'`, `'Negombo'`, `'Matara'` |
 | 10 | `Date` | `str` | Date the listing was posted on the marketplace (ISO-like date strings observed). | `'2025-02-05'`, `'2025-01-14'`, `'2025-01-23'`, `'2024-12-21'` |
 | 11 | `Leasing` | `str` | Leasing status associated with the listing (note: Kaggle description mentions Yes/No, whereas CSV contains descriptive labels). | `'No Leasing'`, `'Ongoing Lease'` |
-| 12 | `Condition` | `str` | Stated vehicle condition. Kaggle description mentions Used, Reconditioned, Brand New; sample values include `'USED'` and `'NEW'`. | `'USED'`, `'NEW'` |
+| 12 | `Condition` | `str` | Stated vehicle condition. Audit confirmed only `'USED'` (`9,694`) and `'NEW'` (`94`); no `'Reconditioned'` records present. | `'USED'`, `'NEW'` |
 | 13 | `AIR CONDITION` | `str` | Availability of air conditioning. | `'Available'`, `'Not_Available'` |
 | 14 | `POWER STEERING` | `str` | Availability of power steering. | `'Available'`, `'Not_Available'` |
 | 15 | `POWER MIRROR` | `str` | Availability of power mirrors. | `'Available'`, `'Not_Available'` |
@@ -58,17 +58,18 @@ The table below reflects the exact original column names, pandas-inferred data t
 ## 5. Known Limitations
 
 1. **Listing Prices vs. Transaction Prices:** `Price` reflects seller-posted asking prices rather than verified sale prices, which may include negotiation margins, negotiable placeholders, or listing errors.
-2. **Unverified Price Unit / Scale:** Sample `Price` values (e.g., `97.0`, `98.5`, `100.0`, `107.0`) are small floating-point numbers rather than full Sri Lankan Rupee (LKR) amounts. The exact unit/scaling factor has not yet been confirmed and must not be assumed without evidence.
-3. **Prior Undocumented Preprocessing:** The Kaggle description states the data was preprocessed for consistency, and the file includes an `Unnamed: 0` column, but the exact scraping and preprocessing scripts are not provided.
-4. **Mixed Vehicle Conditions:** The dataset may contain `USED`, `NEW`, or other condition categories (the Kaggle page references Used, Reconditioned, and Brand New).
-5. **Unverified Upstream Rights:** Raw and unverified processed datasets cannot be committed to Git or redistributed publicly until upstream permissions are resolved.
+2. **Unverified Price Unit / Scale:** `Price` ranges from `2.65` to `790.0` (median `43.0`, IQR `26.25`–`69.75`). While numerically consistent with LKR lakhs (`100,000 LKR`), the exact unit has not been confirmed by the publisher and must not be converted without confirmation.
+3. **Deterministic / Synthetic Mileage Column:** Task 03 auditing proved that `Millage(KM)` equals `(2025 - YOM) * 11,000` for all `9,788` rows (`r = -1.0`), meaning genuine odometer mileage is unavailable in this dataset and `Millage(KM)` must be excluded from modeling to prevent exact multicollinearity.
+4. **Short Historical Collection Window:** All `9,788` listing dates fall between `2024-12-03` and `2025-02-05` (`64` days). This is a short historical snapshot and must not be described as current market data.
+5. **Duplicates and Mixed Vehicle Conditions:** Excluding `Unnamed: 0`, there are `18` confirmed exact duplicate rows and `1,099` additional possible duplicate rows sharing core vehicle attributes. The dataset also contains `94` `'NEW'` records alongside `9,694` `'USED'` records.
+6. **Unverified Upstream Rights:** Raw and unverified processed datasets cannot be committed to Git or redistributed publicly until upstream permissions are resolved.
 
 ---
 
-## 6. Unresolved Questions (Deferred to Task 03 and Later)
+## 6. Unresolved Questions (For Task 04 and Governance)
 
-1. **Price Unit Verification:** What exact monetary unit and scaling factor does `Price` represent, and is that unit consistent across all `9,788` rows?
-2. **Project Scope (`Condition` Column):** What are all distinct values and counts in `Condition`, and should non-used records (e.g., `NEW` or Reconditioned vehicles) be retained, flagged, or excluded to match the "Used Vehicle Price Prediction" project scope?
-3. **Data Quality Profile:** What is the exact extent of missing values, duplicate listings (including cross-platform duplicates between Ikman.lk and Riyasewana.com), invalid ranges, and outliers? (To be audited in **Task 03 – Dataset Quality Audit**.)
-4. **Temporal Coverage:** What is the exact date range in `Date`, and does market inflation or temporal drift require time-aware splitting?
+1. **Price Unit Confirmation:** Confirm directly with the Kaggle publisher or original listings whether `Price` is scaled in LKR lakhs (`100,000 LKR`).
+2. **`Ongoing Lease` Pricing Semantics:** Verify whether the `404` `'Ongoing Lease'` records quote full vehicle prices or partial hand/down-payment prices.
+3. **Possible Relisted Duplicates:** Determine in Task 04/05 how to group or deduplicate the `1,099` possible duplicate rows sharing core vehicle attributes to prevent train/test leakage.
+4. **High-Cardinality `Model` and Rare Categories:** `Model` has `1,555` unique values (`1,378` appearing `< 10` times) and `14` model names appear under multiple brands.
 5. **Upstream Redistribution Permissions:** Can any derivative or subset of the dataset be redistributed, or must the repository remain strictly code-only with local-only raw data?

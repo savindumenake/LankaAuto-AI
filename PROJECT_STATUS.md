@@ -3,7 +3,7 @@
 **Project:** LankaAuto AI — Sri Lankan Used Vehicle Price Prediction System  
 **Module:** CM3720 Machine Learning (Individual Continuous Assessment)  
 **Last Updated:** 2026-12-05  
-**Current Phase:** Task 02 Complete (Dataset Acquisition and License Documentation)
+**Current Phase:** Task 03 Complete (Dataset Quality Audit)
 
 ---
 
@@ -36,6 +36,19 @@
 - Verified `.gitignore` excludes `data/raw/car_price_dataset.csv` and `data/processed/*` while allowing all documentation and metadata files to be tracked.
 - Updated `README.md` and `PROJECT_STATUS.md`.
 
+### Task 03: Dataset Quality Audit
+- Implemented reproducible, read-only audit script `src/data_audit.py` (runnable via `python -m src.data_audit` using `pathlib`).
+- Added focused unit tests in `tests/test_data_audit.py` covering missing/placeholder detection, domain invalid-value checks, duplicate detection (excluding `Unnamed: 0`), condition scope, and exact collinearity detection.
+- Executed the audit on `data/raw/car_price_dataset.csv` and generated `reports/dataset_quality_metrics.json` and `reports/dataset_quality_audit.md`.
+- Key verified findings:
+  - Zero null cells, zero empty/whitespace strings, zero placeholder tokens, and zero invalid dates.
+  - `Unnamed: 0` is an exported index artifact (`9,788` unique values, `0..9788`); `18` confirmed extra duplicate rows exist when excluding `Unnamed: 0`, plus `1,099` possible duplicate rows sharing core vehicle attributes.
+  - `Condition` contains `USED` (`9,694`, `99.04%`) and `NEW` (`94`, `0.96%`), with no `Reconditioned` records.
+  - Listing dates span `2024-12-03` to `2025-02-05` (`64` days; historical snapshot, not current market data), with zero rows where `YOM > listing_year`.
+  - **Critical finding:** `Millage(KM)` is an exact deterministic linear function of `YOM` (`Millage(KM) = (2025 - YOM) * 11,000`, Pearson `r = -1.0`) across all `9,788` rows.
+  - `Price` (`float64`) ranges from `2.65` to `790.0` (mean `53.4643`, median `43.0`, Q1 `26.25`, Q3 `69.75`, `383` above upper IQR fence `135.0`); unit remains **unverified** and no conversion was applied.
+- Updated `PROJECT_STATUS.md`, `data/DATA_CARD.md`, and `README.md`.
+
 ---
 
 ## 2. Technical Decisions
@@ -60,6 +73,8 @@
 | Streamlit Server Smoke Test | Passed | `streamlit run app.py --server.headless true --server.port 8502` returned HTTP `200 ok` on `/_stcore/health` and shut down cleanly |
 | Dataset Integrity & Load (Task 02) | Passed | `data/raw/car_price_dataset.csv` (`1,401,533` bytes) loaded via `pandas 3.1.2` with shape `(9788, 17)` and unchanged SHA-256 `4208D2673CF4D9C8D3D6042DC8A1B97004671812441975F5879550059FBCE1AB` |
 | Metadata JSON & Git Exclusion (Task 02) | Passed | `data/dataset_metadata.json` parsed as valid JSON; `data/raw/car_price_dataset.csv` confirmed ignored by `.gitignore` while documentation files remain trackable |
+| Dataset Quality Audit (Task 03) | Passed | `python -m src.data_audit` completed cleanly; SHA-256 verified unchanged; generated valid `reports/dataset_quality_metrics.json` and `reports/dataset_quality_audit.md` |
+| Unit Tests (`pytest`, Task 03) | Passed | `5 passed in 1.84s` (`tests/test_data_audit.py`) |
 
 ---
 
@@ -67,21 +82,22 @@
 
 ### Unresolved Issues
 - **Upstream Redistribution Rights:** Original marketplaces (Ikman.lk and Riyasewana.com) redistribution permissions have not been independently verified; raw and processed datasets remain local-only and excluded from Git.
-- **Unverified Price Unit:** Sample `Price` values (e.g., `97.0`, `98.5`, `100.0`, `107.0`) indicate a scaled unit rather than raw LKR; exact units must be verified in Task 03.
-- **Vehicle Condition Scope:** Observed `Condition` values include `'USED'` and `'NEW'` (Kaggle page also mentions Reconditioned); scope filtering decisions are deferred to Task 03.
+- **Unverified Price Unit:** `Price` ranges from `2.65` to `790.0` (median `43.0`), numerically consistent with LKR lakhs (`100,000 LKR`), but unconfirmed by the publisher; no currency conversion has been performed.
+- **`Ongoing Lease` Target Semantics:** `404` rows are labeled `'Ongoing Lease'`; Task 04 must verify whether these quote full vehicle prices or down-payment/hand prices.
+- **Possible Relisted Duplicates:** `1,099` extra rows share core vehicle attributes (beyond `18` confirmed exact non-index duplicates); group-aware splitting must be evaluated to prevent train/test leakage.
+- **Deterministic `Millage(KM)`:** `Millage(KM)` is exactly `(2025 - YOM) * 11,000` for all `9,788` rows; must be dropped before modeling to avoid exact multicollinearity in Linear Regression.
 - **Local License Screenshot:** `KaggleLicenseImage.png` remains untracked in the project root; decide whether to ignore, archive locally, or move outside the repository before committing.
 
 ### Pending Work
-- Task 03: Dataset quality audit (missing values, duplicates, invalid ranges, `Price` unit verification, `Condition` scope audit).
+- Task 04: Data cleaning, scope filtering (`USED`), deduplication, and preprocessing pipeline.
 - Exploratory Data Analysis (EDA) and feature relationship analysis.
-- Data cleaning, feature engineering, and train/validation/test split pipeline.
 - Baseline modeling (Linear Regression) and evaluation metrics.
 - Advanced modeling (CatBoost Regressor), hyperparameter tuning, and comparison against baseline.
 - Model serialization (`joblib`) and integration into `app.py`.
-- Automated tests (`pytest`) and deployment to Streamlit Community Cloud.
+- End-to-end tests (`pytest`) and deployment to Streamlit Community Cloud.
 
 ---
 
 ## 5. Next Task
 
-**Task 03 – Dataset Quality Audit (Pending User Instruction):** Audit missing values, duplicate listings, column types/formatting, `Price` units, and `Condition` scope without modifying the raw dataset. Do not proceed until explicitly instructed.
+**Task 04 – Data Cleaning and Preprocessing Pipeline (Pending User Instruction):** Implement the validated cleaning plan (drop `Unnamed: 0` and collinear `Millage(KM)`, remove confirmed duplicates, apply `USED` scope filter, investigate `Ongoing Lease` and extreme `Price` values) without modifying the raw dataset. Do not proceed until explicitly instructed.
