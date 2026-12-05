@@ -1,0 +1,11 @@
+# LankaAuto AI — Core Project Dependencies
+pandas
+numpy
+scikit-learn
+catboost
+matplotlib
+seaborn
+plotly
+streamlit
+joblib
+pytest
