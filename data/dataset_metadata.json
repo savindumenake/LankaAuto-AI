@@ -1,0 +1,72 @@
+{
+  "dataset_name": "SriLankan Vehicle(Car) Price Dataset",
+  "publisher": "Prasad Nirmal",
+  "platform": "Kaggle",
+  "source_url": "https://www.kaggle.com/datasets/prasadnirmal/srilankan-second-vehiclecar-price-dataset",
+  "original_sources": [
+    "Ikman.lk",
+    "Riyasewana.com"
+  ],
+  "original_filename": "car_price_dataset.csv",
+  "local_path": "data/raw/car_price_dataset.csv",
+  "file_size_bytes": 1401533,
+  "sha256_checksum": "4208D2673CF4D9C8D3D6042DC8A1B97004671812441975F5879550059FBCE1AB",
+  "dimensions": {
+    "rows": 9788,
+    "columns": 17
+  },
+  "column_names": [
+    "Unnamed: 0",
+    "Brand",
+    "Model",
+    "YOM",
+    "Engine (cc)",
+    "Gear",
+    "Fuel Type",
+    "Millage(KM)",
+    "Town",
+    "Date",
+    "Leasing",
+    "Condition",
+    "AIR CONDITION",
+    "POWER STEERING",
+    "POWER MIRROR",
+    "POWER WINDOW",
+    "Price"
+  ],
+  "inferred_pandas_dtypes": {
+    "Unnamed: 0": "int64",
+    "Brand": "str",
+    "Model": "str",
+    "YOM": "int64",
+    "Engine (cc)": "float64",
+    "Gear": "str",
+    "Fuel Type": "str",
+    "Millage(KM)": "float64",
+    "Town": "str",
+    "Date": "str",
+    "Leasing": "str",
+    "Condition": "str",
+    "AIR CONDITION": "str",
+    "POWER STEERING": "str",
+    "POWER MIRROR": "str",
+    "POWER WINDOW": "str",
+    "Price": "float64"
+  },
+  "target_variable": {
+    "column_name": "Price",
+    "semantic_meaning": "Vehicle listing price (asking price, not confirmed transaction or selling price)",
+    "unit_verified": false
+  },
+  "license": {
+    "declared_kaggle_license": "MIT",
+    "kaggle_license_evidence": "Confirmed via Kaggle dataset page screenshot provided by the project owner",
+    "upstream_redistribution_verified": false,
+    "verification_status": "partially_verified_declared_mit_only_upstream_unverified"
+  },
+  "git_tracking": {
+    "raw_dataset_excluded_by_gitignore": true,
+    "processed_datasets_excluded_by_gitignore": true
+  },
+  "verified_on": "2026-12-05"
+}
