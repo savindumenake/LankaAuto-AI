@@ -14,7 +14,7 @@
 | Baseline Linear Pipeline | `models/baseline_linear_pipeline.joblib` | `38,643` bytes (~37.7 KiB) | `712F8EC614B93720C01C28AE94E2E9F1EF479002DB4F4A12FE172D11401D5363` | Ignored (`models/*`) | No (academic comparison only) |
 | Model Metadata | `models/model_metadata.json` | `3,964` bytes | Tracked JSON | Tracked (`!models/model_metadata.json`) | **Yes** |
 | Feature Schema | `models/feature_schema.json` | `6,669` bytes | Tracked JSON | Tracked (`!models/feature_schema.json`) | **Yes** |
-| Training Coverage Metadata | `models/training_coverage.json` | `82,816` bytes (~80.9 KiB) | Aggregate JSON | Ignored (`models/*`) | **Yes** (for UI dropdowns & warnings) |
+| Training Coverage Metadata | `models/training_coverage.json` | `82,816` bytes (~80.9 KiB) | `1DD91096A07BF59BFAA145021B0FE288F32B0F00326F3C5CABF739E2FFBFB8A3` | Ignored (`models/*`) | **Yes** (for UI dropdowns & warnings) |
 
 ---
 
@@ -57,4 +57,4 @@ Because `models/catboost_model.cbm` (`5.37 MiB`) and `models/training_coverage.j
 
 1. **Upstream Redistribution Review:** Original marketplace (Ikman.lk / Riyasewana.com) terms of service have not been independently verified; trained models and derived category lists must not be assumed automatically free of redistribution concerns without review.
 2. **Unverified Price Unit:** The UI must display predictions strictly in `"original dataset units"` (not LKR/lakhs) unless publisher confirmation is obtained.
-3. **Public Deployment Pending (Tasks 16–18):** The 4-page Streamlit application (`app.py` + `ui/`) is implemented and verified locally (`35` pytest tests passing), but has not yet been publicly deployed to Streamlit Community Cloud.
+3. **Public Deployment Pending (Tasks 17–18):** Deployment preparation and isolated 36-file clean deployment simulation are complete (`reports/deployment_guide.md`, `reports/production_verification_checklist.md`), but the app is **not yet publicly deployed** to Streamlit Community Cloud pending artifact distribution clearance and manual cloud deployment.

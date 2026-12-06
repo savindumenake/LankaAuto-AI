@@ -3,7 +3,7 @@
 **Project:** LankaAuto AI — Sri Lankan Used Vehicle Price Prediction System  
 **Module:** CM3720 Machine Learning (Individual Continuous Assessment)  
 **Last Updated:** 2026-12-06  
-**Current Phase:** Task 16 Complete (Dataset Publishing Preparation & Governance Review — Actual Public Publication Pending Approval)
+**Current Phase:** Tasks 17–18 Deployment Preparation Complete (Public Cloud Deployment & Live URL Verification Pending Artifact Clearance)
 
 ---
 
@@ -122,6 +122,13 @@
 - Authored `reports/dataset_publication_review.md`, `reports/dataset_publication_checklist.md`, and copy-ready `data/PUBLICATION_DESCRIPTION.md` (zero fake URLs).
 - Recommended **Option C** (reproducible dataset preparation package without CSV redistribution, pending lecturer confirmation) and **reviewed repository inclusion** of `models/catboost_model.cbm` (`5.37 MiB`) + `models/training_coverage.json` (`80.9 KiB`) for Streamlit Community Cloud once explicitly approved.
 - Updated `reports/deployment_readiness.md`, `README.md`, and `PROJECT_STATUS.md`. No datasets or model binaries were published or committed.
+
+### Tasks 17–18: Deployment Preparation & Clean Deployment Simulation (Public Deployment Pending)
+- Verified runtime dependencies (`python -m pip check`: `No broken requirements found.`), Python `3.12.7` compatibility, and zero Windows-specific dependencies in `requirements.txt`.
+- Recorded exact sizes and SHA-256 checksums for all 4 runtime model/schema artifacts (`models/catboost_model.cbm`: `5.37 MiB`; `models/training_coverage.json`: `80.9 KiB`, SHA-256 `1DD91096A07BF59BFAA145021B0FE288F32B0F00326F3C5CABF739E2FFBFB8A3`).
+- Executed an isolated 36-file clean deployment simulation with zero `data/` directory, verifying all 4 pages via `AppTest`, real CatBoost prediction (`LKR 7,869,160` / `78.69 Lakhs`), LKR & historical disclaimers, and corrupt-model SHA-256 rejection.
+- Authored `reports/deployment_guide.md` (exact Streamlit Community Cloud manual steps for `savindumenake/LankaAuto-AI`, `main`, `app.py`, Python `3.12`, subdomain `lankaauto-ai`) and `reports/production_verification_checklist.md`.
+- Did **not** modify `.gitignore` exclusions for `models/catboost_model.cbm` or `models/training_coverage.json` without explicit clearance. Actual public deployment and live URL production verification remain pending.
 - Authored `reports/application_report.md` and updated `README.md`, `PROJECT_STATUS.md`, and `reports/deployment_readiness.md`.
 
 ---
@@ -163,6 +170,7 @@
 | Streamlit Application Integration (`AppTest` + HTTP, Tasks 12–15) | Passed | `tests/test_app.py` (5/5 `AppTest` cases passed: 4 pages, CTA, dependent selectors, real prediction, cache reuse, unseen/invalid/missing-model handling); live HTTP `/_stcore/health` and `/` returned `200` |
 | Full Test Suite (`pytest`, Tasks 12–15) | Passed | `35 passed in 22.19s` across all 10 test modules |
 | Governance Review & Full Test Suite (Task 16) | Passed | `36 passed`; raw/cleaned CSVs and trained model SHA-256 checksums unchanged; zero CSVs or model binaries tracked by Git |
+| Clean Deployment Simulation & Readiness (Tasks 17–18 Prep) | Passed (Local Prep) | Isolated 36-file bundle (no `data/` folder) passed `AppTest` across all 4 pages, real LKR/Lakhs prediction, and corrupt-model SHA-256 rejection; `pip check`, `inference --demo`, and `36` pytest tests passed. Live public URL verification pending deployment. |
 
 ---
 
