@@ -10,11 +10,11 @@
 
 | Artifact | Path | Size | SHA-256 | Current Git Status | Required at Runtime? |
 |---|---|---:|---|---|---|
-| Selected CatBoost Model | `models/catboost_model.cbm` | `5,626,500` bytes (~5.37 MiB) | `301868837DCC9369FE39B375D7A55F5606A4F2894375D1B34401119CB22AA905` | Ignored (`models/*`) | **Yes** |
+| Selected CatBoost Model | `models/catboost_model.cbm` | `5,626,500` bytes (~5.37 MiB) | `301868837DCC9369FE39B375D7A55F5606A4F2894375D1B34401119CB22AA905` | Trackable (`!models/catboost_model.cbm`) | **Yes** |
 | Baseline Linear Pipeline | `models/baseline_linear_pipeline.joblib` | `38,643` bytes (~37.7 KiB) | `712F8EC614B93720C01C28AE94E2E9F1EF479002DB4F4A12FE172D11401D5363` | Ignored (`models/*`) | No (academic comparison only) |
-| Model Metadata | `models/model_metadata.json` | `3,964` bytes | Tracked JSON | Tracked (`!models/model_metadata.json`) | **Yes** |
-| Feature Schema | `models/feature_schema.json` | `6,669` bytes | Tracked JSON | Tracked (`!models/feature_schema.json`) | **Yes** |
-| Training Coverage Metadata | `models/training_coverage.json` | `82,816` bytes (~80.9 KiB) | Aggregate JSON | Ignored (`models/*`) | **Yes** (for UI dropdowns & warnings) |
+| Model Metadata | `models/model_metadata.json` | `3,964` bytes | `336D2A8A8AE1B57779467767B58DAFFD75C50ADA54B45EAD86CA9EEF7903B470` | Tracked (`!models/model_metadata.json`) | **Yes** |
+| Feature Schema | `models/feature_schema.json` | `6,669` bytes | `6BD3808D03CB6F00C715E4FF7D471B412D4824D71C34919DA474BB3896BE919B` | Tracked (`!models/feature_schema.json`) | **Yes** |
+| Training Coverage Metadata | `models/training_coverage.json` | `82,816` bytes (~80.9 KiB) | `1DD91096A07BF59BFAA145021B0FE288F32B0F00326F3C5CABF739E2FFBFB8A3` | Trackable (`!models/training_coverage.json`) | **Yes** (for UI dropdowns & warnings) |
 
 ---
 
@@ -55,6 +55,6 @@ Because `models/catboost_model.cbm` (`5.37 MiB`) and `models/training_coverage.j
 
 ## 5. Remaining Deployment & Governance Blockers
 
-1. **Upstream Redistribution Review:** Original marketplace (Ikman.lk / Riyasewana.com) terms of service have not been independently verified; trained models and derived category lists must not be assumed automatically free of redistribution concerns without review.
-2. **Unverified Price Unit:** The UI must display predictions strictly in `"original dataset units"` (not LKR/lakhs) unless publisher confirmation is obtained.
-3. **Public Deployment Pending (Tasks 16–18):** The 4-page Streamlit application (`app.py` + `ui/`) is implemented and verified locally (`35` pytest tests passing), but has not yet been publicly deployed to Streamlit Community Cloud.
+1. **Upstream Licensing Uncertainty (Acknowledged):** Original marketplace (Ikman.lk / Riyasewana.com) redistribution rights have not been independently verified and no third-party legal clearance has been obtained. The project owner has elected to proceed with academic deployment of the derived model and aggregate coverage metadata while keeping all raw and processed CSVs strictly excluded from Git.
+2. **Unverified Price Unit:** Model outputs remain in original dataset units; UI display formats values in LKR (`× 100,000`) and Lakhs under the documented working assumption with explicit disclosure.
+3. **Public Deployment Ready for Manual Push & Launch (Tasks 17–18):** `.gitignore` now allows `models/catboost_model.cbm` and `models/training_coverage.json`, and all 36 runtime files are verified locally. Actual deployment on `https://share.streamlit.io/` and live URL verification remain pending manual Git merge/push and cloud launch.

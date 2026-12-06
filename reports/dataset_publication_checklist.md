@@ -30,6 +30,6 @@ Use this checklist before executing any manual dataset publication or public Str
 
 ## C. Pre-Deployment Model Artifact Gate (For Tasks 17–18)
 
-- [x] Verified `models/catboost_model.cbm` (`5.37 MiB`, SHA-256 `301868837DCC9369FE39B375D7A55F5606A4F2894375D1B34401119CB22AA905`) and `models/training_coverage.json` (`80.9 KiB`) contain zero row-level records or PII.
+- [x] Verified `models/catboost_model.cbm` (`5.37 MiB`, SHA-256 `301868837DCC9369FE39B375D7A55F5606A4F2894375D1B34401119CB22AA905`) and `models/training_coverage.json` (`80.9 KiB`, SHA-256 `1DD91096A07BF59BFAA145021B0FE288F32B0F00326F3C5CABF739E2FFBFB8A3`) contain zero row-level records or PII.
 - [x] Verified `app.py` requires zero raw or processed CSVs at runtime (`36/36` pytest tests passing).
-- [ ] **Decision Required (Owner / Lecturer):** Explicitly approve tracking `models/catboost_model.cbm` and `models/training_coverage.json` in the repository (`!models/catboost_model.cbm`, `!models/training_coverage.json` in `.gitignore`) for Streamlit Community Cloud deployment.
+- [x] **Owner Deployment Decision Recorded (2026-12-06):** Project owner elected to proceed with academic Streamlit Community Cloud deployment tracking `models/catboost_model.cbm` and `models/training_coverage.json` via `.gitignore` exceptions, while explicitly acknowledging that upstream marketplace (Ikman.lk / Riyasewana.com) redistribution rights remain unverified and no third-party legal clearance has been obtained. Raw and processed CSV files remain strictly excluded from Git.

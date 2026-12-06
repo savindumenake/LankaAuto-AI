@@ -3,7 +3,7 @@
 **Project:** LankaAuto AI — Sri Lankan Used Vehicle Price Prediction System  
 **Module:** CM3720 Machine Learning (Individual Continuous Assessment)  
 **Last Updated:** 2026-12-06  
-**Current Phase:** Task 16 Complete (Dataset Publishing Preparation & Governance Review — Actual Public Publication Pending Approval)
+**Current Phase:** Tasks 17–18 Deployment Artifacts Ready on `feat/deployment` (Manual Push, Streamlit Cloud Launch & Live URL Verification Pending)
 
 ---
 
@@ -122,7 +122,14 @@
 - Authored `reports/dataset_publication_review.md`, `reports/dataset_publication_checklist.md`, and copy-ready `data/PUBLICATION_DESCRIPTION.md` (zero fake URLs).
 - Recommended **Option C** (reproducible dataset preparation package without CSV redistribution, pending lecturer confirmation) and **reviewed repository inclusion** of `models/catboost_model.cbm` (`5.37 MiB`) + `models/training_coverage.json` (`80.9 KiB`) for Streamlit Community Cloud once explicitly approved.
 - Updated `reports/deployment_readiness.md`, `README.md`, and `PROJECT_STATUS.md`. No datasets or model binaries were published or committed.
-- Authored `reports/application_report.md` and updated `README.md`, `PROJECT_STATUS.md`, and `reports/deployment_readiness.md`.
+
+### Tasks 17–18: Deployment Preparation & Clean Deployment Simulation (Public Deployment Pending)
+- Verified runtime dependencies (`python -m pip check`: `No broken requirements found.`), Python `3.12.7` compatibility, and zero Windows-specific dependencies in `requirements.txt`.
+- Recorded exact sizes and SHA-256 checksums for all 4 runtime model/schema artifacts (`models/catboost_model.cbm`: `5.37 MiB`; `models/training_coverage.json`: `80.9 KiB`, SHA-256 `1DD91096A07BF59BFAA145021B0FE288F32B0F00326F3C5CABF739E2FFBFB8A3`).
+- Executed an isolated 36-file clean deployment simulation with zero `data/` directory, verifying all 4 pages via `AppTest`, real CatBoost prediction (`LKR 7,869,160` / `78.69 Lakhs`), LKR & historical disclaimers, and corrupt-model SHA-256 rejection.
+- Authored `reports/deployment_guide.md` (exact Streamlit Community Cloud manual steps for `savindumenake/LankaAuto-AI`, `main`, `app.py`, Python `3.12`, subdomain `lankaauto-ai`) and `reports/production_verification_checklist.md`.
+- Updated `.gitignore` (`!models/catboost_model.cbm`, `!models/training_coverage.json`) and added `.gitattributes` (`*.cbm binary`) per the project owner's documented decision (`2026-12-06`) to proceed with academic Streamlit Community Cloud deployment while acknowledging unverified upstream marketplace rights (no third-party legal clearance claimed; raw/processed CSVs and baseline `.joblib` remain strictly excluded from Git).
+- Verified all 36 runtime files are present and trackable, confirmed all dataset/model SHA-256 checksums unchanged, and re-verified `pip check`, `python -m src.inference --demo`, and `pytest -v` (`36 passed`). Actual public deployment and live URL verification remain pending manual push and Streamlit Cloud launch.
 
 ---
 
@@ -163,6 +170,7 @@
 | Streamlit Application Integration (`AppTest` + HTTP, Tasks 12–15) | Passed | `tests/test_app.py` (5/5 `AppTest` cases passed: 4 pages, CTA, dependent selectors, real prediction, cache reuse, unseen/invalid/missing-model handling); live HTTP `/_stcore/health` and `/` returned `200` |
 | Full Test Suite (`pytest`, Tasks 12–15) | Passed | `35 passed in 22.19s` across all 10 test modules |
 | Governance Review & Full Test Suite (Task 16) | Passed | `36 passed`; raw/cleaned CSVs and trained model SHA-256 checksums unchanged; zero CSVs or model binaries tracked by Git |
+| Clean Deployment Simulation & Readiness (Tasks 17–18 Prep) | Passed (Local Prep) | Isolated 36-file bundle (no `data/` folder) passed `AppTest` across all 4 pages, real LKR/Lakhs prediction, and corrupt-model SHA-256 rejection; `pip check`, `inference --demo`, and `36` pytest tests passed. Live public URL verification pending deployment. |
 
 ---
 
@@ -176,11 +184,12 @@
 - **Historical Listing Scope:** Listings cover `2024-12-03` to `2025-02-05` (`64` days) and represent seller-posted asking prices rather than current transaction prices.
 
 ### Pending Work
-- **Decision Gate (Owner / Lecturer):** Approve Option C (reproducible preparation package without CSV redistribution) vs. cleared manual CSV publication, and approve repository inclusion of `models/catboost_model.cbm` (`5.37 MiB`) and `models/training_coverage.json` (`80.9 KiB`) for deployment.
-- Tasks 17–18: Public deployment to Streamlit Community Cloud, live deployment verification, and final academic submission packaging.
+- Manual Git commit/merge (`feat/deployment` → `develop` → `main`) and public launch on Streamlit Community Cloud (`savindumenake/LankaAuto-AI`, `main`, `app.py`, Python `3.12`, `lankaauto-ai`).
+- Task 18 live public URL verification using `reports/production_verification_checklist.md`.
+- Dataset publication decision (Option C reproducible package vs. cleared manual upload).
 
 ---
 
 ## 5. Next Task
 
-**Next Milestone — Tasks 17–18 (Pending Explicit Owner/Lecturer Approval):** Public Deployment to Streamlit Community Cloud and Final Submission Verification. Do not publish datasets or model artifacts without explicit approval.
+**Immediate Next Action (Manual Deployment & Task 18 Verification):** Commit and merge `feat/deployment` → `develop` → `main`, deploy on `https://share.streamlit.io/`, and verify the live public URL using `reports/production_verification_checklist.md`.
