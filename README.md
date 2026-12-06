@@ -98,6 +98,7 @@ All metrics below are exact held-out evaluation results (`n = 1,427`) on the unt
 | **Selected:** Tuned CatBoost (`T09_raw_d8_lr005_i800_l25`) | `raw` | `5.8117` | **`6.1654` (`LKR 616,540`)** | **`12.6881` (`LKR 1,268,810`)** | **`0.9262`** | **`13.88%`** | **`6.1314`** |
 
 - **Improvement over Baseline:** Tuned CatBoost reduces held-out test MAE by **`13.60%`**, reduces RMSE by **`37.46%`**, increases R² by **`+0.1149`**, and cuts unseen `brand_model` subgroup MAE (`n = 146`, `10.23%` of test) from **`24.28`** to **`11.51`**.
+- **Manufacture-Year Consistency Investigation (`reports/monotonicity_experiment_report.md`):** Held-out test results were already inspected prior to this investigation, so validation comparison (`n = 1,406`) evaluated `monotone_constraints={"manufacture_year": 1}` (`Val MAE 6.1279`, `1.65%` year-step reversal rate) and a strict `max_ctr_complexity=1` variant (`Val MAE 6.8394`, `0%` reversals on the finite evaluated benchmark—not universal monotonicity) against the existing unconstrained `T09` model (`Val MAE 5.8117`, `11.88%` reversal rate). Because both constrained alternatives introduce measurable validation error increases, the existing unconstrained `T09` production model is **retained unchanged** without manual prediction smoothing, paired with explicit manufacture-year and brand-model-year coverage warnings.
 - **Display Policy:** Model predictions remain unchanged on the original dataset scale; the UI displays formatted LKR (`prediction × 100,000`) prominently with Lakhs underneath and the explicit disclosure: *"Currency conversion assumes the source dataset expresses prices in LKR lakhs."*
 
 ---
@@ -206,7 +207,7 @@ LankaAuto-AI/
 │   └── inference.py                         # Task 11 reusable inference service & CLI demo
 ├── models/
 │   ├── catboost_model.cbm                   # Trained CatBoost model (5.37 MiB, tracked)
-│   ├── training_coverage.json               # Aggregate training counts (80.9 KiB, tracked)
+│   ├── training_coverage.json               # Aggregate category & year counts (294.7 KiB, tracked)
 │   ├── feature_schema.json                  # Canonical 11-feature schema (tracked)
 │   └── model_metadata.json                  # Checksums, hyperparameters, metrics (tracked)
 ├── data/
@@ -237,6 +238,6 @@ LankaAuto-AI/
 - **Historical Listing Prices Only:** Source listings span `2024-12-03` to `2025-02-05` (`64` days) and represent seller-posted asking prices rather than current transaction or valuation prices.
 - **Currency Unit Working Assumption:** The original Kaggle publisher did not explicitly document the `Price` currency unit. Model outputs remain on the original dataset scale; UI display converts values to LKR (`× 100,000`) and Lakhs under the documented working assumption: *"Currency conversion assumes the source dataset expresses prices in LKR lakhs."*
 - **No Genuine Odometer Mileage:** `Millage(KM)` was excluded because it was deterministically computed from `YOM` (`(2025 - YOM) * 11,000`, `r = -1.0`).
-- **Unseen Rare Models:** `10.23%` of held-out test records contain `brand_model` pairs absent from the `7,846`-row refit training set (CatBoost MAE `11.51` vs `5.56` on seen models); the Price Estimator emits explicit `Rare` and `Unseen` warnings.
+- **Unseen Rare Models & Sparse Manufacture Years:** `10.23%` of held-out test records contain `brand_model` pairs absent from the `7,846`-row refit training set (CatBoost MAE `11.51` vs `5.56` on seen models), and only `47` records in the `9,273`-row cleaned dataset (`40` records in the `7,846`-row final training set) were manufactured in `2020–2024`. The Price Estimator emits explicit `Rare`/`Unseen`, sparse manufacture-year (`< 25`), and limited/out-of-range brand-model-year (`< 5` or outside observed span) warnings without fabricating confidence scores or clamping predictions.
 - **Dataset Licensing & Governance:** The Kaggle dataset declares an **MIT** license (confirmed via `KaggleLicenseImage.png`), but original marketplace redistribution permissions from **Ikman.lk** (Saltside Technologies AB) and **Riyasewana.com** remain **unverified**, and no third-party legal clearance has been obtained. Accordingly, the cleaned dataset has **not** been independently republished, and all raw, cleaned, and split CSV files (plus `models/baseline_linear_pipeline.joblib`) remain strictly excluded from Git. The project owner elected to include `models/catboost_model.cbm` and `models/training_coverage.json` in the repository for academic Streamlit Community Cloud deployment while explicitly acknowledging this licensing uncertainty.
 - **Attribution:** Source dataset compiled and published on Kaggle by **Prasad Nirmal** ([dataset page](https://www.kaggle.com/datasets/prasadnirmal/srilankan-second-vehiclecar-price-dataset)) from listings on **Ikman.lk** and **Riyasewana.com**.

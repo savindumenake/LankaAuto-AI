@@ -269,9 +269,16 @@ def render_price_estimator_page() -> None:
                 ]
                 if inp[key] == 1
             ]
+            yr_train_cnt = res.get("manufacture_year_training_count")
+            bmy_train_cnt = res.get("brand_model_year_training_count")
+            bm_yr_rng = res.get("brand_model_observed_year_range")
+            yr_cnt_str = f"{yr_train_cnt:,}" if yr_train_cnt is not None else "N/A"
+            bmy_cnt_str = f"{bmy_train_cnt:,}" if bmy_train_cnt is not None else "N/A"
+            rng_str = f" ({bm_yr_rng['min']}–{bm_yr_rng['max']})" if bm_yr_rng else ""
             s2.markdown(
                 f"- **Town:** `{inp['town']}`\n"
                 f"- **Equipment:** {', '.join(equip_enabled) if equip_enabled else 'None selected'}\n"
-                f"- **Brand-Model Training Count:** `{res['brand_model_training_count']:,}`\n"
+                f"- **Brand-Model Training Count:** `{res['brand_model_training_count']:,}`{rng_str}\n"
+                f"- **Manufacture Year / Model-Year Counts:** `{yr_cnt_str}` / `{bmy_cnt_str}`\n"
                 f"- **Town Training Count:** `{res['town_training_count']:,}`"
             )
