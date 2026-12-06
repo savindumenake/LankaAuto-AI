@@ -19,7 +19,20 @@
 - **Processed Local File (Task 04):** `data/processed/vehicles_cleaned.csv` (`9,273` rows × `13` columns, `744,085` bytes; `USED` & `No Leasing` scope; confirmed duplicates, index, and deterministic mileage removed; excluded from Git)
 - **Target Variable:** `price` (`Price` in raw CSV) — vehicle **listing price**, not confirmed transaction or selling price; range `2.65`–`790.0` (original unconverted scale, unit unverified)
 - **License & Governance Status:** Declared **MIT** on Kaggle (confirmed via project owner screenshot), while original marketplace redistribution permissions remain **unverified**. Raw and processed datasets are excluded from Git tracking.
-- **Documentation:** See `data/DATA_CARD.md`, `data/SOURCES.md`, `data/LICENSE_NOTICE.md`, `data/dataset_metadata.json`, `models/feature_schema.json`, `reports/dataset_acquisition.md`, `reports/dataset_quality_audit.md`, `reports/preprocessing_report.md`, `reports/eda_report.md`, and `reports/data_split_report.md`.
+- **Documentation:** See `data/DATA_CARD.md`, `data/SOURCES.md`, `data/LICENSE_NOTICE.md`, `data/dataset_metadata.json`, `models/feature_schema.json`, `models/model_metadata.json`, `reports/dataset_acquisition.md`, `reports/dataset_quality_audit.md`, `reports/preprocessing_report.md`, `reports/eda_report.md`, `reports/data_split_report.md`, `reports/model_training_report.md`, and `reports/model_evaluation_report.md`.
+
+## Model Evaluation Summary (Tasks 07–10)
+
+All models were selected strictly on the validation set (`n = 1,406`, primary metric: original-scale MAE), refit on `train + validation` (`n = 7,846`, zero group overlap with test), and evaluated once on the untouched held-out test set (`n = 1,427`) in **original unconverted dataset units**:
+
+| Model | Target Transform | Val MAE (n=1,406) | Test MAE (n=1,427) | Test RMSE | Test R² | Chrono Test MAE (n=1,585) |
+|---|---|---:|---:|---:|---:|---:|
+| Baseline (`linear_regression_log1p`) | `log1p` | `6.2977` | `7.1357` | `20.2873` | `0.8113` | `6.8362` |
+| **Selected:** Tuned CatBoost (`T09_raw_d8_lr005_i800_l25`) | `raw` | `5.8117` | **`6.1654`** | **`12.6881`** | **`0.9262`** | **`6.1314`** |
+
+- **Why Linear Regression Baseline:** Fast, interpretable linear reference (`OneHotEncoder(handle_unknown="ignore")` + `StandardScaler` + binary passthrough).
+- **Why CatBoost Advanced Model:** Native handling of high-cardinality categoricals (`brand`, `model`, `town`) and nonlinear interactions, reducing held-out test MAE by `13.60%`, RMSE by `37.46%`, and unseen `brand_model` MAE from `24.28` to `11.51`.
+- **Saved Local Model Artifacts (Ignored by Git):** `models/catboost_model.cbm` (recommended deployment model) and `models/baseline_linear_pipeline.joblib`; tracked metadata in `models/model_metadata.json`.
 
 ## Proposed Technology Stack
 
@@ -46,10 +59,11 @@ LankaAuto-AI/
 │   ├── SOURCES.md               # Kaggle source, original marketplaces, attribution
 │   └── dataset_metadata.json    # Machine-readable checksum, schema, and provenance
 ├── models/
-│   └── feature_schema.json            # Task 06 11-feature schema (binaries excluded from Git)
+│   ├── feature_schema.json            # Task 06 11-feature schema (binaries excluded from Git)
+│   └── model_metadata.json            # Tasks 07–10 model metadata, checksums, and metrics
 ├── notebooks/                         # Exploratory data analysis and experimentation notebooks
 ├── reports/
-│   ├── figures/                       # Generated EDA charts (7 static PNGs)
+│   ├── figures/                       # Generated EDA (7) and evaluation (5) PNG charts
 │   ├── dataset_acquisition.md         # Task 02 acquisition and verification report
 │   ├── dataset_quality_audit.md       # Task 03 human-readable quality audit report
 │   ├── dataset_quality_metrics.json   # Task 03 machine-readable audit metrics
@@ -58,19 +72,31 @@ LankaAuto-AI/
 │   ├── eda_report.md                  # Task 05 exploratory data analysis report
 │   ├── eda_metrics.json               # Task 05 machine-readable EDA metrics
 │   ├── data_split_report.md           # Task 06 feature schema and leakage-aware split report
-│   └── data_split_metrics.json        # Task 06 machine-readable split and coverage metrics
+│   ├── data_split_metrics.json        # Task 06 machine-readable split and coverage metrics
+│   ├── model_training_report.md       # Tasks 07–09 training and tuning report
+│   ├── model_evaluation_report.md     # Task 10 held-out test and chronological evaluation report
+│   ├── model_metrics.json             # Tasks 07–10 machine-readable metrics
+│   └── tuning_results.json            # Task 09 bounded hyperparameter tuning trials
 ├── src/
 │   ├── data_audit.py                  # Reproducible Task 03 dataset quality audit
 │   ├── preprocessing.py               # Reproducible Task 04 data cleaning pipeline
 │   ├── eda.py                         # Reproducible Task 05 exploratory data analysis
 │   ├── feature_engineering.py         # Task 06 feature schema and deterministic grouping
-│   └── data_split.py                  # Task 06 group-aware & chronological split pipeline
+│   ├── data_split.py                  # Task 06 group-aware & chronological split pipeline
+│   ├── training_utils.py              # Shared split loading, metrics, and persistence helpers
+│   ├── train_baseline.py              # Task 07 Linear Regression (& Ridge comparison)
+│   ├── train_catboost.py              # Task 08 CatBoostRegressor training
+│   ├── tune_model.py                  # Task 09 bounded 10-trial CatBoost tuning
+│   ├── evaluate_models.py             # Task 10 evaluation, subgroups, charts, and persistence
+│   └── train_models.py                # Single CLI entry point for Tasks 07–10
 ├── tests/
 │   ├── test_data_audit.py             # Unit tests for dataset quality audit
 │   ├── test_preprocessing.py          # Unit tests for preprocessing pipeline
 │   ├── test_eda.py                    # Unit tests for exploratory data analysis
 │   ├── test_feature_engineering.py    # Unit tests for feature schema and grouping
-│   └── test_data_split.py             # Unit tests for group-aware & chronological splits
+│   ├── test_data_split.py             # Unit tests for group-aware & chronological splits
+│   ├── test_model_training.py         # Unit tests for training, transforms, and reload
+│   └── test_model_evaluation.py       # Unit tests for metrics, group isolation, and subgroups
 ├── app.py               # Streamlit application entry point
 ├── PROJECT_STATUS.md    # Incremental task progress and validation log
 ├── README.md            # Project documentation
@@ -110,13 +136,14 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-### 4. Run the Reproducible Data, EDA, Split Pipelines, and Tests
+### 4. Run the Reproducible Data, EDA, Split, Training Pipelines, and Tests
 
 ```powershell
 python -m src.data_audit
 python -m src.preprocessing
 python -m src.eda
 python -m src.data_split
+python -m src.train_models
 pytest -v
 ```
 
@@ -128,9 +155,8 @@ streamlit run app.py
 
 ## Current Limitations
 
-- **Development Stage:** Tasks 01–06 are complete (environment setup, dataset acquisition/license documentation, quality audit, cleaning/preprocessing, EDA, and feature schema/leakage-aware data splitting). Model training (Tasks 07–10) has not started.
-- **Historical Listing Prices Only:** Listings span `2024-12-03` to `2025-02-05` (`64` days) and represent seller-posted asking prices rather than current market transaction prices.
+- **Development Stage:** Tasks 01–10 are complete (data engineering, EDA, leakage-aware splitting, baseline & CatBoost training, hyperparameter tuning, and final evaluation). Inference pipeline and Streamlit prediction UI integration (Task 11+) have not started; `app.py` remains the placeholder status page.
+- **Historical Listing Prices Only:** Listings span `2024-12-03` to `2025-02-05` (`64` days) and represent seller-posted asking prices rather than current 2026 market transaction prices.
 - **No Genuine Odometer Mileage:** `Millage(KM)` was excluded because it was an exact deterministic function of `YOM` (`(2025 - YOM) * 11,000`, `r = -1.0`).
-- **Unseen Rare Models:** `10.81%` of validation rows and `11.07%` of test rows contain `brand_model` pairs unseen in training (`81.44%` training coverage), requiring `handle_unknown="ignore"`, native categorical handling in CatBoost, and future UI low-confidence warnings.
-- **Dataset & Licensing:** Upstream redistribution permissions from Ikman.lk and Riyasewana.com remain unverified, so raw, cleaned, and split CSV files stay excluded from Git. `price` units remain unverified and unconverted.
-- **No Trained Models:** Neither the Linear Regression baseline nor the CatBoost Regressor has been trained yet. `app.py` currently displays an honest initial status page without generating predictions.
+- **Unseen Rare Models:** `10.23%` of test rows contain `brand_model` pairs unseen in the 7,846-row refit training set (CatBoost MAE `11.51` vs `5.56` on seen models), motivating explicit low-confidence warnings in the future application UI.
+- **Dataset & Licensing:** Upstream redistribution permissions from Ikman.lk and Riyasewana.com remain unverified, so raw, cleaned, split CSVs, and binary model files stay excluded from Git. `price` units remain unverified and unconverted.
