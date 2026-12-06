@@ -19,7 +19,7 @@
 - **Processed Local File (Task 04):** `data/processed/vehicles_cleaned.csv` (`9,273` rows × `13` columns, `744,085` bytes; `USED` & `No Leasing` scope; confirmed duplicates, index, and deterministic mileage removed; excluded from Git)
 - **Target Variable:** `price` (`Price` in raw CSV) — vehicle **listing price**, not confirmed transaction or selling price; range `2.65`–`790.0` (original unconverted scale, unit unverified)
 - **License & Governance Status:** Declared **MIT** on Kaggle (confirmed via project owner screenshot), while original marketplace redistribution permissions remain **unverified**. Raw and processed datasets are excluded from Git tracking.
-- **Documentation:** See `data/DATA_CARD.md`, `data/SOURCES.md`, `data/LICENSE_NOTICE.md`, `data/dataset_metadata.json`, `reports/dataset_acquisition.md`, `reports/dataset_quality_audit.md`, and `reports/preprocessing_report.md`.
+- **Documentation:** See `data/DATA_CARD.md`, `data/SOURCES.md`, `data/LICENSE_NOTICE.md`, `data/dataset_metadata.json`, `reports/dataset_acquisition.md`, `reports/dataset_quality_audit.md`, `reports/preprocessing_report.md`, and `reports/eda_report.md`.
 
 ## Proposed Technology Stack
 
@@ -48,18 +48,22 @@ LankaAuto-AI/
 ├── models/                      # Serialized model artifacts (excluded from Git by default)
 ├── notebooks/                   # Exploratory data analysis and experimentation notebooks
 ├── reports/
-│   ├── figures/                       # Generated charts and report figures
+│   ├── figures/                       # Generated EDA charts (7 static PNGs)
 │   ├── dataset_acquisition.md         # Task 02 acquisition and verification report
 │   ├── dataset_quality_audit.md       # Task 03 human-readable quality audit report
 │   ├── dataset_quality_metrics.json   # Task 03 machine-readable audit metrics
 │   ├── preprocessing_report.md        # Task 04 cleaning and preprocessing report
-│   └── preprocessing_metrics.json     # Task 04 machine-readable preprocessing metrics
+│   ├── preprocessing_metrics.json     # Task 04 machine-readable preprocessing metrics
+│   ├── eda_report.md                  # Task 05 exploratory data analysis report
+│   └── eda_metrics.json               # Task 05 machine-readable EDA metrics
 ├── src/
 │   ├── data_audit.py                  # Reproducible Task 03 dataset quality audit
-│   └── preprocessing.py               # Reproducible Task 04 data cleaning pipeline
+│   ├── preprocessing.py               # Reproducible Task 04 data cleaning pipeline
+│   └── eda.py                         # Reproducible Task 05 exploratory data analysis
 ├── tests/
 │   ├── test_data_audit.py             # Unit tests for dataset quality audit
-│   └── test_preprocessing.py          # Unit tests for preprocessing pipeline
+│   ├── test_preprocessing.py          # Unit tests for preprocessing pipeline
+│   └── test_eda.py                    # Unit tests for exploratory data analysis
 ├── app.py               # Streamlit application entry point
 ├── PROJECT_STATUS.md    # Incremental task progress and validation log
 ├── README.md            # Project documentation
@@ -99,11 +103,12 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-### 4. Run the Reproducible Audit, Preprocessing Pipeline, and Tests
+### 4. Run the Reproducible Audit, Preprocessing, EDA, and Tests
 
 ```powershell
 python -m src.data_audit
 python -m src.preprocessing
+python -m src.eda
 pytest -v
 ```
 
@@ -115,7 +120,7 @@ streamlit run app.py
 
 ## Current Limitations
 
-- **Development Stage:** Tasks 01–04 are complete (environment setup, dataset acquisition/license documentation, dataset quality audit, and data cleaning/preprocessing). Exploratory data analysis, splitting, and modeling have not started.
+- **Development Stage:** Tasks 01–05 are complete (environment setup, dataset acquisition/license documentation, dataset quality audit, data cleaning/preprocessing, and exploratory data analysis). Feature engineering, group-aware splitting, and modeling have not started.
 - **Historical Listing Prices Only:** Listings span `2024-12-03` to `2025-02-05` (`64` days) and represent seller-posted asking prices rather than current market transaction prices.
 - **No Genuine Odometer Mileage:** `Millage(KM)` was excluded because it was an exact deterministic function of `YOM` (`(2025 - YOM) * 11,000`, `r = -1.0`).
 - **Dataset & Licensing:** Upstream redistribution permissions from Ikman.lk and Riyasewana.com remain unverified, so raw and processed CSV files stay excluded from Git. `price` units remain unverified and unconverted.

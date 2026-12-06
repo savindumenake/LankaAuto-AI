@@ -3,7 +3,7 @@
 **Project:** LankaAuto AI — Sri Lankan Used Vehicle Price Prediction System  
 **Module:** CM3720 Machine Learning (Individual Continuous Assessment)  
 **Last Updated:** 2026-12-06  
-**Current Phase:** Task 04 Complete (Data Cleaning and Preprocessing)
+**Current Phase:** Task 05 Complete (Exploratory Data Analysis)
 
 ---
 
@@ -58,6 +58,18 @@
 - Verified processed CSV reload integrity, unchanged raw SHA-256, and `.gitignore` exclusion of both raw and processed CSVs.
 - Generated `reports/preprocessing_metrics.json` and `reports/preprocessing_report.md`, and updated `PROJECT_STATUS.md`, `README.md`, and `data/DATA_CARD.md`.
 
+### Task 05: Exploratory Data Analysis (EDA)
+- Implemented reproducible, aggregate-only EDA script in `src/eda.py` (`python -m src.eda`) on branch `feat/exploratory-data-analysis` (branched from `develop`).
+- Verified `data/processed/vehicles_cleaned.csv` (`9,273 × 13`) against its recorded Task 04 SHA-256 checksum without modifying raw or processed data.
+- Generated seven static academic-quality PNG charts in `reports/figures/`: `price_distribution.png`, `top_vehicle_brands.png`, `year_vs_price.png`, `engine_vs_price.png`, `fuel_type_vs_price.png`, `transmission_vs_price.png`, and `numerical_correlation.png`.
+- Generated factual aggregate reports in `reports/eda_metrics.json` and `reports/eda_report.md` with chart interpretations, confounding caveats, and modeling implications.
+- Key verified EDA findings:
+  - `price` (unverified original units) is strongly right-skewed (skewness `3.438`, mean `53.6996`, median `43.5`, IQR `26.5`–`69.8111`, max `790.0`); `log1p(price)` reduces skewness to `-0.2325`.
+  - Top 10 brands cover `90.21%` of listings, led by `TOYOTA` (`2,959`, `31.91%`) and `SUZUKI` (`2,355`, `25.40%`), alongside `1,514` unique models (`1,346` with `n < 10`).
+  - `manufacture_year` shows the strongest numeric association with `price` (Pearson `r = 0.5048`, Spearman `rho = 0.6524`), followed by `engine_cc` (Pearson `r = 0.2001`, Spearman `rho = 0.0949`).
+  - Category price differences (`Hybrid` median `73.75` vs `Petrol` `38.77` vs `Diesel` `25.0`; `Automatic` `61.5` vs `Manual` `22.95`) are strongly confounded by vehicle age (e.g., median year `2015` for `Hybrid` vs `1996` for `Diesel`).
+- Added focused unit tests in `tests/test_eda.py` and verified all `13` tests pass.
+
 ---
 
 ## 2. Technical Decisions
@@ -86,6 +98,8 @@
 | Unit Tests (`pytest`, Task 03) | Passed | `5 passed in 1.84s` (`tests/test_data_audit.py`) |
 | Preprocessing Pipeline (Task 04) | Passed | `python -m src.preprocessing` produced `data/processed/vehicles_cleaned.csv` (`9,273 × 13`, SHA-256 `6CD66020CE020EA6CB141A66F415E09928BDE18387521DE40F2142D4128889E2`), passed reload verification, and kept raw SHA-256 unchanged |
 | Full Test Suite (`pytest`, Task 04) | Passed | `10 passed in 2.31s` (`tests/test_data_audit.py` + `tests/test_preprocessing.py`) |
+| Exploratory Data Analysis (Task 05) | Passed | `python -m src.eda` verified processed SHA-256, generated 7 valid non-empty PNGs in `reports/figures/`, and wrote valid `reports/eda_metrics.json` and `reports/eda_report.md` |
+| Full Test Suite (`pytest`, Task 05) | Passed | `13 passed` (`tests/test_data_audit.py`, `tests/test_preprocessing.py`, `tests/test_eda.py`) |
 
 ---
 
@@ -99,8 +113,7 @@
 - **Historical Listing Scope:** Listings cover `2024-12-03` to `2025-02-05` (`64` days) and represent seller-posted asking prices rather than current transaction prices.
 
 ### Pending Work
-- Task 05: Exploratory Data Analysis (EDA) on `data/processed/vehicles_cleaned.csv`.
-- Task 06: Leakage-aware train/validation/test splitting (group-aware / chronological evaluation) and feature pipeline setup.
+- Task 06: Feature engineering and leakage-aware data splitting (group-aware splitting recommended based on `1,017` possible core-attribute duplicates, plus chronological check).
 - Baseline modeling (Linear Regression) and evaluation metrics.
 - Advanced modeling (CatBoost Regressor), hyperparameter tuning, and comparison against baseline.
 - Model serialization (`joblib`) and integration into `app.py`.
@@ -110,4 +123,4 @@
 
 ## 5. Next Task
 
-**Task 05 – Exploratory Data Analysis (Pending User Instruction):** Analyze feature distributions, target relationships, skewness, brand/model patterns, and temporal trends on `data/processed/vehicles_cleaned.csv`. Do not proceed until explicitly instructed.
+**Task 06 – Feature Engineering and Data Splitting (Pending User Instruction):** Implement leakage-free feature engineering and a **group-aware evaluation split** (using the 7-column core vehicle key so relisted vehicles cannot leak across train and test sets, alongside a chronological validation check). Do not proceed until explicitly instructed.
