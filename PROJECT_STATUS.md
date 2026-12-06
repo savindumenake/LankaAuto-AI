@@ -3,7 +3,7 @@
 **Project:** LankaAuto AI — Sri Lankan Used Vehicle Price Prediction System  
 **Module:** CM3720 Machine Learning (Individual Continuous Assessment)  
 **Last Updated:** 2026-12-06  
-**Current Phase:** Task 05 Complete (Exploratory Data Analysis)
+**Current Phase:** Task 06 Complete (Feature Engineering and Leakage-Aware Data Splitting)
 
 ---
 
@@ -70,6 +70,17 @@
   - Category price differences (`Hybrid` median `73.75` vs `Petrol` `38.77` vs `Diesel` `25.0`; `Automatic` `61.5` vs `Manual` `22.95`) are strongly confounded by vehicle age (e.g., median year `2015` for `Hybrid` vs `1996` for `Diesel`).
 - Added focused unit tests in `tests/test_eda.py` and verified all `13` tests pass.
 
+### Task 06: Feature Engineering and Leakage-Aware Data Splitting
+- Implemented authoritative 11-feature schema and deterministic 7-attribute SHA-256 vehicle grouping (`veh_<16-hex>`) in `src/feature_engineering.py`, saving `models/feature_schema.json` (added `!models/feature_schema.json` to `.gitignore` so schema is tracked while model binaries remain excluded).
+- Implemented reproducible group-aware splitting (`GroupShuffleSplit`, `random_state=42`) and secondary chronological ~80/20 evaluation protocol with group purging in `src/data_split.py` (`python -m src.data_split`).
+- Verified primary splits across `8,256` unique vehicle groups (`9,273` rows):
+  - `train`: `6,440` rows (`69.45%`, `5,779` groups), `validation`: `1,406` rows (`15.16%`, `1,238` groups), `test`: `1,427` rows (`15.39%`, `1,239` groups).
+  - Confirmed `0` group overlap, `0` row overlap, `9,273/9,273` rows accounted for, original `price` scale preserved, and deterministic reproducibility.
+- Verified secondary chronological protocol (`cutoff=2025-02-03`): `7,360` purged train rows (`2024-12-03` to `2025-02-02`, after purging `328` rows across `196` overlapping groups) and `1,585` test rows (`2025-02-03` to `2025-02-05`).
+- Recorded training-set feature coverage (`brand`: `97.87%`, `brand_model`: `81.44%`, `fuel_type`: `100.00%`, `transmission`: `100.00%`, `town`: `99.07%`) and documented inference warning guidance for unseen `brand_model` combinations (`10.81%` val rows, `11.07%` test rows).
+- Saved local-only split CSVs (`train.csv`, `validation.csv`, `test.csv`, `split_manifest.csv`, `chrono_train.csv`, `chrono_test.csv`) under `data/processed/` (ignored by `.gitignore`) and wrote `reports/data_split_metrics.json` and `reports/data_split_report.md`.
+- Added focused unit tests in `tests/test_feature_engineering.py` and `tests/test_data_split.py`; full `pytest` suite passed (`18 passed`).
+
 ---
 
 ## 2. Technical Decisions
@@ -100,6 +111,8 @@
 | Full Test Suite (`pytest`, Task 04) | Passed | `10 passed in 2.31s` (`tests/test_data_audit.py` + `tests/test_preprocessing.py`) |
 | Exploratory Data Analysis (Task 05) | Passed | `python -m src.eda` verified processed SHA-256, generated 7 valid non-empty PNGs in `reports/figures/`, and wrote valid `reports/eda_metrics.json` and `reports/eda_report.md` |
 | Full Test Suite (`pytest`, Task 05) | Passed | `13 passed` (`tests/test_data_audit.py`, `tests/test_preprocessing.py`, `tests/test_eda.py`) |
+| Feature Schema & Leakage-Aware Splits (Task 06) | Passed | `python -m src.data_split` verified cleaned SHA-256, saved `models/feature_schema.json`, created deterministic 70/15/15 group splits (`0` group/row overlap) and purged 80/20 chronological splits, and wrote valid `reports/data_split_metrics.json` and `reports/data_split_report.md` |
+| Full Test Suite (`pytest`, Task 06) | Passed | `18 passed in 10.40s` (`test_data_audit`, `test_preprocessing`, `test_eda`, `test_feature_engineering`, `test_data_split`) |
 
 ---
 
@@ -113,14 +126,12 @@
 - **Historical Listing Scope:** Listings cover `2024-12-03` to `2025-02-05` (`64` days) and represent seller-posted asking prices rather than current transaction prices.
 
 ### Pending Work
-- Task 06: Feature engineering and leakage-aware data splitting (group-aware splitting recommended based on `1,017` possible core-attribute duplicates, plus chronological check).
-- Baseline modeling (Linear Regression) and evaluation metrics.
-- Advanced modeling (CatBoost Regressor), hyperparameter tuning, and comparison against baseline.
-- Model serialization (`joblib`) and integration into `app.py`.
+- Tasks 07–10: Baseline model training (`LinearRegression` pipeline + optional `Ridge`), advanced `CatBoostRegressor` training, hyperparameter tuning (group-aware CV / validation set), and final untouched test-set + secondary chronological evaluation.
+- Model serialization (`joblib`) and Streamlit application integration (`app.py`) with unseen/rare category warnings.
 - End-to-end tests (`pytest`) and deployment to Streamlit Community Cloud.
 
 ---
 
 ## 5. Next Task
 
-**Task 06 – Feature Engineering and Data Splitting (Pending User Instruction):** Implement leakage-free feature engineering and a **group-aware evaluation split** (using the 7-column core vehicle key so relisted vehicles cannot leak across train and test sets, alongside a chronological validation check). Do not proceed until explicitly instructed.
+**Next Milestone — Tasks 07–10 (Pending User Instruction):** Baseline Linear Regression training, CatBoost Regressor training, hyperparameter tuning (using training folds / validation set only), and final evaluation on the untouched primary test set plus the secondary chronological robustness split. Do not proceed until explicitly instructed.

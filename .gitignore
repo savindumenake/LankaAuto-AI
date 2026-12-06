@@ -38,6 +38,7 @@ data/processed/*
 # Trained model binaries and training artifacts
 models/*
 !models/.gitkeep
+!models/feature_schema.json
 catboost_info/
 
 # Logs and temporary files
