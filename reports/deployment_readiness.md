@@ -1,7 +1,9 @@
-# Deployment Readiness Review — LankaAuto AI (Task 11)
+# Deployment Readiness Review — LankaAuto AI (Tasks 11, 17–18)
 
 **Project:** LankaAuto AI — Sri Lankan Used Vehicle Price Prediction System  
 **Target Platform:** Streamlit Community Cloud  
+**Live Application URL:** https://lankaauto-ai.streamlit.app/  
+**GitHub Repository:** https://github.com/savindumenake/LankaAuto-AI  
 **Module:** CM3720 Machine Learning (Individual Continuous Assessment)
 
 ---
@@ -10,11 +12,11 @@
 
 | Artifact | Path | Size | SHA-256 | Current Git Status | Required at Runtime? |
 |---|---|---:|---|---|---|
-| Selected CatBoost Model | `models/catboost_model.cbm` | `5,626,500` bytes (~5.37 MiB) | `301868837DCC9369FE39B375D7A55F5606A4F2894375D1B34401119CB22AA905` | Trackable (`!models/catboost_model.cbm`) | **Yes** |
+| Selected CatBoost Model | `models/catboost_model.cbm` | `5,626,500` bytes (~5.37 MiB) | `301868837DCC9369FE39B375D7A55F5606A4F2894375D1B34401119CB22AA905` | Tracked on `main` (`!models/catboost_model.cbm`) | **Yes** |
 | Baseline Linear Pipeline | `models/baseline_linear_pipeline.joblib` | `38,643` bytes (~37.7 KiB) | `712F8EC614B93720C01C28AE94E2E9F1EF479002DB4F4A12FE172D11401D5363` | Ignored (`models/*`) | No (academic comparison only) |
 | Model Metadata | `models/model_metadata.json` | `3,964` bytes | `336D2A8A8AE1B57779467767B58DAFFD75C50ADA54B45EAD86CA9EEF7903B470` | Tracked (`!models/model_metadata.json`) | **Yes** |
 | Feature Schema | `models/feature_schema.json` | `6,669` bytes | `6BD3808D03CB6F00C715E4FF7D471B412D4824D71C34919DA474BB3896BE919B` | Tracked (`!models/feature_schema.json`) | **Yes** |
-| Training Coverage Metadata | `models/training_coverage.json` | `82,816` bytes (~80.9 KiB) | `1DD91096A07BF59BFAA145021B0FE288F32B0F00326F3C5CABF739E2FFBFB8A3` | Trackable (`!models/training_coverage.json`) | **Yes** (for UI dropdowns & warnings) |
+| Training Coverage Metadata | `models/training_coverage.json` | `82,816` bytes (~80.9 KiB) | `1DD91096A07BF59BFAA145021B0FE288F32B0F00326F3C5CABF739E2FFBFB8A3` | Tracked on `main` (`!models/training_coverage.json`) | **Yes** (for UI dropdowns & warnings) |
 
 ---
 
@@ -53,8 +55,8 @@ Because `models/catboost_model.cbm` (`5.37 MiB`) and `models/training_coverage.j
 
 ---
 
-## 5. Remaining Deployment & Governance Blockers
+## 5. Deployment Status & Remaining Governance Notes
 
-1. **Upstream Licensing Uncertainty (Acknowledged):** Original marketplace (Ikman.lk / Riyasewana.com) redistribution rights have not been independently verified and no third-party legal clearance has been obtained. The project owner has elected to proceed with academic deployment of the derived model and aggregate coverage metadata while keeping all raw and processed CSVs strictly excluded from Git.
-2. **Unverified Price Unit:** Model outputs remain in original dataset units; UI display formats values in LKR (`× 100,000`) and Lakhs under the documented working assumption with explicit disclosure.
-3. **Public Deployment Ready for Manual Push & Launch (Tasks 17–18):** `.gitignore` now allows `models/catboost_model.cbm` and `models/training_coverage.json`, and all 36 runtime files are verified locally. Actual deployment on `https://share.streamlit.io/` and live URL verification remain pending manual Git merge/push and cloud launch.
+1. **Public Deployment Live (Task 17–18):** Deployed on Streamlit Community Cloud at **https://lankaauto-ai.streamlit.app/** from `savindumenake/LankaAuto-AI` (`main` @ `1e1eaa7`). Project owner screenshots confirm all four cloud-hosted pages render cleanly. Automated Chrome DevTools browser checks could not run in the local environment (`DevToolsActivePort` unavailable); see `reports/production_verification_checklist.md` for verified vs. pending manual checks.
+2. **Upstream Licensing Uncertainty (Acknowledged):** Original marketplace (Ikman.lk / Riyasewana.com) redistribution rights have not been independently verified and no third-party legal clearance has been obtained. The project owner elected to proceed with academic deployment of the derived model and aggregate coverage metadata while keeping all raw, cleaned, and split CSV files strictly excluded from Git and refraining from independent dataset republication.
+3. **Unverified Price Unit:** Model outputs remain in original dataset units; UI display formats values in LKR (`× 100,000`) and Lakhs under the documented working assumption with explicit disclosure.

@@ -1,145 +1,132 @@
 # LankaAuto AI — Sri Lankan Used Vehicle Price Prediction System
 
-## Project Objective
+[![Live App](https://img.shields.io/badge/Streamlit_Cloud-Live_App-0F2C59?style=flat-square)](https://lankaauto-ai.streamlit.app/)
+[![GitHub Repository](https://img.shields.io/badge/GitHub-savindumenake%2FLankaAuto--AI-24292E?style=flat-square)](https://github.com/savindumenake/LankaAuto-AI)
+[![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?style=flat-square)](https://www.python.org/)
 
-**LankaAuto AI** is a supervised machine learning project aimed at predicting used vehicle listing prices in Sri Lanka using a real local dataset. The system is designed to progress incrementally from data validation and exploratory analysis to baseline and advanced regression modeling, concluding with an interactive web application deployed on Streamlit Community Cloud.
+- **Live Application:** https://lankaauto-ai.streamlit.app/
+- **GitHub Repository:** https://github.com/savindumenake/LankaAuto-AI
+- **Original Kaggle Dataset:** https://www.kaggle.com/datasets/prasadnirmal/srilankan-second-vehiclecar-price-dataset
+- **Academic Data Card:** [data/DATA_CARD.md](data/DATA_CARD.md)
+- **Academic Submission Evidence:** [reports/submission_evidence.md](reports/submission_evidence.md)
 
-## Academic Context
+---
 
-- **Module:** CM3720 Machine Learning (Individual Continuous Assessment)
-- **Problem Formulation:** Supervised Regression (predicting continuous vehicle listing prices)
+## 1. Project Introduction
 
-## Dataset Information
+**LankaAuto AI** is an end-to-end supervised machine learning system and public web application for estimating used vehicle listing prices in Sri Lanka. Built for **CM3720 — Machine Learning (Individual Continuous Assessment)**, the project progresses systematically from raw dataset acquisition, quality auditing, cleaning, and exploratory analysis through leakage-aware data splitting, baseline and tuned gradient-boosted regression modeling, strict inference validation, and deployment on Streamlit Community Cloud.
 
-- **Dataset Name:** SriLankan Vehicle(Car) Price Dataset
-- **Publisher:** Prasad Nirmal (Kaggle)
-- **Source URL:** https://www.kaggle.com/datasets/prasadnirmal/srilankan-second-vehiclecar-price-dataset
-- **Original Marketplaces:** Ikman.lk and Riyasewana.com
-- **Verified Raw Local File:** `data/raw/car_price_dataset.csv` (`9,788` rows × `17` columns, `1,401,533` bytes; listing dates `2024-12-03` to `2025-02-05`; excluded from Git)
-- **Processed Local File (Task 04):** `data/processed/vehicles_cleaned.csv` (`9,273` rows × `13` columns, `744,085` bytes; `USED` & `No Leasing` scope; confirmed duplicates, index, and deterministic mileage removed; excluded from Git)
-- **Target Variable:** `price` (`Price` in raw CSV) — vehicle **listing price**, not confirmed transaction or selling price; range `2.65`–`790.0` (original unconverted scale, unit unverified)
-- **License & Governance Status:** Declared **MIT** on Kaggle (confirmed via project owner screenshot), while original marketplace redistribution permissions remain **unverified**. Raw and processed datasets are excluded from Git tracking.
-- **Documentation:** See `data/DATA_CARD.md`, `data/SOURCES.md`, `data/LICENSE_NOTICE.md`, `data/PUBLICATION_DESCRIPTION.md`, `data/dataset_metadata.json`, `models/feature_schema.json`, `models/model_metadata.json`, `reports/dataset_acquisition.md`, `reports/dataset_quality_audit.md`, `reports/preprocessing_report.md`, `reports/eda_report.md`, `reports/data_split_report.md`, `reports/model_training_report.md`, `reports/model_evaluation_report.md`, `reports/inference_report.md`, `reports/application_report.md`, `reports/deployment_readiness.md`, `reports/dataset_publication_review.md`, `reports/dataset_publication_checklist.md`, `reports/deployment_guide.md`, and `reports/production_verification_checklist.md`.
+---
 
-## Model Evaluation Summary (Tasks 07–10)
+## 2. Problem Statement
 
-All models were selected strictly on the validation set (`n = 1,406`, primary metric: original-scale MAE), refit on `train + validation` (`n = 7,846`, zero group overlap with test), and evaluated once on the untouched held-out test set (`n = 1,427`) in **original unconverted dataset units**:
+Used vehicle pricing in Sri Lanka is fragmented across online classifieds with high brand/model cardinality (`47` brands, `1,514` models), wide age and engine capacity variation, and strong nonlinear interactions across fuel type, transmission, and vehicle specifications. Buyers and sellers lack a transparent, data-driven benchmark that accounts for both common models and rarely seen trims.
 
-| Model | Target Transform | Val MAE (n=1,406) | Test MAE (n=1,427) | Test RMSE | Test R² | Chrono Test MAE (n=1,585) |
-|---|---|---:|---:|---:|---:|---:|
-| Baseline (`linear_regression_log1p`) | `log1p` | `6.2977` | `7.1357` | `20.2873` | `0.8113` | `6.8362` |
-| **Selected:** Tuned CatBoost (`T09_raw_d8_lr005_i800_l25`) | `raw` | `5.8117` | **`6.1654`** | **`12.6881`** | **`0.9262`** | **`6.1314`** |
+LankaAuto AI formulates this as a **supervised regression** problem predicting continuous used vehicle listing prices (`price`) from `11` verified vehicle attributes (`5` categorical, `2` numeric, `4` binary equipment indicators), strictly scoped to **USED** vehicles with **No Leasing**.
 
-- **Why Linear Regression Baseline:** Fast, interpretable linear reference (`OneHotEncoder(handle_unknown="ignore")` + `StandardScaler` + binary passthrough).
-- **Why CatBoost Advanced Model:** Native handling of high-cardinality categoricals (`brand`, `model`, `town`) and nonlinear interactions, reducing held-out test MAE by `13.60%`, RMSE by `37.46%`, and unseen `brand_model` MAE from `24.28` to `11.51`.
-- **Saved Local Model Artifacts (Ignored by Git):** `models/catboost_model.cbm` (recommended deployment model) and `models/baseline_linear_pipeline.joblib`; tracked metadata in `models/model_metadata.json`.
+---
 
-## Proposed Technology Stack
+## 3. Application Features
 
-- **Language & Runtime:** Python 3.12
-- **Data Processing:** `pandas`, `numpy`
-- **Machine Learning:**
-  - Baseline model: Linear Regression (`scikit-learn`)
-  - Advanced model: CatBoost Regressor (`catboost`)
-- **Visualization:** `matplotlib`, `seaborn`, `plotly`
-- **Model Persistence:** `joblib`
-- **Web Application & Deployment:** `streamlit`, Streamlit Community Cloud
-- **Testing:** `pytest`
+The deployed Streamlit application ([https://lankaauto-ai.streamlit.app/](https://lankaauto-ai.streamlit.app/)) provides four pages backed by the live trained CatBoost model (`models/catboost_model.cbm`) with zero runtime dependency on raw or processed CSV files:
 
-## Project Structure
+1. **Overview:** Verified project KPIs (`9,788` raw records, `9,273` cleaned records, `7,846` refit training records, `11` canonical features, CatBoost held-out test R² `0.9262` and MAE `LKR 616,540` / `6.17 Lakhs`), system summary, and direct navigation to the estimator.
+2. **Price Estimator:** Interactive 11-feature form with dependent Brand → Model dropdowns, custom/unseen model entry support, strict input validation (`src/input_validation.py`), and live predictions via `src/inference.py`.
+   - Displays formatted **Sri Lankan Rupees (LKR)** prominently (`prediction × 100,000`, e.g., `LKR 7,869,160`) with the equivalent **Lakhs** (`78.69 Lakhs`) directly underneath.
+   - Emits transparent training-set coverage badges (`Common`, `Rare`, `Unseen`) derived from aggregate training counts (`models/training_coverage.json`) without fabricating confidence intervals.
+   - Displays mandatory historical data (`3 December 2024 to 5 February 2025`) and currency assumption disclosures alongside every estimate.
+3. **Model Performance:** Held-out test comparison (`n = 1,427`) between Linear Regression Baseline and Tuned CatBoost, bounded 10-trial tuning summary, seen/rare/unseen `brand_model` subgroup diagnostics, secondary chronological validation (`n = 1,585`, 3-day window caveat), and 5 evaluation charts.
+4. **Dataset & Methodology:** Full provenance, cleaning reconciliation (`9,788` → `9,273`), removal of deterministic mileage, 11-feature schema, leakage-aware group splitting (`6,440` / `1,406` / `1,427`), and 4 aggregate EDA charts (zero row-level listing exposure).
+
+---
+
+## 4. System Architecture
 
 ```text
-LankaAuto-AI/
-├── .streamlit/
-│   └── config.toml                    # Restrained navy/white/neutral Streamlit theme
-├── ui/
-│   ├── components.py                  # Cached artifact loaders and shared UI helpers
-│   ├── overview.py                    # Overview page with verified KPIs and workflow
-│   ├── price_estimator.py             # 11-feature Price Estimator backed by src.inference
-│   ├── model_performance.py           # Held-out test, subgroup, and chronological dashboard
-│   └── dataset_methodology.py         # Provenance, cleaning, group splits, and EDA highlights
-├── data/
-│   ├── raw/                     # Raw datasets (excluded from Git via .gitignore)
-│   ├── processed/               # Processed datasets (excluded from Git until verified)
-│   ├── DATA_CARD.md             # Dataset overview, schema, limitations, open questions
-│   ├── LICENSE_NOTICE.md        # Declared MIT license and unverified upstream rights
-│   ├── SOURCES.md               # Kaggle source, original marketplaces, attribution
-│   └── dataset_metadata.json    # Machine-readable checksum, schema, and provenance
-├── models/
-│   ├── feature_schema.json            # Task 06 11-feature schema (binaries excluded from Git)
-│   └── model_metadata.json            # Tasks 07–10 model metadata, checksums, and metrics
-├── notebooks/                         # Exploratory data analysis and experimentation notebooks
-├── reports/
-│   ├── figures/                       # Generated EDA (7) and evaluation (5) PNG charts
-│   ├── dataset_acquisition.md         # Task 02 acquisition and verification report
-│   ├── dataset_quality_audit.md       # Task 03 human-readable quality audit report
-│   ├── dataset_quality_metrics.json   # Task 03 machine-readable audit metrics
-│   ├── preprocessing_report.md        # Task 04 cleaning and preprocessing report
-│   ├── preprocessing_metrics.json     # Task 04 machine-readable preprocessing metrics
-│   ├── eda_report.md                  # Task 05 exploratory data analysis report
-│   ├── eda_metrics.json               # Task 05 machine-readable EDA metrics
-│   ├── data_split_report.md           # Task 06 feature schema and leakage-aware split report
-│   ├── data_split_metrics.json        # Task 06 machine-readable split and coverage metrics
-│   ├── model_training_report.md       # Tasks 07–09 training and tuning report
-│   ├── model_evaluation_report.md     # Task 10 held-out test and chronological evaluation report
-│   ├── model_metrics.json             # Tasks 07–10 machine-readable metrics
-│   ├── tuning_results.json            # Task 09 bounded hyperparameter tuning trials
-│   ├── inference_report.md            # Task 11 inference contract and smoke-test report
-│   ├── deployment_readiness.md        # Tasks 11/15 Streamlit Cloud deployment readiness review
-│   └── application_report.md          # Tasks 12–15 Streamlit application implementation report
-├── src/
-│   ├── data_audit.py                  # Reproducible Task 03 dataset quality audit
-│   ├── preprocessing.py               # Reproducible Task 04 data cleaning pipeline
-│   ├── eda.py                         # Reproducible Task 05 exploratory data analysis
-│   ├── feature_engineering.py         # Task 06 feature schema and deterministic grouping
-│   ├── data_split.py                  # Task 06 group-aware & chronological split pipeline
-│   ├── training_utils.py              # Shared split loading, metrics, and persistence helpers
-│   ├── train_baseline.py              # Task 07 Linear Regression (& Ridge comparison)
-│   ├── train_catboost.py              # Task 08 CatBoostRegressor training
-│   ├── tune_model.py                  # Task 09 bounded 10-trial CatBoost tuning
-│   ├── evaluate_models.py             # Task 10 evaluation, subgroups, charts, and persistence
-│   ├── train_models.py                # Single CLI entry point for Tasks 07–10
-│   ├── coverage_metadata.py           # Task 11 aggregate training coverage builder & lookup
-│   ├── input_validation.py            # Task 11 strict 11-feature prediction input contract
-│   ├── model_loader.py                # Task 11 SHA-256 verified cached native CatBoost loader
-│   └── inference.py                   # Task 11 reusable inference service & CLI smoke test
-├── tests/
-│   ├── test_data_audit.py             # Unit tests for dataset quality audit
-│   ├── test_preprocessing.py          # Unit tests for preprocessing pipeline
-│   ├── test_eda.py                    # Unit tests for exploratory data analysis
-│   ├── test_feature_engineering.py    # Unit tests for feature schema and grouping
-│   ├── test_data_split.py             # Unit tests for group-aware & chronological splits
-│   ├── test_model_training.py         # Unit tests for training, transforms, and reload
-│   ├── test_model_evaluation.py       # Unit tests for metrics, group isolation, and subgroups
-│   ├── test_input_validation.py       # Unit tests for Task 11 input validation contract
-│   ├── test_inference.py              # Unit & integration tests for loader, coverage, inference
-│   └── test_app.py                    # Tasks 12–15 Streamlit AppTest integration tests
-├── app.py               # Streamlit multi-page application entry point
-├── PROJECT_STATUS.md    # Incremental task progress and validation log
-├── README.md            # Project documentation
-├── requirements.txt     # Direct project dependencies
-└── .gitignore           # Git exclusion rules
+Raw Kaggle CSV (local only, gitignored)
+  └─► src/data_audit.py         ──► reports/dataset_quality_audit.md & .json
+  └─► src/preprocessing.py      ──► data/processed/vehicles_cleaned.csv (9,273 × 13, gitignored)
+  └─► src/eda.py                ──► reports/eda_report.md + 7 PNG figures
+  └─► src/feature_engineering.py ──► models/feature_schema.json (11 canonical features)
+  └─► src/data_split.py         ──► GroupShuffleSplit (6,440 / 1,406 / 1,427) + Chrono Split
+  └─► src/train_models.py       ──► Baseline (joblib, gitignored) + Tuned CatBoost (.cbm)
+  └─► src/coverage_metadata.py  ──► models/training_coverage.json (aggregate counts only)
+                                         │
+                                         ▼
+                     ┌──────────────────────────────────────┐
+                     │  Runtime Inference & Web Application │
+                     │  (Zero runtime CSV dependency)       │
+                     ├──────────────────────────────────────┤
+                     │  src/model_loader.py  (SHA-256 check)│
+                     │  src/input_validation.py (11 fields) │
+                     │  src/inference.py     (CatBoost raw) │
+                     │  app.py + ui/*        (4-page UI)    │
+                     └──────────────────────────────────────┘
+                                         │
+                                         ▼
+              Streamlit Community Cloud (https://lankaauto-ai.streamlit.app/)
 ```
 
-## Local Setup Instructions
+---
 
-### 1. Clone or Open the Repository
+## 5. Dataset & Machine Learning Methodology
 
-```powershell
-cd path\to\LankaAuto-AI
+- **Source & Scope:** *SriLankan Vehicle(Car) Price Dataset* published on Kaggle by **Prasad Nirmal** (compiled from Ikman.lk and Riyasewana.com; listing dates `2024-12-03` to `2025-02-05`). See [data/DATA_CARD.md](data/DATA_CARD.md), [data/SOURCES.md](data/SOURCES.md), and [data/LICENSE_NOTICE.md](data/LICENSE_NOTICE.md).
+- **Data Quality & Cleaning (`9,788` → `9,273` rows, `94.74%` retained):**
+  - Removed `18` confirmed exact duplicate rows (excluding `Unnamed: 0`), `94` `NEW` vehicles, and `403` `Ongoing Lease` listings (`515` total removed, zero double-counting).
+  - Dropped exported index column `Unnamed: 0`, constant `Condition`/`Leasing`, and `Millage(KM)` after Task 03 auditing proved `Millage(KM) = (2025 - YOM) * 11,000` (Pearson `r = -1.0`) across all `9,788` rows.
+  - Preserved original `price` scale (`2.65`–`790.0`, median `43.5`) without altering target values.
+- **Canonical 11-Feature Schema (`models/feature_schema.json`):**
+  - Categorical (`5`): `brand`, `model`, `transmission`, `fuel_type`, `town`
+  - Numeric (`2`): `manufacture_year`, `engine_cc`
+  - Binary (`4`): `air_condition`, `power_steering`, `power_mirror`, `power_window`
+- **Leakage-Aware Splitting:** Constructed deterministic 7-attribute SHA-256 vehicle group keys (`8,256` unique groups across `9,273` rows) and applied `GroupShuffleSplit` (`random_state=42`) to form `train` (`6,440`), `validation` (`1,406`), and `test` (`1,427`) with **zero group overlap** and **zero row overlap**. Added a secondary purged chronological split (`7,360` train → `1,585` test, `2025-02-03` to `2025-02-05`).
+- **Modeling & Tuning:**
+  - **Baseline (`linear_regression_log1p`):** `OneHotEncoder(handle_unknown="ignore")` + `StandardScaler` + `LinearRegression` on `log1p(price)`, selected over raw OLS (`val MAE 6.2977` vs `8.3504`).
+  - **Advanced (`CatBoostRegressor`):** Native high-cardinality categorical handling, tuned across a bounded deterministic 10-trial search on `train → validation` (early stopping `50` rounds). Selected `T09_raw_d8_lr005_i800_l25` (`target_transform=raw`, `depth=8`, `learning_rate=0.05`, `l2_leaf_reg=5.0`, `random_strength=1.0`, `effective_iterations=778`, `val MAE 5.8117`).
+  - **Final Refit & Evaluation:** Locked configuration refit once on `train + validation` (`7,846` rows, zero group overlap with test) and evaluated once on the untouched held-out test set (`1,427` rows).
+
+---
+
+## 6. Actual Model Evaluation Results
+
+All metrics below are exact held-out evaluation results (`n = 1,427`) on the untouched test set. **R² and MAPE are never converted.** Monetary equivalents apply the documented working assumption (`1 dataset unit = 1 LKR Lakh = LKR 100,000`):
+
+| Model | Target Transform | Val MAE (`n=1,406`) | Test MAE (`n=1,427`) | Test RMSE | Test R² | Test MAPE | Chrono Test MAE (`n=1,585`) |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Baseline (`linear_regression_log1p`) | `log1p` | `6.2977` | `7.1357` (`LKR 713,570`) | `20.2873` (`LKR 2,028,730`) | `0.8113` | `14.97%` | `6.8362` |
+| **Selected:** Tuned CatBoost (`T09_raw_d8_lr005_i800_l25`) | `raw` | `5.8117` | **`6.1654` (`LKR 616,540`)** | **`12.6881` (`LKR 1,268,810`)** | **`0.9262`** | **`13.88%`** | **`6.1314`** |
+
+- **Improvement over Baseline:** Tuned CatBoost reduces held-out test MAE by **`13.60%`**, reduces RMSE by **`37.46%`**, increases R² by **`+0.1149`**, and cuts unseen `brand_model` subgroup MAE (`n = 146`, `10.23%` of test) from **`24.28`** to **`11.51`**.
+- **Display Policy:** Model predictions remain unchanged on the original dataset scale; the UI displays formatted LKR (`prediction × 100,000`) prominently with Lakhs underneath and the explicit disclosure: *"Currency conversion assumes the source dataset expresses prices in LKR lakhs."*
+
+---
+
+## 7. Technology Stack
+
+- **Language & Runtime:** Python 3.12 (`3.12.7` verified locally; `3.12` on Streamlit Community Cloud)
+- **Data & Modeling:** `pandas`, `numpy`, `scikit-learn`, `catboost`, `joblib`
+- **Visualization & Web App:** `streamlit`, `matplotlib`, `seaborn`, `plotly`
+- **Automated Testing:** `pytest` (`36` unit and Streamlit `AppTest` integration tests)
+
+---
+
+## 8. Installation & Execution Instructions
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/savindumenake/LankaAuto-AI.git
+cd LankaAuto-AI
 ```
 
-### 2. Create and Activate a Virtual Environment
-
-Using Python 3.12 (recommended for dependency compatibility):
+### 2. Create and Activate a Python 3.12 Virtual Environment
 
 **Windows (PowerShell):**
 ```powershell
 py -3.12 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 ```
-
-*(If Python 3.12 is installed outside the `py` launcher, invoke its full executable path to create `.venv`.)*
 
 **macOS / Linux:**
 ```bash
@@ -149,33 +136,107 @@ source .venv/bin/activate
 
 ### 3. Install Dependencies
 
-```powershell
+```bash
 python -m pip install -r requirements.txt
 ```
 
-### 4. Run the Reproducible Data, Training, Inference Smoke Test, and Test Suite
+### 4. Run the Streamlit Application Locally
 
-```powershell
+The deployed runtime artifacts (`models/catboost_model.cbm`, `models/training_coverage.json`, `models/feature_schema.json`, `models/model_metadata.json`) are included in the repository so the application runs immediately without raw CSV files:
+
+```bash
+streamlit run app.py
+```
+
+### 5. Run the Inference Smoke Test and Automated Test Suite
+
+```bash
+python -m src.inference --demo
+python -m pytest -v
+```
+
+### 6. Reproduce the Full Data & Training Pipeline (Optional — Requires Local Kaggle CSV)
+
+Download `car_price_dataset.csv` from Kaggle into `data/raw/car_price_dataset.csv` and run:
+
+```bash
 python -m src.data_audit
 python -m src.preprocessing
 python -m src.eda
 python -m src.data_split
 python -m src.train_models
 python -m src.coverage_metadata
-python -m src.inference --demo
-pytest -v
 ```
 
-### 5. Run the Streamlit Application
+---
 
-```powershell
-streamlit run app.py
+## 9. Project Structure
+
+```text
+LankaAuto-AI/
+├── .streamlit/
+│   └── config.toml                          # Navy/white/neutral Streamlit theme
+├── .gitattributes                           # Marks *.cbm as binary for cross-OS integrity
+├── .gitignore                               # Excludes datasets, baseline joblib, .venv, secrets
+├── app.py                                   # Streamlit 4-page application entry point
+├── requirements.txt                         # 10 direct Python 3.12 dependencies
+├── README.md                                # Project documentation
+├── PROJECT_STATUS.md                        # Incremental task progress and validation log
+├── ui/
+│   ├── components.py                        # Cached loaders, LKR/Lakhs formatters, UI helpers
+│   ├── overview.py                          # Overview page
+│   ├── price_estimator.py                   # 11-feature interactive Price Estimator
+│   ├── model_performance.py                 # Evaluation, tuning, subgroup, and chrono dashboard
+│   └── dataset_methodology.py               # Provenance, cleaning, splits, and EDA highlights
+├── src/
+│   ├── data_audit.py                        # Task 03 quality audit
+│   ├── preprocessing.py                     # Task 04 cleaning pipeline
+│   ├── eda.py                               # Task 05 aggregate EDA & charts
+│   ├── feature_engineering.py               # Task 06 11-feature schema & group keys
+│   ├── data_split.py                        # Task 06 group-aware & chronological splits
+│   ├── training_utils.py                    # Shared split loading, metrics, persistence
+│   ├── train_baseline.py                    # Task 07 Linear Regression (& Ridge reference)
+│   ├── train_catboost.py                    # Task 08 CatBoostRegressor training
+│   ├── tune_model.py                        # Task 09 bounded 10-trial tuning
+│   ├── evaluate_models.py                   # Task 10 evaluation, subgroups, charts
+│   ├── train_models.py                      # Unified CLI for Tasks 07–10
+│   ├── coverage_metadata.py                 # Task 11 aggregate training coverage builder
+│   ├── input_validation.py                  # Task 11 strict 11-feature validation contract
+│   ├── model_loader.py                      # Task 11 SHA-256 verified cached model loader
+│   └── inference.py                         # Task 11 reusable inference service & CLI demo
+├── models/
+│   ├── catboost_model.cbm                   # Trained CatBoost model (5.37 MiB, tracked)
+│   ├── training_coverage.json               # Aggregate training counts (80.9 KiB, tracked)
+│   ├── feature_schema.json                  # Canonical 11-feature schema (tracked)
+│   └── model_metadata.json                  # Checksums, hyperparameters, metrics (tracked)
+├── data/
+│   ├── raw/                                 # Raw Kaggle CSV (excluded from Git)
+│   ├── processed/                           # Cleaned & split CSVs (excluded from Git)
+│   ├── DATA_CARD.md                         # Academic Data Card
+│   ├── LICENSE_NOTICE.md                    # Declared MIT license vs unverified upstream rights
+│   ├── SOURCES.md                           # Kaggle & marketplace attribution
+│   ├── PUBLICATION_DESCRIPTION.md           # Governance-ready publication description
+│   └── dataset_metadata.json                # Machine-readable checksum & provenance
+├── reports/
+│   ├── figures/                             # 7 EDA + 5 evaluation PNG charts
+│   ├── submission_evidence.md               # Academic submission evidence summary
+│   ├── deployment_guide.md                  # Streamlit Community Cloud deployment guide
+│   ├── deployment_readiness.md              # Artifact & runtime readiness review
+│   ├── production_verification_checklist.md # Task 18 live verification record
+│   ├── dataset_publication_review.md        # Task 16 governance & licensing review
+│   ├── dataset_publication_checklist.md     # Task 16 governance sign-off checklist
+│   └── *.md / *.json                        # Task 02–15 technical reports & metrics
+└── tests/
+    └── test_*.py                            # 10 pytest modules (36 automated tests)
 ```
 
-## Current Limitations
+---
 
-- **Development Stage:** Tasks 01–16 and Task 17 deployment artifact preparation (`models/catboost_model.cbm` and `models/training_coverage.json` enabled in `.gitignore` per project owner's academic deployment decision, `reports/deployment_guide.md`, and `reports/production_verification_checklist.md`) are complete. Public deployment on Streamlit Community Cloud and Task 18 live URL verification remain pending manual push and cloud launch.
-- **Historical Listing Prices Only:** Listings span `2024-12-03` to `2025-02-05` (`64` days) and represent seller-posted asking prices rather than current 2026 market transaction prices.
-- **No Genuine Odometer Mileage:** `Millage(KM)` was excluded because it was an exact deterministic function of `YOM` (`(2025 - YOM) * 11,000`, `r = -1.0`).
-- **Unseen Rare Models:** `10.23%` of test rows contain `brand_model` pairs unseen in the 7,846-row refit training set (CatBoost MAE `11.51` vs `5.56` on seen models); the Price Estimator emits explicit `Rare` / `Unseen` coverage warnings without fabricating confidence scores.
-- **Dataset & Deployment Governance:** Upstream redistribution permissions from Ikman.lk and Riyasewana.com remain unverified and no third-party legal clearance has been obtained; all raw, cleaned, and split CSV files (plus `models/baseline_linear_pipeline.joblib`) remain strictly excluded from Git. The project owner has elected to include `models/catboost_model.cbm` and `models/training_coverage.json` for academic Streamlit Community Cloud deployment while acknowledging this licensing uncertainty. Model outputs remain on the original dataset scale; UI display converts values to LKR (`× 100,000`) and Lakhs under the documented working assumption that source prices are in LKR lakhs (pending publisher confirmation).
+## 10. Limitations, Governance, and Attribution
+
+- **Historical Listing Prices Only:** Source listings span `2024-12-03` to `2025-02-05` (`64` days) and represent seller-posted asking prices rather than current transaction or valuation prices.
+- **Currency Unit Working Assumption:** The original Kaggle publisher did not explicitly document the `Price` currency unit. Model outputs remain on the original dataset scale; UI display converts values to LKR (`× 100,000`) and Lakhs under the documented working assumption: *"Currency conversion assumes the source dataset expresses prices in LKR lakhs."*
+- **No Genuine Odometer Mileage:** `Millage(KM)` was excluded because it was deterministically computed from `YOM` (`(2025 - YOM) * 11,000`, `r = -1.0`).
+- **Unseen Rare Models:** `10.23%` of held-out test records contain `brand_model` pairs absent from the `7,846`-row refit training set (CatBoost MAE `11.51` vs `5.56` on seen models); the Price Estimator emits explicit `Rare` and `Unseen` warnings.
+- **Dataset Licensing & Governance:** The Kaggle dataset declares an **MIT** license (confirmed via `KaggleLicenseImage.png`), but original marketplace redistribution permissions from **Ikman.lk** (Saltside Technologies AB) and **Riyasewana.com** remain **unverified**, and no third-party legal clearance has been obtained. Accordingly, the cleaned dataset has **not** been independently republished, and all raw, cleaned, and split CSV files (plus `models/baseline_linear_pipeline.joblib`) remain strictly excluded from Git. The project owner elected to include `models/catboost_model.cbm` and `models/training_coverage.json` in the repository for academic Streamlit Community Cloud deployment while explicitly acknowledging this licensing uncertainty.
+- **Attribution:** Source dataset compiled and published on Kaggle by **Prasad Nirmal** ([dataset page](https://www.kaggle.com/datasets/prasadnirmal/srilankan-second-vehiclecar-price-dataset)) from listings on **Ikman.lk** and **Riyasewana.com**.

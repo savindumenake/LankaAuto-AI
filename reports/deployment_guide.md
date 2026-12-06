@@ -2,14 +2,14 @@
 
 **Project:** LankaAuto AI — Sri Lankan Used Vehicle Price Prediction System  
 **Module:** CM3720 Machine Learning (Individual Continuous Assessment)  
-**Target Repository:** `savindumenake/LankaAuto-AI`  
+**Target Repository:** https://github.com/savindumenake/LankaAuto-AI (`savindumenake/LankaAuto-AI`)  
 **Deployment Branch:** `main`  
 **Main Application Entry Point:** `app.py`  
 **Target Python Version:** `3.12` (verified locally on `Python 3.12.7`)  
-**Suggested Subdomain:** `lankaauto-ai`  
+**Live Application URL:** https://lankaauto-ai.streamlit.app/  
 **Deployment Portal:** https://share.streamlit.io/
 
-> **Deployment & Governance Notice:** On `2026-12-06`, the project owner elected to proceed with academic Streamlit Community Cloud deployment using `models/catboost_model.cbm` and `models/training_coverage.json`, acknowledging that upstream marketplace (Ikman.lk / Riyasewana.com) redistribution rights remain unverified and no third-party legal clearance has been obtained. Raw and processed CSV datasets remain strictly excluded from Git. The application is **not yet publicly deployed** until the manual Git push and Streamlit Cloud launch steps below are completed.
+> **Deployment & Governance Notice:** On `2026-12-06`, the project owner elected to proceed with academic Streamlit Community Cloud deployment using `models/catboost_model.cbm` and `models/training_coverage.json`, acknowledging that upstream marketplace (Ikman.lk / Riyasewana.com) redistribution rights remain unverified and no third-party legal clearance has been obtained. Raw, cleaned, and split CSV datasets remain strictly excluded from Git. The application is now **live at https://lankaauto-ai.streamlit.app/** (`main` @ `1e1eaa7`). See `reports/production_verification_checklist.md` for Task 18 verification status.
 
 ---
 
