@@ -2,8 +2,8 @@
 
 **Project:** LankaAuto AI — Sri Lankan Used Vehicle Price Prediction System  
 **Module:** CM3720 Machine Learning (Individual Continuous Assessment)  
-**Last Updated:** 2026-12-05  
-**Current Phase:** Task 03 Complete (Dataset Quality Audit)
+**Last Updated:** 2026-12-06  
+**Current Phase:** Task 06 Complete (Feature Engineering and Leakage-Aware Data Splitting)
 
 ---
 
@@ -49,6 +49,38 @@
   - `Price` (`float64`) ranges from `2.65` to `790.0` (mean `53.4643`, median `43.0`, Q1 `26.25`, Q3 `69.75`, `383` above upper IQR fence `135.0`); unit remains **unverified** and no conversion was applied.
 - Updated `PROJECT_STATUS.md`, `data/DATA_CARD.md`, and `README.md`.
 
+### Task 04: Data Cleaning and Preprocessing
+- Implemented reproducible preprocessing pipeline in `src/preprocessing.py` (`python -m src.preprocessing`) with modular, validated cleaning functions and `pathlib`.
+- Added focused unit tests in `tests/test_preprocessing.py` covering schema validation, index/duplicate removal, USED/No Leasing filtering, binary mapping + unknown-value rejection, target price preservation, row-count reconciliation, and determinism.
+- Executed preprocessing on `data/raw/car_price_dataset.csv` (`9,788 × 17`) to produce `data/processed/vehicles_cleaned.csv` (`9,273 × 13`, `744,085` bytes, SHA-256 `6CD66020CE020EA6CB141A66F415E09928BDE18387521DE40F2142D4128889E2`):
+  - Removed `18` confirmed duplicates (excluding `Unnamed: 0`), `94` `NEW` vehicles, and `403` `Ongoing Lease` listings (`515` total removed; `94.74%` retained; reconciled with zero double-counting).
+  - Dropped `Unnamed: 0`, deterministic `Millage(KM)`, and now-constant `Condition` and `Leasing`; standardized 13 snake_case columns; mapped binary equipment features to `0`/`1`; preserved original `price` scale (`2.65`–`790.0`, median `43.5`) and `listing_date` metadata (`2024-12-03` to `2025-02-05`).
+- Verified processed CSV reload integrity, unchanged raw SHA-256, and `.gitignore` exclusion of both raw and processed CSVs.
+- Generated `reports/preprocessing_metrics.json` and `reports/preprocessing_report.md`, and updated `PROJECT_STATUS.md`, `README.md`, and `data/DATA_CARD.md`.
+
+### Task 05: Exploratory Data Analysis (EDA)
+- Implemented reproducible, aggregate-only EDA script in `src/eda.py` (`python -m src.eda`) on branch `feat/exploratory-data-analysis` (branched from `develop`).
+- Verified `data/processed/vehicles_cleaned.csv` (`9,273 × 13`) against its recorded Task 04 SHA-256 checksum without modifying raw or processed data.
+- Generated seven static academic-quality PNG charts in `reports/figures/`: `price_distribution.png`, `top_vehicle_brands.png`, `year_vs_price.png`, `engine_vs_price.png`, `fuel_type_vs_price.png`, `transmission_vs_price.png`, and `numerical_correlation.png`.
+- Generated factual aggregate reports in `reports/eda_metrics.json` and `reports/eda_report.md` with chart interpretations, confounding caveats, and modeling implications.
+- Key verified EDA findings:
+  - `price` (unverified original units) is strongly right-skewed (skewness `3.438`, mean `53.6996`, median `43.5`, IQR `26.5`–`69.8111`, max `790.0`); `log1p(price)` reduces skewness to `-0.2325`.
+  - Top 10 brands cover `90.21%` of listings, led by `TOYOTA` (`2,959`, `31.91%`) and `SUZUKI` (`2,355`, `25.40%`), alongside `1,514` unique models (`1,346` with `n < 10`).
+  - `manufacture_year` shows the strongest numeric association with `price` (Pearson `r = 0.5048`, Spearman `rho = 0.6524`), followed by `engine_cc` (Pearson `r = 0.2001`, Spearman `rho = 0.0949`).
+  - Category price differences (`Hybrid` median `73.75` vs `Petrol` `38.77` vs `Diesel` `25.0`; `Automatic` `61.5` vs `Manual` `22.95`) are strongly confounded by vehicle age (e.g., median year `2015` for `Hybrid` vs `1996` for `Diesel`).
+- Added focused unit tests in `tests/test_eda.py` and verified all `13` tests pass.
+
+### Task 06: Feature Engineering and Leakage-Aware Data Splitting
+- Implemented authoritative 11-feature schema and deterministic 7-attribute SHA-256 vehicle grouping (`veh_<16-hex>`) in `src/feature_engineering.py`, saving `models/feature_schema.json` (added `!models/feature_schema.json` to `.gitignore` so schema is tracked while model binaries remain excluded).
+- Implemented reproducible group-aware splitting (`GroupShuffleSplit`, `random_state=42`) and secondary chronological ~80/20 evaluation protocol with group purging in `src/data_split.py` (`python -m src.data_split`).
+- Verified primary splits across `8,256` unique vehicle groups (`9,273` rows):
+  - `train`: `6,440` rows (`69.45%`, `5,779` groups), `validation`: `1,406` rows (`15.16%`, `1,238` groups), `test`: `1,427` rows (`15.39%`, `1,239` groups).
+  - Confirmed `0` group overlap, `0` row overlap, `9,273/9,273` rows accounted for, original `price` scale preserved, and deterministic reproducibility.
+- Verified secondary chronological protocol (`cutoff=2025-02-03`): `7,360` purged train rows (`2024-12-03` to `2025-02-02`, after purging `328` rows across `196` overlapping groups) and `1,585` test rows (`2025-02-03` to `2025-02-05`).
+- Recorded training-set feature coverage (`brand`: `97.87%`, `brand_model`: `81.44%`, `fuel_type`: `100.00%`, `transmission`: `100.00%`, `town`: `99.07%`) and documented inference warning guidance for unseen `brand_model` combinations (`10.81%` val rows, `11.07%` test rows).
+- Saved local-only split CSVs (`train.csv`, `validation.csv`, `test.csv`, `split_manifest.csv`, `chrono_train.csv`, `chrono_test.csv`) under `data/processed/` (ignored by `.gitignore`) and wrote `reports/data_split_metrics.json` and `reports/data_split_report.md`.
+- Added focused unit tests in `tests/test_feature_engineering.py` and `tests/test_data_split.py`; full `pytest` suite passed (`18 passed`).
+
 ---
 
 ## 2. Technical Decisions
@@ -75,29 +107,31 @@
 | Metadata JSON & Git Exclusion (Task 02) | Passed | `data/dataset_metadata.json` parsed as valid JSON; `data/raw/car_price_dataset.csv` confirmed ignored by `.gitignore` while documentation files remain trackable |
 | Dataset Quality Audit (Task 03) | Passed | `python -m src.data_audit` completed cleanly; SHA-256 verified unchanged; generated valid `reports/dataset_quality_metrics.json` and `reports/dataset_quality_audit.md` |
 | Unit Tests (`pytest`, Task 03) | Passed | `5 passed in 1.84s` (`tests/test_data_audit.py`) |
+| Preprocessing Pipeline (Task 04) | Passed | `python -m src.preprocessing` produced `data/processed/vehicles_cleaned.csv` (`9,273 × 13`, SHA-256 `6CD66020CE020EA6CB141A66F415E09928BDE18387521DE40F2142D4128889E2`), passed reload verification, and kept raw SHA-256 unchanged |
+| Full Test Suite (`pytest`, Task 04) | Passed | `10 passed in 2.31s` (`tests/test_data_audit.py` + `tests/test_preprocessing.py`) |
+| Exploratory Data Analysis (Task 05) | Passed | `python -m src.eda` verified processed SHA-256, generated 7 valid non-empty PNGs in `reports/figures/`, and wrote valid `reports/eda_metrics.json` and `reports/eda_report.md` |
+| Full Test Suite (`pytest`, Task 05) | Passed | `13 passed` (`tests/test_data_audit.py`, `tests/test_preprocessing.py`, `tests/test_eda.py`) |
+| Feature Schema & Leakage-Aware Splits (Task 06) | Passed | `python -m src.data_split` verified cleaned SHA-256, saved `models/feature_schema.json`, created deterministic 70/15/15 group splits (`0` group/row overlap) and purged 80/20 chronological splits, and wrote valid `reports/data_split_metrics.json` and `reports/data_split_report.md` |
+| Full Test Suite (`pytest`, Task 06) | Passed | `18 passed in 10.40s` (`test_data_audit`, `test_preprocessing`, `test_eda`, `test_feature_engineering`, `test_data_split`) |
 
 ---
 
 ## 4. Pending Work and Unresolved Issues
 
 ### Unresolved Issues
-- **Upstream Redistribution Rights:** Original marketplaces (Ikman.lk and Riyasewana.com) redistribution permissions have not been independently verified; raw and processed datasets remain local-only and excluded from Git.
-- **Unverified Price Unit:** `Price` ranges from `2.65` to `790.0` (median `43.0`), numerically consistent with LKR lakhs (`100,000 LKR`), but unconfirmed by the publisher; no currency conversion has been performed.
-- **`Ongoing Lease` Target Semantics:** `404` rows are labeled `'Ongoing Lease'`; Task 04 must verify whether these quote full vehicle prices or down-payment/hand prices.
-- **Possible Relisted Duplicates:** `1,099` extra rows share core vehicle attributes (beyond `18` confirmed exact non-index duplicates); group-aware splitting must be evaluated to prevent train/test leakage.
-- **Deterministic `Millage(KM)`:** `Millage(KM)` is exactly `(2025 - YOM) * 11,000` for all `9,788` rows; must be dropped before modeling to avoid exact multicollinearity in Linear Regression.
-- **Local License Screenshot:** `KaggleLicenseImage.png` remains untracked in the project root; decide whether to ignore, archive locally, or move outside the repository before committing.
+- **Upstream Redistribution Rights:** Original marketplaces (Ikman.lk and Riyasewana.com) redistribution permissions have not been independently verified; both raw and processed CSV files remain local-only and excluded from Git.
+- **Unverified Price Unit:** `price` in the cleaned dataset ranges from `2.65` to `790.0` (median `43.5`), numerically consistent with LKR lakhs (`100,000 LKR`), but unconfirmed by the publisher; no currency conversion has been performed.
+- **Possible Relisted Duplicates:** `231` extra rows share all cleaned columns except `listing_date`, and `1,017` extra rows share the core vehicle group key (`brand`, `model`, `manufacture_year`, `engine_cc`, `transmission`, `fuel_type`, `town`); Task 06 must use group-aware splitting to prevent train/test leakage.
+- **Absence of Genuine Odometer Mileage:** `Millage(KM)` was dropped because it was deterministically derived from `YOM`; models will rely on `manufacture_year` and vehicle specs without true mileage.
+- **Historical Listing Scope:** Listings cover `2024-12-03` to `2025-02-05` (`64` days) and represent seller-posted asking prices rather than current transaction prices.
 
 ### Pending Work
-- Task 04: Data cleaning, scope filtering (`USED`), deduplication, and preprocessing pipeline.
-- Exploratory Data Analysis (EDA) and feature relationship analysis.
-- Baseline modeling (Linear Regression) and evaluation metrics.
-- Advanced modeling (CatBoost Regressor), hyperparameter tuning, and comparison against baseline.
-- Model serialization (`joblib`) and integration into `app.py`.
+- Tasks 07–10: Baseline model training (`LinearRegression` pipeline + optional `Ridge`), advanced `CatBoostRegressor` training, hyperparameter tuning (group-aware CV / validation set), and final untouched test-set + secondary chronological evaluation.
+- Model serialization (`joblib`) and Streamlit application integration (`app.py`) with unseen/rare category warnings.
 - End-to-end tests (`pytest`) and deployment to Streamlit Community Cloud.
 
 ---
 
 ## 5. Next Task
 
-**Task 04 – Data Cleaning and Preprocessing Pipeline (Pending User Instruction):** Implement the validated cleaning plan (drop `Unnamed: 0` and collinear `Millage(KM)`, remove confirmed duplicates, apply `USED` scope filter, investigate `Ongoing Lease` and extreme `Price` values) without modifying the raw dataset. Do not proceed until explicitly instructed.
+**Next Milestone — Tasks 07–10 (Pending User Instruction):** Baseline Linear Regression training, CatBoost Regressor training, hyperparameter tuning (using training folds / validation set only), and final evaluation on the untouched primary test set plus the secondary chronological robustness split. Do not proceed until explicitly instructed.

@@ -1,0 +1,232 @@
+{
+  "schema_version": "1.0.0",
+  "project": "LankaAuto AI",
+  "prediction_feature_count": 11,
+  "prediction_feature_order": [
+    "brand",
+    "model",
+    "transmission",
+    "fuel_type",
+    "town",
+    "manufacture_year",
+    "engine_cc",
+    "air_condition",
+    "power_steering",
+    "power_mirror",
+    "power_window"
+  ],
+  "feature_groups": {
+    "categorical": [
+      "brand",
+      "model",
+      "transmission",
+      "fuel_type",
+      "town"
+    ],
+    "numerical": [
+      "manufacture_year",
+      "engine_cc"
+    ],
+    "binary": [
+      "air_condition",
+      "power_steering",
+      "power_mirror",
+      "power_window"
+    ]
+  },
+  "target": {
+    "name": "price",
+    "dtype": "float64",
+    "meaning": "Historical vehicle listing price (original unconverted dataset units; not confirmed transaction price).",
+    "constraints": {
+      "nullable": false,
+      "exclusive_min": 0.0
+    }
+  },
+  "metadata": [
+    {
+      "name": "listing_date",
+      "dtype": "string",
+      "format": "YYYY-MM-DD",
+      "meaning": "Historical marketplace posting date; retained for temporal evaluation only and excluded from model inputs."
+    }
+  ],
+  "excluded_from_model_input": {
+    "price": "Target variable (regression output; must never be included in X).",
+    "listing_date": "Historical posting date metadata; used for temporal evaluation only, excluded from model inputs.",
+    "row_id": "Generated row identifier for split manifest reproducibility; excluded from model inputs.",
+    "vehicle_group_id": "Generated deterministic group identifier for leakage-aware splitting; excluded from model inputs.",
+    "primary_split": "Generated split assignment label; excluded from model inputs.",
+    "chronological_split": "Generated secondary split assignment label; excluded from model inputs."
+  },
+  "vehicle_grouping": {
+    "key_columns": [
+      "brand",
+      "model",
+      "manufacture_year",
+      "engine_cc",
+      "transmission",
+      "fuel_type",
+      "town"
+    ],
+    "excluded_from_key": [
+      "price",
+      "listing_date"
+    ],
+    "method": "Deterministic SHA-256 hash (prefixed 'veh_') over canonical JSON tuple of the 7 core attributes.",
+    "interpretation": "Groups represent possible relistings or identical-specification vehicles, not confirmed unique physical vehicles."
+  },
+  "training_time_transformation_policy": {
+    "fitted_in_task06": false,
+    "baseline_model": "LinearRegression in a scikit-learn Pipeline with OneHotEncoder(handle_unknown='ignore'); optional Ridge Regression clearly labeled separately if needed.",
+    "advanced_model": "CatBoostRegressor using native categorical feature handling.",
+    "fit_scope": "Fit all encoders, scalers, and learned transformations strictly on training data (or inside training folds).",
+    "target_transform_option": "Evaluate optional log1p(price) target transformation during training; evaluate all models on the original target scale.",
+    "tuning_and_test_policy": "Use group-aware CV or the designated validation set for tuning; keep the primary test set untouched until final evaluation."
+  },
+  "features": [
+    {
+      "name": "brand",
+      "order": 1,
+      "role": "categorical",
+      "dtype": "string",
+      "meaning": "Vehicle manufacturer / make (e.g., TOYOTA, SUZUKI).",
+      "constraints": {
+        "nullable": false,
+        "non_empty_string": true
+      }
+    },
+    {
+      "name": "model",
+      "order": 2,
+      "role": "categorical",
+      "dtype": "string",
+      "meaning": "Specific vehicle model or trim identifier.",
+      "constraints": {
+        "nullable": false,
+        "non_empty_string": true
+      }
+    },
+    {
+      "name": "transmission",
+      "order": 3,
+      "role": "categorical",
+      "dtype": "string",
+      "meaning": "Transmission type (Automatic or Manual).",
+      "constraints": {
+        "nullable": false,
+        "allowed_values": [
+          "Automatic",
+          "Manual"
+        ]
+      }
+    },
+    {
+      "name": "fuel_type",
+      "order": 4,
+      "role": "categorical",
+      "dtype": "string",
+      "meaning": "Powertrain fuel category.",
+      "constraints": {
+        "nullable": false,
+        "allowed_values": [
+          "Petrol",
+          "Hybrid",
+          "Diesel",
+          "Electric"
+        ]
+      }
+    },
+    {
+      "name": "town",
+      "order": 5,
+      "role": "categorical",
+      "dtype": "string",
+      "meaning": "Sri Lankan town or city listed for the vehicle.",
+      "constraints": {
+        "nullable": false,
+        "non_empty_string": true
+      }
+    },
+    {
+      "name": "manufacture_year",
+      "order": 6,
+      "role": "numerical",
+      "dtype": "int64",
+      "meaning": "Year of vehicle manufacture (no redundant vehicle_age feature added).",
+      "constraints": {
+        "nullable": false,
+        "min": 1950,
+        "max": 2025
+      }
+    },
+    {
+      "name": "engine_cc",
+      "order": 7,
+      "role": "numerical",
+      "dtype": "float64",
+      "meaning": "Engine displacement capacity in cubic centimeters (cc).",
+      "constraints": {
+        "nullable": false,
+        "exclusive_min": 0.0,
+        "max": 8000.0
+      }
+    },
+    {
+      "name": "air_condition",
+      "order": 8,
+      "role": "binary",
+      "dtype": "int64",
+      "meaning": "Air conditioning availability (1 = Available, 0 = Not_Available).",
+      "constraints": {
+        "nullable": false,
+        "allowed_values": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "name": "power_steering",
+      "order": 9,
+      "role": "binary",
+      "dtype": "int64",
+      "meaning": "Power steering availability (1 = Available, 0 = Not_Available).",
+      "constraints": {
+        "nullable": false,
+        "allowed_values": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "name": "power_mirror",
+      "order": 10,
+      "role": "binary",
+      "dtype": "int64",
+      "meaning": "Power mirror availability (1 = Available, 0 = Not_Available).",
+      "constraints": {
+        "nullable": false,
+        "allowed_values": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "name": "power_window",
+      "order": 11,
+      "role": "binary",
+      "dtype": "int64",
+      "meaning": "Power window availability (1 = Available, 0 = Not_Available).",
+      "constraints": {
+        "nullable": false,
+        "allowed_values": [
+          0,
+          1
+        ]
+      }
+    }
+  ]
+}
