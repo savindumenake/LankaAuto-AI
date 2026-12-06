@@ -2,8 +2,8 @@
 
 **Project:** LankaAuto AI — Sri Lankan Used Vehicle Price Prediction System  
 **Module:** CM3720 Machine Learning (Individual Continuous Assessment)  
-**Last Updated:** 2026-12-05  
-**Current Phase:** Task 03 Complete (Dataset Quality Audit)
+**Last Updated:** 2026-12-06  
+**Current Phase:** Task 04 Complete (Data Cleaning and Preprocessing)
 
 ---
 
@@ -49,6 +49,15 @@
   - `Price` (`float64`) ranges from `2.65` to `790.0` (mean `53.4643`, median `43.0`, Q1 `26.25`, Q3 `69.75`, `383` above upper IQR fence `135.0`); unit remains **unverified** and no conversion was applied.
 - Updated `PROJECT_STATUS.md`, `data/DATA_CARD.md`, and `README.md`.
 
+### Task 04: Data Cleaning and Preprocessing
+- Implemented reproducible preprocessing pipeline in `src/preprocessing.py` (`python -m src.preprocessing`) with modular, validated cleaning functions and `pathlib`.
+- Added focused unit tests in `tests/test_preprocessing.py` covering schema validation, index/duplicate removal, USED/No Leasing filtering, binary mapping + unknown-value rejection, target price preservation, row-count reconciliation, and determinism.
+- Executed preprocessing on `data/raw/car_price_dataset.csv` (`9,788 × 17`) to produce `data/processed/vehicles_cleaned.csv` (`9,273 × 13`, `744,085` bytes, SHA-256 `6CD66020CE020EA6CB141A66F415E09928BDE18387521DE40F2142D4128889E2`):
+  - Removed `18` confirmed duplicates (excluding `Unnamed: 0`), `94` `NEW` vehicles, and `403` `Ongoing Lease` listings (`515` total removed; `94.74%` retained; reconciled with zero double-counting).
+  - Dropped `Unnamed: 0`, deterministic `Millage(KM)`, and now-constant `Condition` and `Leasing`; standardized 13 snake_case columns; mapped binary equipment features to `0`/`1`; preserved original `price` scale (`2.65`–`790.0`, median `43.5`) and `listing_date` metadata (`2024-12-03` to `2025-02-05`).
+- Verified processed CSV reload integrity, unchanged raw SHA-256, and `.gitignore` exclusion of both raw and processed CSVs.
+- Generated `reports/preprocessing_metrics.json` and `reports/preprocessing_report.md`, and updated `PROJECT_STATUS.md`, `README.md`, and `data/DATA_CARD.md`.
+
 ---
 
 ## 2. Technical Decisions
@@ -75,22 +84,23 @@
 | Metadata JSON & Git Exclusion (Task 02) | Passed | `data/dataset_metadata.json` parsed as valid JSON; `data/raw/car_price_dataset.csv` confirmed ignored by `.gitignore` while documentation files remain trackable |
 | Dataset Quality Audit (Task 03) | Passed | `python -m src.data_audit` completed cleanly; SHA-256 verified unchanged; generated valid `reports/dataset_quality_metrics.json` and `reports/dataset_quality_audit.md` |
 | Unit Tests (`pytest`, Task 03) | Passed | `5 passed in 1.84s` (`tests/test_data_audit.py`) |
+| Preprocessing Pipeline (Task 04) | Passed | `python -m src.preprocessing` produced `data/processed/vehicles_cleaned.csv` (`9,273 × 13`, SHA-256 `6CD66020CE020EA6CB141A66F415E09928BDE18387521DE40F2142D4128889E2`), passed reload verification, and kept raw SHA-256 unchanged |
+| Full Test Suite (`pytest`, Task 04) | Passed | `10 passed in 2.31s` (`tests/test_data_audit.py` + `tests/test_preprocessing.py`) |
 
 ---
 
 ## 4. Pending Work and Unresolved Issues
 
 ### Unresolved Issues
-- **Upstream Redistribution Rights:** Original marketplaces (Ikman.lk and Riyasewana.com) redistribution permissions have not been independently verified; raw and processed datasets remain local-only and excluded from Git.
-- **Unverified Price Unit:** `Price` ranges from `2.65` to `790.0` (median `43.0`), numerically consistent with LKR lakhs (`100,000 LKR`), but unconfirmed by the publisher; no currency conversion has been performed.
-- **`Ongoing Lease` Target Semantics:** `404` rows are labeled `'Ongoing Lease'`; Task 04 must verify whether these quote full vehicle prices or down-payment/hand prices.
-- **Possible Relisted Duplicates:** `1,099` extra rows share core vehicle attributes (beyond `18` confirmed exact non-index duplicates); group-aware splitting must be evaluated to prevent train/test leakage.
-- **Deterministic `Millage(KM)`:** `Millage(KM)` is exactly `(2025 - YOM) * 11,000` for all `9,788` rows; must be dropped before modeling to avoid exact multicollinearity in Linear Regression.
-- **Local License Screenshot:** `KaggleLicenseImage.png` remains untracked in the project root; decide whether to ignore, archive locally, or move outside the repository before committing.
+- **Upstream Redistribution Rights:** Original marketplaces (Ikman.lk and Riyasewana.com) redistribution permissions have not been independently verified; both raw and processed CSV files remain local-only and excluded from Git.
+- **Unverified Price Unit:** `price` in the cleaned dataset ranges from `2.65` to `790.0` (median `43.5`), numerically consistent with LKR lakhs (`100,000 LKR`), but unconfirmed by the publisher; no currency conversion has been performed.
+- **Possible Relisted Duplicates:** `231` extra rows share all cleaned columns except `listing_date`, and `1,017` extra rows share the core vehicle group key (`brand`, `model`, `manufacture_year`, `engine_cc`, `transmission`, `fuel_type`, `town`); Task 06 must use group-aware splitting to prevent train/test leakage.
+- **Absence of Genuine Odometer Mileage:** `Millage(KM)` was dropped because it was deterministically derived from `YOM`; models will rely on `manufacture_year` and vehicle specs without true mileage.
+- **Historical Listing Scope:** Listings cover `2024-12-03` to `2025-02-05` (`64` days) and represent seller-posted asking prices rather than current transaction prices.
 
 ### Pending Work
-- Task 04: Data cleaning, scope filtering (`USED`), deduplication, and preprocessing pipeline.
-- Exploratory Data Analysis (EDA) and feature relationship analysis.
+- Task 05: Exploratory Data Analysis (EDA) on `data/processed/vehicles_cleaned.csv`.
+- Task 06: Leakage-aware train/validation/test splitting (group-aware / chronological evaluation) and feature pipeline setup.
 - Baseline modeling (Linear Regression) and evaluation metrics.
 - Advanced modeling (CatBoost Regressor), hyperparameter tuning, and comparison against baseline.
 - Model serialization (`joblib`) and integration into `app.py`.
@@ -100,4 +110,4 @@
 
 ## 5. Next Task
 
-**Task 04 – Data Cleaning and Preprocessing Pipeline (Pending User Instruction):** Implement the validated cleaning plan (drop `Unnamed: 0` and collinear `Millage(KM)`, remove confirmed duplicates, apply `USED` scope filter, investigate `Ongoing Lease` and extreme `Price` values) without modifying the raw dataset. Do not proceed until explicitly instructed.
+**Task 05 – Exploratory Data Analysis (Pending User Instruction):** Analyze feature distributions, target relationships, skewness, brand/model patterns, and temporal trends on `data/processed/vehicles_cleaned.csv`. Do not proceed until explicitly instructed.

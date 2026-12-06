@@ -1,0 +1,129 @@
+{
+  "dimensions": {
+    "initial_rows": 9788,
+    "initial_columns": 17,
+    "final_rows": 9273,
+    "final_columns": 13,
+    "total_rows_removed": 515,
+    "rows_retained_pct": 94.74,
+    "reconciliation_valid": true
+  },
+  "step_accounting": [
+    {
+      "step": "remove_confirmed_duplicates",
+      "description": "Remove exact duplicate rows across all 16 original non-index columns (keep first).",
+      "rows_before": 9788,
+      "rows_after": 9770,
+      "rows_removed": 18
+    },
+    {
+      "step": "filter_used_vehicles",
+      "description": "Retain only Condition == 'USED' records (exclude 'NEW' vehicles).",
+      "rows_before": 9770,
+      "rows_after": 9676,
+      "rows_removed": 94
+    },
+    {
+      "step": "filter_no_leasing",
+      "description": "Retain only Leasing == 'No Leasing' records (exclude 'Ongoing Lease').",
+      "rows_before": 9676,
+      "rows_after": 9273,
+      "rows_removed": 403
+    }
+  ],
+  "removed_columns": {
+    "Unnamed: 0": "Exported CSV row index artifact; not a vehicle attribute and poses row-ordering leakage risk.",
+    "Millage(KM)": "Exact deterministic linear function of YOM ((2025 - YOM) * 11,000; r = -1.0); not independently observed mileage and causes exact multicollinearity.",
+    "Condition": "Becomes constant ('USED') after filtering to used vehicles.",
+    "Leasing": "Becomes constant ('No Leasing') after excluding ongoing-lease listings."
+  },
+  "column_rename_map": {
+    "Brand": "brand",
+    "Model": "model",
+    "YOM": "manufacture_year",
+    "Engine (cc)": "engine_cc",
+    "Gear": "transmission",
+    "Fuel Type": "fuel_type",
+    "Town": "town",
+    "Date": "listing_date",
+    "AIR CONDITION": "air_condition",
+    "POWER STEERING": "power_steering",
+    "POWER MIRROR": "power_mirror",
+    "POWER WINDOW": "power_window",
+    "Price": "price"
+  },
+  "final_schema": {
+    "brand": "str",
+    "model": "str",
+    "manufacture_year": "int64",
+    "engine_cc": "float64",
+    "transmission": "str",
+    "fuel_type": "str",
+    "town": "str",
+    "listing_date": "str",
+    "air_condition": "int64",
+    "power_steering": "int64",
+    "power_mirror": "int64",
+    "power_window": "int64",
+    "price": "float64"
+  },
+  "remaining_missing_values": 0,
+  "duplicate_checks_after_cleaning": {
+    "exact_all_cleaned_columns": {
+      "extra_duplicate_rows": 0,
+      "total_rows_in_duplicate_groups": 0,
+      "duplicate_group_count": 0
+    },
+    "possible_relistings_excl_listing_date": {
+      "extra_duplicate_rows": 231,
+      "total_rows_in_duplicate_groups": 415,
+      "duplicate_group_count": 184
+    },
+    "possible_relistings_core_group_key": {
+      "extra_duplicate_rows": 1017,
+      "total_rows_in_duplicate_groups": 1702,
+      "duplicate_group_count": 685
+    },
+    "recommended_task06_group_key_columns": [
+      "brand",
+      "model",
+      "manufacture_year",
+      "engine_cc",
+      "transmission",
+      "fuel_type",
+      "town"
+    ]
+  },
+  "final_price_statistics": {
+    "count": 9273,
+    "min": 2.65,
+    "q1": 26.5,
+    "median": 43.5,
+    "mean": 53.6996,
+    "q3": 69.8111,
+    "max": 790.0,
+    "std": 43.366,
+    "skewness": 3.438,
+    "unit_converted": false,
+    "unit_status": "unverified_original_scale_preserved"
+  },
+  "final_cardinality": {
+    "unique_brands": 47,
+    "unique_models": 1514,
+    "unique_brand_model_pairs": 1530,
+    "unique_towns": 107,
+    "listing_date_min": "2024-12-03",
+    "listing_date_max": "2025-02-05"
+  },
+  "integrity": {
+    "raw_data_path": "data/raw/car_price_dataset.csv",
+    "raw_sha256_expected": "4208D2673CF4D9C8D3D6042DC8A1B97004671812441975F5879550059FBCE1AB",
+    "raw_sha256_after": "4208D2673CF4D9C8D3D6042DC8A1B97004671812441975F5879550059FBCE1AB",
+    "raw_checksum_unchanged": true,
+    "processed_data_path": "data/processed/vehicles_cleaned.csv",
+    "processed_file_size_bytes": 744085,
+    "processed_sha256": "6CD66020CE020EA6CB141A66F415E09928BDE18387521DE40F2142D4128889E2",
+    "reloaded_rows": 9273,
+    "reloaded_columns": 13
+  }
+}
