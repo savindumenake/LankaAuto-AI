@@ -1,0 +1,129 @@
+{
+  "schema_version": "1.0.0",
+  "project": "LankaAuto AI",
+  "recommended_deployment_model": "catboost",
+  "prediction_feature_order": [
+    "brand",
+    "model",
+    "transmission",
+    "fuel_type",
+    "town",
+    "manufacture_year",
+    "engine_cc",
+    "air_condition",
+    "power_steering",
+    "power_mirror",
+    "power_window"
+  ],
+  "categorical_features": [
+    "brand",
+    "model",
+    "transmission",
+    "fuel_type",
+    "town"
+  ],
+  "target_column": "price",
+  "target_unit_status": "unverified_original_dataset_scale",
+  "prediction_policy": "All model predictions are evaluated on the original target scale. Raw predictions below 0.0 are floor-clamped to 0.0 (np.maximum(pred, 0.0)), and the exact count of raw negative predictions is logged without dropping any test rows.",
+  "random_seed": 42,
+  "training_population": {
+    "primary_refit_rows": 7846,
+    "primary_test_rows": 1427,
+    "source_cleaned_dataset_sha256": "6CD66020CE020EA6CB141A66F415E09928BDE18387521DE40F2142D4128889E2",
+    "split_strategy": "GroupShuffleSplit (70/15/15 target, seed=42, zero group overlap)"
+  },
+  "models": {
+    "baseline": {
+      "artifact_path": "models/baseline_linear_pipeline.joblib",
+      "format": "joblib",
+      "sha256": "712F8EC614B93720C01C28AE94E2E9F1EF479002DB4F4A12FE172D11401D5363",
+      "reload_verified": true,
+      "config_name": "linear_regression_log1p",
+      "estimator_type": "linear_regression",
+      "target_transform": "log1p",
+      "validation_metrics": {
+        "n_samples": 1406,
+        "mae": 6.2977,
+        "rmse": 14.9156,
+        "r2": 0.8723,
+        "median_ae": 2.692,
+        "mape_pct": 15.243,
+        "mean_actual": 52.868,
+        "mean_predicted": 51.6389,
+        "prediction_bias": -1.2291,
+        "pred_min": 4.2204,
+        "pred_max": 247.7286,
+        "negative_raw_predictions_count": 0
+      },
+      "test_metrics": {
+        "n_samples": 1427,
+        "mae": 7.1357,
+        "rmse": 20.2873,
+        "r2": 0.8113,
+        "median_ae": 2.6385,
+        "mape_pct": 14.9748,
+        "mean_actual": 56.0214,
+        "mean_predicted": 53.7628,
+        "prediction_bias": -2.2586,
+        "pred_min": 3.1068,
+        "pred_max": 372.5406,
+        "negative_raw_predictions_count": 0
+      }
+    },
+    "catboost": {
+      "artifact_path": "models/catboost_model.cbm",
+      "format": "catboost_cbm",
+      "sha256": "301868837DCC9369FE39B375D7A55F5606A4F2894375D1B34401119CB22AA905",
+      "reload_verified": true,
+      "trial_id": "T09_raw_d8_lr005_i800_l25",
+      "target_transform": "raw",
+      "hyperparameters": {
+        "loss_function": "RMSE",
+        "iterations": 778,
+        "depth": 8,
+        "learning_rate": 0.05,
+        "l2_leaf_reg": 5.0,
+        "random_strength": 1.0,
+        "random_seed": 42,
+        "verbose": false,
+        "allow_writing_files": false
+      },
+      "validation_metrics": {
+        "n_samples": 1406,
+        "mae": 5.8117,
+        "rmse": 11.071,
+        "r2": 0.9297,
+        "median_ae": 3.2796,
+        "mape_pct": 15.4258,
+        "mean_actual": 52.868,
+        "mean_predicted": 52.9668,
+        "prediction_bias": 0.0988,
+        "pred_min": 5.0912,
+        "pred_max": 301.0742,
+        "negative_raw_predictions_count": 0
+      },
+      "test_metrics": {
+        "n_samples": 1427,
+        "mae": 6.1654,
+        "rmse": 12.6881,
+        "r2": 0.9262,
+        "median_ae": 3.0768,
+        "mape_pct": 13.8841,
+        "mean_actual": 56.0214,
+        "mean_predicted": 55.1103,
+        "prediction_bias": -0.9111,
+        "pred_min": 4.7177,
+        "pred_max": 394.4957,
+        "negative_raw_predictions_count": 0
+      }
+    }
+  },
+  "library_versions": {
+    "python": "3.12.7",
+    "pandas": "3.1.2",
+    "numpy": "2.5.5",
+    "scikit-learn": "1.9.1",
+    "catboost": "1.2.10",
+    "joblib": "1.6.0"
+  }
+}
