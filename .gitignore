@@ -49,6 +49,9 @@ catboost_info/
 *.tmp
 *.bak
 
+# Local academic submission exports (PDF, DOCX, PPTX, ZIP)
+submission/
+
 # IDE and OS files
 .vscode/
 .idea/

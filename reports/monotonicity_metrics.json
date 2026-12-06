@@ -1,0 +1,3235 @@
+{
+  "experiment": "manufacture_year_monotonicity_consistency",
+  "constraint": {
+    "manufacture_year": 1
+  },
+  "target_transform": "raw",
+  "production_model_path": "models/catboost_model.cbm",
+  "production_model_sha256_before": "301868837DCC9369FE39B375D7A55F5606A4F2894375D1B34401119CB22AA905",
+  "production_model_sha256_after": "301868837DCC9369FE39B375D7A55F5606A4F2894375D1B34401119CB22AA905",
+  "experimental_model_path": "models/catboost_monotone_experiment.cbm",
+  "experimental_model_sha256": "9668EB9384303E46A64B4DD9EF8FC09D710FB211CBC6814A6E5DF5E6387A4ECD",
+  "observed_training_distributions": {
+    "TOYOTA VITZ": {
+      "bucket": "common",
+      "train_val_count": 284,
+      "observed_year_range": [
+        1999,
+        2019
+      ],
+      "yearly_stats": [
+        {
+          "year": 1999,
+          "count": 3,
+          "median_price": 36.625,
+          "mean_price": 36.625
+        },
+        {
+          "year": 2000,
+          "count": 3,
+          "median_price": 40.65,
+          "mean_price": 40.65
+        },
+        {
+          "year": 2001,
+          "count": 3,
+          "median_price": 38.55,
+          "mean_price": 38.55
+        },
+        {
+          "year": 2002,
+          "count": 4,
+          "median_price": 41.625,
+          "mean_price": 41.225
+        },
+        {
+          "year": 2003,
+          "count": 2,
+          "median_price": 40.375,
+          "mean_price": 40.375
+        },
+        {
+          "year": 2005,
+          "count": 5,
+          "median_price": 47.75,
+          "mean_price": 48.48
+        },
+        {
+          "year": 2006,
+          "count": 2,
+          "median_price": 52.625,
+          "mean_price": 52.625
+        },
+        {
+          "year": 2007,
+          "count": 53,
+          "median_price": 53.8105,
+          "mean_price": 53.9552
+        },
+        {
+          "year": 2008,
+          "count": 44,
+          "median_price": 55.3987,
+          "mean_price": 55.3632
+        },
+        {
+          "year": 2009,
+          "count": 10,
+          "median_price": 57.1336,
+          "mean_price": 56.7534
+        },
+        {
+          "year": 2010,
+          "count": 20,
+          "median_price": 60.1125,
+          "mean_price": 60.23
+        },
+        {
+          "year": 2012,
+          "count": 3,
+          "median_price": 65.0,
+          "mean_price": 66.4
+        },
+        {
+          "year": 2013,
+          "count": 2,
+          "median_price": 67.5,
+          "mean_price": 67.5
+        },
+        {
+          "year": 2014,
+          "count": 2,
+          "median_price": 115.5937,
+          "mean_price": 115.5937
+        },
+        {
+          "year": 2015,
+          "count": 23,
+          "median_price": 74.0,
+          "mean_price": 73.8978
+        },
+        {
+          "year": 2016,
+          "count": 51,
+          "median_price": 77.5663,
+          "mean_price": 77.5016
+        },
+        {
+          "year": 2017,
+          "count": 17,
+          "median_price": 84.1,
+          "mean_price": 85.2118
+        },
+        {
+          "year": 2018,
+          "count": 23,
+          "median_price": 90.7093,
+          "mean_price": 89.9876
+        },
+        {
+          "year": 2019,
+          "count": 14,
+          "median_price": 98.7625,
+          "mean_price": 99.1518
+        }
+      ],
+      "observed_median_drops_count": 3,
+      "observed_median_drops": [
+        {
+          "from_year": 2000,
+          "to_year": 2001,
+          "from_count": 3,
+          "to_count": 3,
+          "median_from": 40.65,
+          "median_to": 38.55,
+          "drop": 2.1
+        },
+        {
+          "from_year": 2002,
+          "to_year": 2003,
+          "from_count": 4,
+          "to_count": 2,
+          "median_from": 41.625,
+          "median_to": 40.375,
+          "drop": 1.25
+        },
+        {
+          "from_year": 2014,
+          "to_year": 2015,
+          "from_count": 2,
+          "to_count": 23,
+          "median_from": 115.5937,
+          "median_to": 74.0,
+          "drop": 41.5937
+        }
+      ]
+    },
+    "SUZUKI ALTO": {
+      "bucket": "common",
+      "train_val_count": 299,
+      "observed_year_range": [
+        1997,
+        2019
+      ],
+      "yearly_stats": [
+        {
+          "year": 1997,
+          "count": 1,
+          "median_price": 18.5,
+          "mean_price": 18.5
+        },
+        {
+          "year": 2000,
+          "count": 1,
+          "median_price": 29.95,
+          "mean_price": 29.95
+        },
+        {
+          "year": 2002,
+          "count": 2,
+          "median_price": 27.7,
+          "mean_price": 27.7
+        },
+        {
+          "year": 2003,
+          "count": 2,
+          "median_price": 30.0,
+          "mean_price": 30.0
+        },
+        {
+          "year": 2004,
+          "count": 3,
+          "median_price": 30.0,
+          "mean_price": 30.1667
+        },
+        {
+          "year": 2005,
+          "count": 3,
+          "median_price": 22.5,
+          "mean_price": 23.1667
+        },
+        {
+          "year": 2006,
+          "count": 15,
+          "median_price": 24.0278,
+          "mean_price": 23.9485
+        },
+        {
+          "year": 2007,
+          "count": 17,
+          "median_price": 24.0195,
+          "mean_price": 24.0195
+        },
+        {
+          "year": 2008,
+          "count": 6,
+          "median_price": 23.46,
+          "mean_price": 23.4117
+        },
+        {
+          "year": 2009,
+          "count": 3,
+          "median_price": 25.15,
+          "mean_price": 25.2667
+        },
+        {
+          "year": 2010,
+          "count": 16,
+          "median_price": 26.5382,
+          "mean_price": 26.6915
+        },
+        {
+          "year": 2011,
+          "count": 36,
+          "median_price": 26.2946,
+          "mean_price": 26.302
+        },
+        {
+          "year": 2012,
+          "count": 9,
+          "median_price": 26.0,
+          "mean_price": 26.3028
+        },
+        {
+          "year": 2013,
+          "count": 8,
+          "median_price": 29.4469,
+          "mean_price": 29.443
+        },
+        {
+          "year": 2014,
+          "count": 20,
+          "median_price": 31.6764,
+          "mean_price": 31.7081
+        },
+        {
+          "year": 2015,
+          "count": 129,
+          "median_price": 33.0298,
+          "mean_price": 33.0617
+        },
+        {
+          "year": 2016,
+          "count": 20,
+          "median_price": 34.4143,
+          "mean_price": 34.4143
+        },
+        {
+          "year": 2017,
+          "count": 5,
+          "median_price": 35.95,
+          "mean_price": 35.95
+        },
+        {
+          "year": 2018,
+          "count": 2,
+          "median_price": 43.5746,
+          "mean_price": 43.5746
+        },
+        {
+          "year": 2019,
+          "count": 1,
+          "median_price": 38.75,
+          "mean_price": 38.75
+        }
+      ],
+      "observed_median_drops_count": 7,
+      "observed_median_drops": [
+        {
+          "from_year": 2000,
+          "to_year": 2002,
+          "from_count": 1,
+          "to_count": 2,
+          "median_from": 29.95,
+          "median_to": 27.7,
+          "drop": 2.25
+        },
+        {
+          "from_year": 2004,
+          "to_year": 2005,
+          "from_count": 3,
+          "to_count": 3,
+          "median_from": 30.0,
+          "median_to": 22.5,
+          "drop": 7.5
+        },
+        {
+          "from_year": 2006,
+          "to_year": 2007,
+          "from_count": 15,
+          "to_count": 17,
+          "median_from": 24.0278,
+          "median_to": 24.0195,
+          "drop": 0.0083
+        },
+        {
+          "from_year": 2007,
+          "to_year": 2008,
+          "from_count": 17,
+          "to_count": 6,
+          "median_from": 24.0195,
+          "median_to": 23.46,
+          "drop": 0.5595
+        },
+        {
+          "from_year": 2010,
+          "to_year": 2011,
+          "from_count": 16,
+          "to_count": 36,
+          "median_from": 26.5382,
+          "median_to": 26.2946,
+          "drop": 0.2436
+        },
+        {
+          "from_year": 2011,
+          "to_year": 2012,
+          "from_count": 36,
+          "to_count": 9,
+          "median_from": 26.2946,
+          "median_to": 26.0,
+          "drop": 0.2946
+        },
+        {
+          "from_year": 2018,
+          "to_year": 2019,
+          "from_count": 2,
+          "to_count": 1,
+          "median_from": 43.5746,
+          "median_to": 38.75,
+          "drop": 4.8246
+        }
+      ]
+    },
+    "TOYOTA AQUA": {
+      "bucket": "common",
+      "train_val_count": 134,
+      "observed_year_range": [
+        2012,
+        2018
+      ],
+      "yearly_stats": [
+        {
+          "year": 2012,
+          "count": 39,
+          "median_price": 70.95,
+          "mean_price": 70.8295
+        },
+        {
+          "year": 2013,
+          "count": 41,
+          "median_price": 74.0725,
+          "mean_price": 73.7766
+        },
+        {
+          "year": 2014,
+          "count": 28,
+          "median_price": 76.9843,
+          "mean_price": 77.0725
+        },
+        {
+          "year": 2015,
+          "count": 17,
+          "median_price": 87.5,
+          "mean_price": 86.9754
+        },
+        {
+          "year": 2016,
+          "count": 3,
+          "median_price": 80.0,
+          "mean_price": 79.25
+        },
+        {
+          "year": 2017,
+          "count": 5,
+          "median_price": 88.25,
+          "mean_price": 88.25
+        },
+        {
+          "year": 2018,
+          "count": 1,
+          "median_price": 88.25,
+          "mean_price": 88.25
+        }
+      ],
+      "observed_median_drops_count": 1,
+      "observed_median_drops": [
+        {
+          "from_year": 2015,
+          "to_year": 2016,
+          "from_count": 17,
+          "to_count": 3,
+          "median_from": 87.5,
+          "median_to": 80.0,
+          "drop": 7.5
+        }
+      ]
+    },
+    "SUZUKI WAGON R": {
+      "bucket": "common",
+      "train_val_count": 159,
+      "observed_year_range": [
+        2002,
+        2020
+      ],
+      "yearly_stats": [
+        {
+          "year": 2002,
+          "count": 1,
+          "median_price": 38.5,
+          "mean_price": 38.5
+        },
+        {
+          "year": 2003,
+          "count": 2,
+          "median_price": 37.4375,
+          "mean_price": 37.4375
+        },
+        {
+          "year": 2004,
+          "count": 2,
+          "median_price": 37.4375,
+          "mean_price": 37.4375
+        },
+        {
+          "year": 2005,
+          "count": 2,
+          "median_price": 37.4375,
+          "mean_price": 37.4375
+        },
+        {
+          "year": 2006,
+          "count": 4,
+          "median_price": 37.4375,
+          "mean_price": 37.4375
+        },
+        {
+          "year": 2007,
+          "count": 2,
+          "median_price": 37.4375,
+          "mean_price": 37.4375
+        },
+        {
+          "year": 2008,
+          "count": 6,
+          "median_price": 37.4375,
+          "mean_price": 37.4375
+        },
+        {
+          "year": 2010,
+          "count": 2,
+          "median_price": 37.4375,
+          "mean_price": 37.4375
+        },
+        {
+          "year": 2011,
+          "count": 1,
+          "median_price": 39.95,
+          "mean_price": 39.95
+        },
+        {
+          "year": 2012,
+          "count": 2,
+          "median_price": 37.4375,
+          "mean_price": 37.4375
+        },
+        {
+          "year": 2013,
+          "count": 1,
+          "median_price": 54.5,
+          "mean_price": 54.5
+        },
+        {
+          "year": 2014,
+          "count": 24,
+          "median_price": 54.31,
+          "mean_price": 54.2946
+        },
+        {
+          "year": 2015,
+          "count": 14,
+          "median_price": 53.25,
+          "mean_price": 52.6339
+        },
+        {
+          "year": 2016,
+          "count": 18,
+          "median_price": 56.7944,
+          "mean_price": 56.9478
+        },
+        {
+          "year": 2017,
+          "count": 34,
+          "median_price": 60.6404,
+          "mean_price": 61.4593
+        },
+        {
+          "year": 2018,
+          "count": 43,
+          "median_price": 69.5604,
+          "mean_price": 69.7028
+        },
+        {
+          "year": 2020,
+          "count": 1,
+          "median_price": 58.5,
+          "mean_price": 58.5
+        }
+      ],
+      "observed_median_drops_count": 5,
+      "observed_median_drops": [
+        {
+          "from_year": 2002,
+          "to_year": 2003,
+          "from_count": 1,
+          "to_count": 2,
+          "median_from": 38.5,
+          "median_to": 37.4375,
+          "drop": 1.0625
+        },
+        {
+          "from_year": 2011,
+          "to_year": 2012,
+          "from_count": 1,
+          "to_count": 2,
+          "median_from": 39.95,
+          "median_to": 37.4375,
+          "drop": 2.5125
+        },
+        {
+          "from_year": 2013,
+          "to_year": 2014,
+          "from_count": 1,
+          "to_count": 24,
+          "median_from": 54.5,
+          "median_to": 54.31,
+          "drop": 0.19
+        },
+        {
+          "from_year": 2014,
+          "to_year": 2015,
+          "from_count": 24,
+          "to_count": 14,
+          "median_from": 54.31,
+          "median_to": 53.25,
+          "drop": 1.06
+        },
+        {
+          "from_year": 2018,
+          "to_year": 2020,
+          "from_count": 43,
+          "to_count": 1,
+          "median_from": 69.5604,
+          "median_to": 58.5,
+          "drop": 11.0604
+        }
+      ]
+    },
+    "DAIHATSU MOVE": {
+      "bucket": "rare",
+      "train_val_count": 8,
+      "observed_year_range": [
+        2006,
+        2017
+      ],
+      "yearly_stats": [
+        {
+          "year": 2006,
+          "count": 1,
+          "median_price": 39.3625,
+          "mean_price": 39.3625
+        },
+        {
+          "year": 2011,
+          "count": 1,
+          "median_price": 46.0,
+          "mean_price": 46.0
+        },
+        {
+          "year": 2015,
+          "count": 2,
+          "median_price": 63.95,
+          "mean_price": 63.95
+        },
+        {
+          "year": 2016,
+          "count": 3,
+          "median_price": 62.2,
+          "mean_price": 62.2
+        },
+        {
+          "year": 2017,
+          "count": 1,
+          "median_price": 66.5,
+          "mean_price": 66.5
+        }
+      ],
+      "observed_median_drops_count": 1,
+      "observed_median_drops": [
+        {
+          "from_year": 2015,
+          "to_year": 2016,
+          "from_count": 2,
+          "to_count": 3,
+          "median_from": 63.95,
+          "median_to": 62.2,
+          "drop": 1.75
+        }
+      ]
+    },
+    "MICRO PANDA LC 1.0": {
+      "bucket": "rare",
+      "train_val_count": 8,
+      "observed_year_range": [
+        2012,
+        2018
+      ],
+      "yearly_stats": [
+        {
+          "year": 2012,
+          "count": 1,
+          "median_price": 21.75,
+          "mean_price": 21.75
+        },
+        {
+          "year": 2013,
+          "count": 2,
+          "median_price": 23.075,
+          "mean_price": 23.075
+        },
+        {
+          "year": 2015,
+          "count": 2,
+          "median_price": 25.65,
+          "mean_price": 25.65
+        },
+        {
+          "year": 2017,
+          "count": 1,
+          "median_price": 30.9,
+          "mean_price": 30.9
+        },
+        {
+          "year": 2018,
+          "count": 2,
+          "median_price": 33.4,
+          "mean_price": 33.4
+        }
+      ],
+      "observed_median_drops_count": 0,
+      "observed_median_drops": []
+    },
+    "NISSAN CEFIRO": {
+      "bucket": "rare",
+      "train_val_count": 8,
+      "observed_year_range": [
+        1999,
+        2007
+      ],
+      "yearly_stats": [
+        {
+          "year": 1999,
+          "count": 1,
+          "median_price": 33.75,
+          "mean_price": 33.75
+        },
+        {
+          "year": 2000,
+          "count": 2,
+          "median_price": 30.975,
+          "mean_price": 30.975
+        },
+        {
+          "year": 2001,
+          "count": 1,
+          "median_price": 32.5,
+          "mean_price": 32.5
+        },
+        {
+          "year": 2003,
+          "count": 2,
+          "median_price": 39.375,
+          "mean_price": 39.375
+        },
+        {
+          "year": 2004,
+          "count": 1,
+          "median_price": 52.0,
+          "mean_price": 52.0
+        },
+        {
+          "year": 2007,
+          "count": 1,
+          "median_price": 56.75,
+          "mean_price": 56.75
+        }
+      ],
+      "observed_median_drops_count": 1,
+      "observed_median_drops": [
+        {
+          "from_year": 1999,
+          "to_year": 2000,
+          "from_count": 1,
+          "to_count": 2,
+          "median_from": 33.75,
+          "median_to": 30.975,
+          "drop": 2.775
+        }
+      ]
+    },
+    "TOYOTA YARIS CROSS HYBRID GR": {
+      "bucket": "unseen",
+      "train_val_count": 0,
+      "observed_year_range": null,
+      "yearly_stats": [],
+      "observed_median_drops_count": 0,
+      "observed_median_drops": []
+    },
+    "AUDI A1 RS": {
+      "bucket": "unseen",
+      "train_val_count": 0,
+      "observed_year_range": null,
+      "yearly_stats": [],
+      "observed_median_drops_count": 0,
+      "observed_median_drops": []
+    }
+  },
+  "production_diagnosis": {
+    "representative_panel": {
+      "total_profiles": 9,
+      "profiles_with_reversal": 9,
+      "profile_violation_rate_pct": 100.0,
+      "total_adjacent_steps": 131,
+      "reversal_steps": 27,
+      "step_reversal_rate_pct": 20.61,
+      "max_single_year_drop": 19.873,
+      "mean_reversal_magnitude": 5.7127,
+      "by_bucket": {
+        "common": {
+          "total_profiles": 4,
+          "profiles_with_reversal": 4,
+          "profile_violation_rate_pct": 100.0,
+          "total_adjacent_steps": 67,
+          "reversal_steps": 16,
+          "step_reversal_rate_pct": 23.88,
+          "max_single_year_drop": 19.873
+        },
+        "rare": {
+          "total_profiles": 3,
+          "profiles_with_reversal": 3,
+          "profile_violation_rate_pct": 100.0,
+          "total_adjacent_steps": 45,
+          "reversal_steps": 6,
+          "step_reversal_rate_pct": 13.33,
+          "max_single_year_drop": 18.9243
+        },
+        "unseen": {
+          "total_profiles": 2,
+          "profiles_with_reversal": 2,
+          "profile_violation_rate_pct": 100.0,
+          "total_adjacent_steps": 19,
+          "reversal_steps": 5,
+          "step_reversal_rate_pct": 26.32,
+          "max_single_year_drop": 10.1006
+        }
+      },
+      "per_profile": [
+        {
+          "label": "TOYOTA VITZ",
+          "bucket": "common",
+          "years": [
+            2005,
+            2006,
+            2007,
+            2008,
+            2009,
+            2010,
+            2011,
+            2012,
+            2013,
+            2014,
+            2015,
+            2016,
+            2017,
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023,
+            2024
+          ],
+          "predictions": [
+            48.7991,
+            50.6992,
+            54.4262,
+            55.3699,
+            56.2165,
+            60.7454,
+            62.2456,
+            64.4628,
+            69.484,
+            75.6211,
+            76.9399,
+            78.6916,
+            85.7433,
+            90.6767,
+            98.8442,
+            95.8294,
+            93.2039,
+            79.5998,
+            65.9429,
+            67.616
+          ],
+          "steps": 19,
+          "reversal_count": 4,
+          "has_reversal": true,
+          "max_drop": 13.6569,
+          "reversals": [
+            {
+              "from_year": 2019,
+              "to_year": 2020,
+              "pred_from": 98.8442,
+              "pred_to": 95.8294,
+              "drop": 3.0148
+            },
+            {
+              "from_year": 2020,
+              "to_year": 2021,
+              "pred_from": 95.8294,
+              "pred_to": 93.2039,
+              "drop": 2.6255
+            },
+            {
+              "from_year": 2021,
+              "to_year": 2022,
+              "pred_from": 93.2039,
+              "pred_to": 79.5998,
+              "drop": 13.6041
+            },
+            {
+              "from_year": 2022,
+              "to_year": 2023,
+              "pred_from": 79.5998,
+              "pred_to": 65.9429,
+              "drop": 13.6569
+            }
+          ]
+        },
+        {
+          "label": "SUZUKI ALTO",
+          "bucket": "common",
+          "years": [
+            2005,
+            2006,
+            2007,
+            2008,
+            2009,
+            2010,
+            2011,
+            2012,
+            2013,
+            2014,
+            2015,
+            2016,
+            2017,
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023,
+            2024
+          ],
+          "predictions": [
+            21.2755,
+            22.3067,
+            23.8287,
+            24.619,
+            24.7451,
+            26.1725,
+            26.5522,
+            27.1172,
+            28.819,
+            31.6878,
+            32.9918,
+            34.5771,
+            37.7136,
+            40.1152,
+            38.7052,
+            37.0383,
+            36.401,
+            16.528,
+            17.3049,
+            21.8944
+          ],
+          "steps": 19,
+          "reversal_count": 4,
+          "has_reversal": true,
+          "max_drop": 19.873,
+          "reversals": [
+            {
+              "from_year": 2018,
+              "to_year": 2019,
+              "pred_from": 40.1152,
+              "pred_to": 38.7052,
+              "drop": 1.41
+            },
+            {
+              "from_year": 2019,
+              "to_year": 2020,
+              "pred_from": 38.7052,
+              "pred_to": 37.0383,
+              "drop": 1.6669
+            },
+            {
+              "from_year": 2020,
+              "to_year": 2021,
+              "pred_from": 37.0383,
+              "pred_to": 36.401,
+              "drop": 0.6373
+            },
+            {
+              "from_year": 2021,
+              "to_year": 2022,
+              "pred_from": 36.401,
+              "pred_to": 16.528,
+              "drop": 19.873
+            }
+          ]
+        },
+        {
+          "label": "TOYOTA AQUA",
+          "bucket": "common",
+          "years": [
+            2011,
+            2012,
+            2013,
+            2014,
+            2015,
+            2016,
+            2017,
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023,
+            2024
+          ],
+          "predictions": [
+            70.5315,
+            70.2183,
+            73.3078,
+            80.8759,
+            90.1144,
+            98.6042,
+            109.9777,
+            117.1463,
+            124.4411,
+            123.4589,
+            122.4569,
+            112.6894,
+            111.4427,
+            117.0289
+          ],
+          "steps": 13,
+          "reversal_count": 5,
+          "has_reversal": true,
+          "max_drop": 9.7676,
+          "reversals": [
+            {
+              "from_year": 2011,
+              "to_year": 2012,
+              "pred_from": 70.5315,
+              "pred_to": 70.2183,
+              "drop": 0.3131
+            },
+            {
+              "from_year": 2019,
+              "to_year": 2020,
+              "pred_from": 124.4411,
+              "pred_to": 123.4589,
+              "drop": 0.9822
+            },
+            {
+              "from_year": 2020,
+              "to_year": 2021,
+              "pred_from": 123.4589,
+              "pred_to": 122.4569,
+              "drop": 1.0019
+            },
+            {
+              "from_year": 2021,
+              "to_year": 2022,
+              "pred_from": 122.4569,
+              "pred_to": 112.6894,
+              "drop": 9.7676
+            },
+            {
+              "from_year": 2022,
+              "to_year": 2023,
+              "pred_from": 112.6894,
+              "pred_to": 111.4427,
+              "drop": 1.2467
+            }
+          ]
+        },
+        {
+          "label": "SUZUKI WAGON R",
+          "bucket": "common",
+          "years": [
+            2008,
+            2009,
+            2010,
+            2011,
+            2012,
+            2013,
+            2014,
+            2015,
+            2016,
+            2017,
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023,
+            2024
+          ],
+          "predictions": [
+            41.6833,
+            42.2492,
+            44.5624,
+            45.6998,
+            47.1379,
+            49.4895,
+            53.6486,
+            55.1309,
+            58.5565,
+            64.5251,
+            69.1435,
+            71.5162,
+            68.6468,
+            66.8183,
+            47.0943,
+            47.8898,
+            52.288
+          ],
+          "steps": 16,
+          "reversal_count": 3,
+          "has_reversal": true,
+          "max_drop": 19.724,
+          "reversals": [
+            {
+              "from_year": 2019,
+              "to_year": 2020,
+              "pred_from": 71.5162,
+              "pred_to": 68.6468,
+              "drop": 2.8694
+            },
+            {
+              "from_year": 2020,
+              "to_year": 2021,
+              "pred_from": 68.6468,
+              "pred_to": 66.8183,
+              "drop": 1.8285
+            },
+            {
+              "from_year": 2021,
+              "to_year": 2022,
+              "pred_from": 66.8183,
+              "pred_to": 47.0943,
+              "drop": 19.724
+            }
+          ]
+        },
+        {
+          "label": "DAIHATSU MOVE",
+          "bucket": "rare",
+          "years": [
+            2006,
+            2007,
+            2008,
+            2009,
+            2010,
+            2011,
+            2012,
+            2013,
+            2014,
+            2015,
+            2016,
+            2017,
+            2018,
+            2019,
+            2020,
+            2021,
+            2022
+          ],
+          "predictions": [
+            40.8257,
+            42.6684,
+            43.6652,
+            44.6173,
+            48.0768,
+            49.0994,
+            50.4345,
+            51.8481,
+            55.7951,
+            55.7983,
+            58.3282,
+            64.074,
+            65.5597,
+            71.6735,
+            70.4309,
+            69.7919,
+            51.5816
+          ],
+          "steps": 16,
+          "reversal_count": 3,
+          "has_reversal": true,
+          "max_drop": 18.2103,
+          "reversals": [
+            {
+              "from_year": 2019,
+              "to_year": 2020,
+              "pred_from": 71.6735,
+              "pred_to": 70.4309,
+              "drop": 1.2425
+            },
+            {
+              "from_year": 2020,
+              "to_year": 2021,
+              "pred_from": 70.4309,
+              "pred_to": 69.7919,
+              "drop": 0.6391
+            },
+            {
+              "from_year": 2021,
+              "to_year": 2022,
+              "pred_from": 69.7919,
+              "pred_to": 51.5816,
+              "drop": 18.2103
+            }
+          ]
+        },
+        {
+          "label": "MICRO PANDA LC 1.0",
+          "bucket": "rare",
+          "years": [
+            2010,
+            2011,
+            2012,
+            2013,
+            2014,
+            2015,
+            2016,
+            2017,
+            2018,
+            2019,
+            2020,
+            2021,
+            2022
+          ],
+          "predictions": [
+            23.5631,
+            24.1006,
+            24.7869,
+            25.2471,
+            26.2592,
+            26.9326,
+            29.4389,
+            31.4727,
+            34.0462,
+            35.3291,
+            32.0592,
+            32.2329,
+            13.3086
+          ],
+          "steps": 12,
+          "reversal_count": 2,
+          "has_reversal": true,
+          "max_drop": 18.9243,
+          "reversals": [
+            {
+              "from_year": 2019,
+              "to_year": 2020,
+              "pred_from": 35.3291,
+              "pred_to": 32.0592,
+              "drop": 3.2699
+            },
+            {
+              "from_year": 2021,
+              "to_year": 2022,
+              "pred_from": 32.2329,
+              "pred_to": 13.3086,
+              "drop": 18.9243
+            }
+          ]
+        },
+        {
+          "label": "NISSAN CEFIRO",
+          "bucket": "rare",
+          "years": [
+            1998,
+            1999,
+            2000,
+            2001,
+            2002,
+            2003,
+            2004,
+            2005,
+            2006,
+            2007,
+            2008,
+            2009,
+            2010,
+            2011,
+            2012,
+            2013,
+            2014,
+            2015
+          ],
+          "predictions": [
+            35.732,
+            36.667,
+            37.8406,
+            39.3159,
+            41.8815,
+            43.7679,
+            43.8693,
+            48.5388,
+            53.964,
+            59.5828,
+            62.8272,
+            64.828,
+            74.1324,
+            75.85,
+            75.8244,
+            77.7988,
+            85.9184,
+            90.9551
+          ],
+          "steps": 17,
+          "reversal_count": 1,
+          "has_reversal": true,
+          "max_drop": 0.0256,
+          "reversals": [
+            {
+              "from_year": 2011,
+              "to_year": 2012,
+              "pred_from": 75.85,
+              "pred_to": 75.8244,
+              "drop": 0.0256
+            }
+          ]
+        },
+        {
+          "label": "TOYOTA YARIS CROSS HYBRID GR",
+          "bucket": "unseen",
+          "years": [
+            2015,
+            2016,
+            2017,
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023,
+            2024
+          ],
+          "predictions": [
+            99.2055,
+            116.0351,
+            133.6047,
+            146.7052,
+            157.7276,
+            159.5943,
+            158.4638,
+            148.3632,
+            147.1165,
+            153.2635
+          ],
+          "steps": 9,
+          "reversal_count": 3,
+          "has_reversal": true,
+          "max_drop": 10.1006,
+          "reversals": [
+            {
+              "from_year": 2020,
+              "to_year": 2021,
+              "pred_from": 159.5943,
+              "pred_to": 158.4638,
+              "drop": 1.1305
+            },
+            {
+              "from_year": 2021,
+              "to_year": 2022,
+              "pred_from": 158.4638,
+              "pred_to": 148.3632,
+              "drop": 10.1006
+            },
+            {
+              "from_year": 2022,
+              "to_year": 2023,
+              "pred_from": 148.3632,
+              "pred_to": 147.1165,
+              "drop": 1.2467
+            }
+          ]
+        },
+        {
+          "label": "AUDI A1 RS",
+          "bucket": "unseen",
+          "years": [
+            2011,
+            2012,
+            2013,
+            2014,
+            2015,
+            2016,
+            2017,
+            2018,
+            2019,
+            2020,
+            2021
+          ],
+          "predictions": [
+            65.5827,
+            72.3825,
+            80.2922,
+            96.3458,
+            108.8438,
+            121.3267,
+            137.9486,
+            147.6659,
+            176.041,
+            175.3701,
+            170.8085
+          ],
+          "steps": 10,
+          "reversal_count": 2,
+          "has_reversal": true,
+          "max_drop": 4.5615,
+          "reversals": [
+            {
+              "from_year": 2019,
+              "to_year": 2020,
+              "pred_from": 176.041,
+              "pred_to": 175.3701,
+              "drop": 0.6709
+            },
+            {
+              "from_year": 2020,
+              "to_year": 2021,
+              "pred_from": 175.3701,
+              "pred_to": 170.8085,
+              "drop": 4.5615
+            }
+          ]
+        }
+      ]
+    },
+    "broad_validation_panel": {
+      "total_profiles": 250,
+      "profiles_with_reversal": 123,
+      "profile_violation_rate_pct": 49.2,
+      "total_adjacent_steps": 2240,
+      "reversal_steps": 247,
+      "step_reversal_rate_pct": 11.03,
+      "max_single_year_drop": 21.9413,
+      "mean_reversal_magnitude": 3.7351,
+      "by_bucket": {
+        "common": {
+          "total_profiles": 121,
+          "profiles_with_reversal": 61,
+          "profile_violation_rate_pct": 50.41,
+          "total_adjacent_steps": 1094,
+          "reversal_steps": 121,
+          "step_reversal_rate_pct": 11.06,
+          "max_single_year_drop": 19.2841
+        },
+        "rare": {
+          "total_profiles": 83,
+          "profiles_with_reversal": 44,
+          "profile_violation_rate_pct": 53.01,
+          "total_adjacent_steps": 746,
+          "reversal_steps": 93,
+          "step_reversal_rate_pct": 12.47,
+          "max_single_year_drop": 21.8148
+        },
+        "unseen": {
+          "total_profiles": 46,
+          "profiles_with_reversal": 18,
+          "profile_violation_rate_pct": 39.13,
+          "total_adjacent_steps": 400,
+          "reversal_steps": 33,
+          "step_reversal_rate_pct": 8.25,
+          "max_single_year_drop": 21.9413
+        }
+      }
+    }
+  },
+  "validation_comparison": {
+    "unconstrained": {
+      "effective_iterations": 778,
+      "train_runtime_sec": 16.0815,
+      "metrics": {
+        "n_samples": 1406,
+        "mae": 5.8117,
+        "rmse": 11.071,
+        "r2": 0.9297,
+        "median_ae": 3.2796,
+        "mape_pct": 15.4258,
+        "mean_actual": 52.868,
+        "mean_predicted": 52.9668,
+        "prediction_bias": 0.0988,
+        "pred_min": 5.0912,
+        "pred_max": 301.0742,
+        "negative_raw_predictions_count": 0
+      },
+      "subgroups": {
+        "overlap_rule": "'seen_brand_model' (freq >= 1) and 'unseen_brand_model' (freq == 0) partition the test set cleanly; 'seen_brand_model' further partitions into 'seen_rare_brand_model_1_to_9' and 'seen_common_brand_model_ge_10'. 'rare_or_unseen_lt_10_overlapping' combines freq == 0 and 1 <= freq < 10.",
+        "subgroups": {
+          "seen_brand_model": {
+            "n_samples": 1254,
+            "share_pct": 89.19,
+            "metrics": {
+              "n_samples": 1254,
+              "mae": 5.2427,
+              "rmse": 9.9489,
+              "r2": 0.9257,
+              "median_ae": 3.0748,
+              "mape_pct": 14.4117,
+              "mean_actual": 51.5148,
+              "mean_predicted": 51.7919,
+              "prediction_bias": 0.2771,
+              "pred_min": 5.0912,
+              "pred_max": 289.4336,
+              "negative_raw_predictions_count": 0
+            }
+          },
+          "unseen_brand_model": {
+            "n_samples": 152,
+            "share_pct": 10.81,
+            "metrics": {
+              "n_samples": 152,
+              "mae": 10.5064,
+              "rmse": 17.8086,
+              "r2": 0.9365,
+              "median_ae": 5.5577,
+              "mape_pct": 23.7914,
+              "mean_actual": 64.0319,
+              "mean_predicted": 62.6593,
+              "prediction_bias": -1.3726,
+              "pred_min": 6.8575,
+              "pred_max": 301.0742,
+              "negative_raw_predictions_count": 0
+            }
+          },
+          "seen_rare_brand_model_1_to_9": {
+            "n_samples": 315,
+            "share_pct": 22.4,
+            "metrics": {
+              "n_samples": 315,
+              "mae": 7.9148,
+              "rmse": 15.8189,
+              "r2": 0.8876,
+              "median_ae": 4.2415,
+              "mape_pct": 18.9719,
+              "mean_actual": 54.2787,
+              "mean_predicted": 54.1787,
+              "prediction_bias": -0.1,
+              "pred_min": 7.9557,
+              "pred_max": 289.4336,
+              "negative_raw_predictions_count": 0
+            }
+          },
+          "seen_common_brand_model_ge_10": {
+            "n_samples": 939,
+            "share_pct": 66.79,
+            "metrics": {
+              "n_samples": 939,
+              "mae": 4.3463,
+              "rmse": 6.9455,
+              "r2": 0.9531,
+              "median_ae": 2.8372,
+              "mape_pct": 12.882,
+              "mean_actual": 50.5876,
+              "mean_predicted": 50.9913,
+              "prediction_bias": 0.4036,
+              "pred_min": 5.0912,
+              "pred_max": 189.1768,
+              "negative_raw_predictions_count": 0
+            }
+          },
+          "rare_or_unseen_lt_10_overlapping": {
+            "n_samples": 467,
+            "share_pct": 33.21,
+            "metrics": {
+              "n_samples": 467,
+              "mae": 8.7583,
+              "rmse": 16.4929,
+              "r2": 0.9136,
+              "median_ae": 4.542,
+              "mape_pct": 20.5405,
+              "mean_actual": 57.4532,
+              "mean_predicted": 56.939,
+              "prediction_bias": -0.5142,
+              "pred_min": 6.8575,
+              "pred_max": 301.0742,
+              "negative_raw_predictions_count": 0
+            }
+          }
+        }
+      },
+      "broad_monotonicity": {
+        "total_profiles": 250,
+        "profiles_with_reversal": 123,
+        "profile_violation_rate_pct": 49.2,
+        "total_adjacent_steps": 2240,
+        "reversal_steps": 266,
+        "step_reversal_rate_pct": 11.88,
+        "max_single_year_drop": 12.9159,
+        "mean_reversal_magnitude": 2.5191,
+        "by_bucket": {
+          "common": {
+            "total_profiles": 121,
+            "profiles_with_reversal": 70,
+            "profile_violation_rate_pct": 57.85,
+            "total_adjacent_steps": 1094,
+            "reversal_steps": 154,
+            "step_reversal_rate_pct": 14.08,
+            "max_single_year_drop": 8.529
+          },
+          "rare": {
+            "total_profiles": 83,
+            "profiles_with_reversal": 32,
+            "profile_violation_rate_pct": 38.55,
+            "total_adjacent_steps": 746,
+            "reversal_steps": 75,
+            "step_reversal_rate_pct": 10.05,
+            "max_single_year_drop": 12.5732
+          },
+          "unseen": {
+            "total_profiles": 46,
+            "profiles_with_reversal": 21,
+            "profile_violation_rate_pct": 45.65,
+            "total_adjacent_steps": 400,
+            "reversal_steps": 37,
+            "step_reversal_rate_pct": 9.25,
+            "max_single_year_drop": 12.9159
+          }
+        }
+      }
+    },
+    "constrained": {
+      "effective_iterations": 719,
+      "train_runtime_sec": 29.3184,
+      "metrics": {
+        "n_samples": 1406,
+        "mae": 6.1279,
+        "rmse": 11.3723,
+        "r2": 0.9258,
+        "median_ae": 3.5533,
+        "mape_pct": 15.3018,
+        "mean_actual": 52.868,
+        "mean_predicted": 51.2911,
+        "prediction_bias": -1.5769,
+        "pred_min": 6.417,
+        "pred_max": 299.9946,
+        "negative_raw_predictions_count": 0
+      },
+      "subgroups": {
+        "overlap_rule": "'seen_brand_model' (freq >= 1) and 'unseen_brand_model' (freq == 0) partition the test set cleanly; 'seen_brand_model' further partitions into 'seen_rare_brand_model_1_to_9' and 'seen_common_brand_model_ge_10'. 'rare_or_unseen_lt_10_overlapping' combines freq == 0 and 1 <= freq < 10.",
+        "subgroups": {
+          "seen_brand_model": {
+            "n_samples": 1254,
+            "share_pct": 89.19,
+            "metrics": {
+              "n_samples": 1254,
+              "mae": 5.5583,
+              "rmse": 10.1567,
+              "r2": 0.9225,
+              "median_ae": 3.4744,
+              "mape_pct": 14.3433,
+              "mean_actual": 51.5148,
+              "mean_predicted": 50.1954,
+              "prediction_bias": -1.3194,
+              "pred_min": 6.417,
+              "pred_max": 292.6771,
+              "negative_raw_predictions_count": 0
+            }
+          },
+          "unseen_brand_model": {
+            "n_samples": 152,
+            "share_pct": 10.81,
+            "metrics": {
+              "n_samples": 152,
+              "mae": 10.8274,
+              "rmse": 18.5808,
+              "r2": 0.9309,
+              "median_ae": 5.4586,
+              "mape_pct": 23.2093,
+              "mean_actual": 64.0319,
+              "mean_predicted": 60.3303,
+              "prediction_bias": -3.7016,
+              "pred_min": 7.8112,
+              "pred_max": 299.9946,
+              "negative_raw_predictions_count": 0
+            }
+          },
+          "seen_rare_brand_model_1_to_9": {
+            "n_samples": 315,
+            "share_pct": 22.4,
+            "metrics": {
+              "n_samples": 315,
+              "mae": 8.2829,
+              "rmse": 15.8555,
+              "r2": 0.8871,
+              "median_ae": 4.4116,
+              "mape_pct": 18.8091,
+              "mean_actual": 54.2787,
+              "mean_predicted": 52.0967,
+              "prediction_bias": -2.182,
+              "pred_min": 7.2384,
+              "pred_max": 292.6771,
+              "negative_raw_predictions_count": 0
+            }
+          },
+          "seen_common_brand_model_ge_10": {
+            "n_samples": 939,
+            "share_pct": 66.79,
+            "metrics": {
+              "n_samples": 939,
+              "mae": 4.6443,
+              "rmse": 7.3095,
+              "r2": 0.948,
+              "median_ae": 3.1617,
+              "mape_pct": 12.8451,
+              "mean_actual": 50.5876,
+              "mean_predicted": 49.5576,
+              "prediction_bias": -1.03,
+              "pred_min": 6.417,
+              "pred_max": 181.32,
+              "negative_raw_predictions_count": 0
+            }
+          },
+          "rare_or_unseen_lt_10_overlapping": {
+            "n_samples": 467,
+            "share_pct": 33.21,
+            "metrics": {
+              "n_samples": 467,
+              "mae": 9.1111,
+              "rmse": 16.7911,
+              "r2": 0.9104,
+              "median_ae": 4.8075,
+              "mape_pct": 20.2413,
+              "mean_actual": 57.4532,
+              "mean_predicted": 54.7766,
+              "prediction_bias": -2.6766,
+              "pred_min": 7.2384,
+              "pred_max": 299.9946,
+              "negative_raw_predictions_count": 0
+            }
+          }
+        }
+      },
+      "broad_monotonicity": {
+        "total_profiles": 250,
+        "profiles_with_reversal": 24,
+        "profile_violation_rate_pct": 9.6,
+        "total_adjacent_steps": 2240,
+        "reversal_steps": 37,
+        "step_reversal_rate_pct": 1.65,
+        "max_single_year_drop": 1.2919,
+        "mean_reversal_magnitude": 0.3888,
+        "by_bucket": {
+          "common": {
+            "total_profiles": 121,
+            "profiles_with_reversal": 21,
+            "profile_violation_rate_pct": 17.36,
+            "total_adjacent_steps": 1094,
+            "reversal_steps": 32,
+            "step_reversal_rate_pct": 2.93,
+            "max_single_year_drop": 1.2919
+          },
+          "rare": {
+            "total_profiles": 83,
+            "profiles_with_reversal": 2,
+            "profile_violation_rate_pct": 2.41,
+            "total_adjacent_steps": 746,
+            "reversal_steps": 3,
+            "step_reversal_rate_pct": 0.4,
+            "max_single_year_drop": 0.6475
+          },
+          "unseen": {
+            "total_profiles": 46,
+            "profiles_with_reversal": 1,
+            "profile_violation_rate_pct": 2.17,
+            "total_adjacent_steps": 400,
+            "reversal_steps": 2,
+            "step_reversal_rate_pct": 0.5,
+            "max_single_year_drop": 0.2535
+          }
+        }
+      }
+    }
+  },
+  "refit_comparison": {
+    "unconstrained_production": {
+      "representative_monotonicity": {
+        "total_profiles": 9,
+        "profiles_with_reversal": 9,
+        "profile_violation_rate_pct": 100.0,
+        "total_adjacent_steps": 131,
+        "reversal_steps": 27,
+        "step_reversal_rate_pct": 20.61,
+        "max_single_year_drop": 19.873,
+        "mean_reversal_magnitude": 5.7127,
+        "by_bucket": {
+          "common": {
+            "total_profiles": 4,
+            "profiles_with_reversal": 4,
+            "profile_violation_rate_pct": 100.0,
+            "total_adjacent_steps": 67,
+            "reversal_steps": 16,
+            "step_reversal_rate_pct": 23.88,
+            "max_single_year_drop": 19.873
+          },
+          "rare": {
+            "total_profiles": 3,
+            "profiles_with_reversal": 3,
+            "profile_violation_rate_pct": 100.0,
+            "total_adjacent_steps": 45,
+            "reversal_steps": 6,
+            "step_reversal_rate_pct": 13.33,
+            "max_single_year_drop": 18.9243
+          },
+          "unseen": {
+            "total_profiles": 2,
+            "profiles_with_reversal": 2,
+            "profile_violation_rate_pct": 100.0,
+            "total_adjacent_steps": 19,
+            "reversal_steps": 5,
+            "step_reversal_rate_pct": 26.32,
+            "max_single_year_drop": 10.1006
+          }
+        },
+        "per_profile": [
+          {
+            "label": "TOYOTA VITZ",
+            "bucket": "common",
+            "years": [
+              2005,
+              2006,
+              2007,
+              2008,
+              2009,
+              2010,
+              2011,
+              2012,
+              2013,
+              2014,
+              2015,
+              2016,
+              2017,
+              2018,
+              2019,
+              2020,
+              2021,
+              2022,
+              2023,
+              2024
+            ],
+            "predictions": [
+              48.7991,
+              50.6992,
+              54.4262,
+              55.3699,
+              56.2165,
+              60.7454,
+              62.2456,
+              64.4628,
+              69.484,
+              75.6211,
+              76.9399,
+              78.6916,
+              85.7433,
+              90.6767,
+              98.8442,
+              95.8294,
+              93.2039,
+              79.5998,
+              65.9429,
+              67.616
+            ],
+            "steps": 19,
+            "reversal_count": 4,
+            "has_reversal": true,
+            "max_drop": 13.6569,
+            "reversals": [
+              {
+                "from_year": 2019,
+                "to_year": 2020,
+                "pred_from": 98.8442,
+                "pred_to": 95.8294,
+                "drop": 3.0148
+              },
+              {
+                "from_year": 2020,
+                "to_year": 2021,
+                "pred_from": 95.8294,
+                "pred_to": 93.2039,
+                "drop": 2.6255
+              },
+              {
+                "from_year": 2021,
+                "to_year": 2022,
+                "pred_from": 93.2039,
+                "pred_to": 79.5998,
+                "drop": 13.6041
+              },
+              {
+                "from_year": 2022,
+                "to_year": 2023,
+                "pred_from": 79.5998,
+                "pred_to": 65.9429,
+                "drop": 13.6569
+              }
+            ]
+          },
+          {
+            "label": "SUZUKI ALTO",
+            "bucket": "common",
+            "years": [
+              2005,
+              2006,
+              2007,
+              2008,
+              2009,
+              2010,
+              2011,
+              2012,
+              2013,
+              2014,
+              2015,
+              2016,
+              2017,
+              2018,
+              2019,
+              2020,
+              2021,
+              2022,
+              2023,
+              2024
+            ],
+            "predictions": [
+              21.2755,
+              22.3067,
+              23.8287,
+              24.619,
+              24.7451,
+              26.1725,
+              26.5522,
+              27.1172,
+              28.819,
+              31.6878,
+              32.9918,
+              34.5771,
+              37.7136,
+              40.1152,
+              38.7052,
+              37.0383,
+              36.401,
+              16.528,
+              17.3049,
+              21.8944
+            ],
+            "steps": 19,
+            "reversal_count": 4,
+            "has_reversal": true,
+            "max_drop": 19.873,
+            "reversals": [
+              {
+                "from_year": 2018,
+                "to_year": 2019,
+                "pred_from": 40.1152,
+                "pred_to": 38.7052,
+                "drop": 1.41
+              },
+              {
+                "from_year": 2019,
+                "to_year": 2020,
+                "pred_from": 38.7052,
+                "pred_to": 37.0383,
+                "drop": 1.6669
+              },
+              {
+                "from_year": 2020,
+                "to_year": 2021,
+                "pred_from": 37.0383,
+                "pred_to": 36.401,
+                "drop": 0.6373
+              },
+              {
+                "from_year": 2021,
+                "to_year": 2022,
+                "pred_from": 36.401,
+                "pred_to": 16.528,
+                "drop": 19.873
+              }
+            ]
+          },
+          {
+            "label": "TOYOTA AQUA",
+            "bucket": "common",
+            "years": [
+              2011,
+              2012,
+              2013,
+              2014,
+              2015,
+              2016,
+              2017,
+              2018,
+              2019,
+              2020,
+              2021,
+              2022,
+              2023,
+              2024
+            ],
+            "predictions": [
+              70.5315,
+              70.2183,
+              73.3078,
+              80.8759,
+              90.1144,
+              98.6042,
+              109.9777,
+              117.1463,
+              124.4411,
+              123.4589,
+              122.4569,
+              112.6894,
+              111.4427,
+              117.0289
+            ],
+            "steps": 13,
+            "reversal_count": 5,
+            "has_reversal": true,
+            "max_drop": 9.7676,
+            "reversals": [
+              {
+                "from_year": 2011,
+                "to_year": 2012,
+                "pred_from": 70.5315,
+                "pred_to": 70.2183,
+                "drop": 0.3131
+              },
+              {
+                "from_year": 2019,
+                "to_year": 2020,
+                "pred_from": 124.4411,
+                "pred_to": 123.4589,
+                "drop": 0.9822
+              },
+              {
+                "from_year": 2020,
+                "to_year": 2021,
+                "pred_from": 123.4589,
+                "pred_to": 122.4569,
+                "drop": 1.0019
+              },
+              {
+                "from_year": 2021,
+                "to_year": 2022,
+                "pred_from": 122.4569,
+                "pred_to": 112.6894,
+                "drop": 9.7676
+              },
+              {
+                "from_year": 2022,
+                "to_year": 2023,
+                "pred_from": 112.6894,
+                "pred_to": 111.4427,
+                "drop": 1.2467
+              }
+            ]
+          },
+          {
+            "label": "SUZUKI WAGON R",
+            "bucket": "common",
+            "years": [
+              2008,
+              2009,
+              2010,
+              2011,
+              2012,
+              2013,
+              2014,
+              2015,
+              2016,
+              2017,
+              2018,
+              2019,
+              2020,
+              2021,
+              2022,
+              2023,
+              2024
+            ],
+            "predictions": [
+              41.6833,
+              42.2492,
+              44.5624,
+              45.6998,
+              47.1379,
+              49.4895,
+              53.6486,
+              55.1309,
+              58.5565,
+              64.5251,
+              69.1435,
+              71.5162,
+              68.6468,
+              66.8183,
+              47.0943,
+              47.8898,
+              52.288
+            ],
+            "steps": 16,
+            "reversal_count": 3,
+            "has_reversal": true,
+            "max_drop": 19.724,
+            "reversals": [
+              {
+                "from_year": 2019,
+                "to_year": 2020,
+                "pred_from": 71.5162,
+                "pred_to": 68.6468,
+                "drop": 2.8694
+              },
+              {
+                "from_year": 2020,
+                "to_year": 2021,
+                "pred_from": 68.6468,
+                "pred_to": 66.8183,
+                "drop": 1.8285
+              },
+              {
+                "from_year": 2021,
+                "to_year": 2022,
+                "pred_from": 66.8183,
+                "pred_to": 47.0943,
+                "drop": 19.724
+              }
+            ]
+          },
+          {
+            "label": "DAIHATSU MOVE",
+            "bucket": "rare",
+            "years": [
+              2006,
+              2007,
+              2008,
+              2009,
+              2010,
+              2011,
+              2012,
+              2013,
+              2014,
+              2015,
+              2016,
+              2017,
+              2018,
+              2019,
+              2020,
+              2021,
+              2022
+            ],
+            "predictions": [
+              40.8257,
+              42.6684,
+              43.6652,
+              44.6173,
+              48.0768,
+              49.0994,
+              50.4345,
+              51.8481,
+              55.7951,
+              55.7983,
+              58.3282,
+              64.074,
+              65.5597,
+              71.6735,
+              70.4309,
+              69.7919,
+              51.5816
+            ],
+            "steps": 16,
+            "reversal_count": 3,
+            "has_reversal": true,
+            "max_drop": 18.2103,
+            "reversals": [
+              {
+                "from_year": 2019,
+                "to_year": 2020,
+                "pred_from": 71.6735,
+                "pred_to": 70.4309,
+                "drop": 1.2425
+              },
+              {
+                "from_year": 2020,
+                "to_year": 2021,
+                "pred_from": 70.4309,
+                "pred_to": 69.7919,
+                "drop": 0.6391
+              },
+              {
+                "from_year": 2021,
+                "to_year": 2022,
+                "pred_from": 69.7919,
+                "pred_to": 51.5816,
+                "drop": 18.2103
+              }
+            ]
+          },
+          {
+            "label": "MICRO PANDA LC 1.0",
+            "bucket": "rare",
+            "years": [
+              2010,
+              2011,
+              2012,
+              2013,
+              2014,
+              2015,
+              2016,
+              2017,
+              2018,
+              2019,
+              2020,
+              2021,
+              2022
+            ],
+            "predictions": [
+              23.5631,
+              24.1006,
+              24.7869,
+              25.2471,
+              26.2592,
+              26.9326,
+              29.4389,
+              31.4727,
+              34.0462,
+              35.3291,
+              32.0592,
+              32.2329,
+              13.3086
+            ],
+            "steps": 12,
+            "reversal_count": 2,
+            "has_reversal": true,
+            "max_drop": 18.9243,
+            "reversals": [
+              {
+                "from_year": 2019,
+                "to_year": 2020,
+                "pred_from": 35.3291,
+                "pred_to": 32.0592,
+                "drop": 3.2699
+              },
+              {
+                "from_year": 2021,
+                "to_year": 2022,
+                "pred_from": 32.2329,
+                "pred_to": 13.3086,
+                "drop": 18.9243
+              }
+            ]
+          },
+          {
+            "label": "NISSAN CEFIRO",
+            "bucket": "rare",
+            "years": [
+              1998,
+              1999,
+              2000,
+              2001,
+              2002,
+              2003,
+              2004,
+              2005,
+              2006,
+              2007,
+              2008,
+              2009,
+              2010,
+              2011,
+              2012,
+              2013,
+              2014,
+              2015
+            ],
+            "predictions": [
+              35.732,
+              36.667,
+              37.8406,
+              39.3159,
+              41.8815,
+              43.7679,
+              43.8693,
+              48.5388,
+              53.964,
+              59.5828,
+              62.8272,
+              64.828,
+              74.1324,
+              75.85,
+              75.8244,
+              77.7988,
+              85.9184,
+              90.9551
+            ],
+            "steps": 17,
+            "reversal_count": 1,
+            "has_reversal": true,
+            "max_drop": 0.0256,
+            "reversals": [
+              {
+                "from_year": 2011,
+                "to_year": 2012,
+                "pred_from": 75.85,
+                "pred_to": 75.8244,
+                "drop": 0.0256
+              }
+            ]
+          },
+          {
+            "label": "TOYOTA YARIS CROSS HYBRID GR",
+            "bucket": "unseen",
+            "years": [
+              2015,
+              2016,
+              2017,
+              2018,
+              2019,
+              2020,
+              2021,
+              2022,
+              2023,
+              2024
+            ],
+            "predictions": [
+              99.2055,
+              116.0351,
+              133.6047,
+              146.7052,
+              157.7276,
+              159.5943,
+              158.4638,
+              148.3632,
+              147.1165,
+              153.2635
+            ],
+            "steps": 9,
+            "reversal_count": 3,
+            "has_reversal": true,
+            "max_drop": 10.1006,
+            "reversals": [
+              {
+                "from_year": 2020,
+                "to_year": 2021,
+                "pred_from": 159.5943,
+                "pred_to": 158.4638,
+                "drop": 1.1305
+              },
+              {
+                "from_year": 2021,
+                "to_year": 2022,
+                "pred_from": 158.4638,
+                "pred_to": 148.3632,
+                "drop": 10.1006
+              },
+              {
+                "from_year": 2022,
+                "to_year": 2023,
+                "pred_from": 148.3632,
+                "pred_to": 147.1165,
+                "drop": 1.2467
+              }
+            ]
+          },
+          {
+            "label": "AUDI A1 RS",
+            "bucket": "unseen",
+            "years": [
+              2011,
+              2012,
+              2013,
+              2014,
+              2015,
+              2016,
+              2017,
+              2018,
+              2019,
+              2020,
+              2021
+            ],
+            "predictions": [
+              65.5827,
+              72.3825,
+              80.2922,
+              96.3458,
+              108.8438,
+              121.3267,
+              137.9486,
+              147.6659,
+              176.041,
+              175.3701,
+              170.8085
+            ],
+            "steps": 10,
+            "reversal_count": 2,
+            "has_reversal": true,
+            "max_drop": 4.5615,
+            "reversals": [
+              {
+                "from_year": 2019,
+                "to_year": 2020,
+                "pred_from": 176.041,
+                "pred_to": 175.3701,
+                "drop": 0.6709
+              },
+              {
+                "from_year": 2020,
+                "to_year": 2021,
+                "pred_from": 175.3701,
+                "pred_to": 170.8085,
+                "drop": 4.5615
+              }
+            ]
+          }
+        ]
+      },
+      "broad_monotonicity": {
+        "total_profiles": 250,
+        "profiles_with_reversal": 123,
+        "profile_violation_rate_pct": 49.2,
+        "total_adjacent_steps": 2240,
+        "reversal_steps": 247,
+        "step_reversal_rate_pct": 11.03,
+        "max_single_year_drop": 21.9413,
+        "mean_reversal_magnitude": 3.7351,
+        "by_bucket": {
+          "common": {
+            "total_profiles": 121,
+            "profiles_with_reversal": 61,
+            "profile_violation_rate_pct": 50.41,
+            "total_adjacent_steps": 1094,
+            "reversal_steps": 121,
+            "step_reversal_rate_pct": 11.06,
+            "max_single_year_drop": 19.2841
+          },
+          "rare": {
+            "total_profiles": 83,
+            "profiles_with_reversal": 44,
+            "profile_violation_rate_pct": 53.01,
+            "total_adjacent_steps": 746,
+            "reversal_steps": 93,
+            "step_reversal_rate_pct": 12.47,
+            "max_single_year_drop": 21.8148
+          },
+          "unseen": {
+            "total_profiles": 46,
+            "profiles_with_reversal": 18,
+            "profile_violation_rate_pct": 39.13,
+            "total_adjacent_steps": 400,
+            "reversal_steps": 33,
+            "step_reversal_rate_pct": 8.25,
+            "max_single_year_drop": 21.9413
+          }
+        }
+      }
+    },
+    "constrained_experimental": {
+      "refit_iterations": 719,
+      "refit_runtime_sec": 27.6119,
+      "reload_verified": true,
+      "representative_monotonicity": {
+        "total_profiles": 9,
+        "profiles_with_reversal": 7,
+        "profile_violation_rate_pct": 77.78,
+        "total_adjacent_steps": 131,
+        "reversal_steps": 9,
+        "step_reversal_rate_pct": 6.87,
+        "max_single_year_drop": 0.4998,
+        "mean_reversal_magnitude": 0.1478,
+        "by_bucket": {
+          "common": {
+            "total_profiles": 4,
+            "profiles_with_reversal": 4,
+            "profile_violation_rate_pct": 100.0,
+            "total_adjacent_steps": 67,
+            "reversal_steps": 5,
+            "step_reversal_rate_pct": 7.46,
+            "max_single_year_drop": 0.2548
+          },
+          "rare": {
+            "total_profiles": 3,
+            "profiles_with_reversal": 2,
+            "profile_violation_rate_pct": 66.67,
+            "total_adjacent_steps": 45,
+            "reversal_steps": 3,
+            "step_reversal_rate_pct": 6.67,
+            "max_single_year_drop": 0.4434
+          },
+          "unseen": {
+            "total_profiles": 2,
+            "profiles_with_reversal": 1,
+            "profile_violation_rate_pct": 50.0,
+            "total_adjacent_steps": 19,
+            "reversal_steps": 1,
+            "step_reversal_rate_pct": 5.26,
+            "max_single_year_drop": 0.4998
+          }
+        },
+        "per_profile": [
+          {
+            "label": "TOYOTA VITZ",
+            "bucket": "common",
+            "years": [
+              2005,
+              2006,
+              2007,
+              2008,
+              2009,
+              2010,
+              2011,
+              2012,
+              2013,
+              2014,
+              2015,
+              2016,
+              2017,
+              2018,
+              2019,
+              2020,
+              2021,
+              2022,
+              2023,
+              2024
+            ],
+            "predictions": [
+              49.2313,
+              51.4086,
+              53.7742,
+              54.8149,
+              57.1351,
+              60.3106,
+              63.0182,
+              63.9898,
+              67.8677,
+              72.2746,
+              76.5314,
+              80.1784,
+              85.6004,
+              90.6297,
+              96.4646,
+              96.4646,
+              96.4646,
+              96.4253,
+              96.4253,
+              96.1705
+            ],
+            "steps": 19,
+            "reversal_count": 2,
+            "has_reversal": true,
+            "max_drop": 0.2548,
+            "reversals": [
+              {
+                "from_year": 2021,
+                "to_year": 2022,
+                "pred_from": 96.4646,
+                "pred_to": 96.4253,
+                "drop": 0.0393
+              },
+              {
+                "from_year": 2023,
+                "to_year": 2024,
+                "pred_from": 96.4253,
+                "pred_to": 96.1705,
+                "drop": 0.2548
+              }
+            ]
+          },
+          {
+            "label": "SUZUKI ALTO",
+            "bucket": "common",
+            "years": [
+              2005,
+              2006,
+              2007,
+              2008,
+              2009,
+              2010,
+              2011,
+              2012,
+              2013,
+              2014,
+              2015,
+              2016,
+              2017,
+              2018,
+              2019,
+              2020,
+              2021,
+              2022,
+              2023,
+              2024
+            ],
+            "predictions": [
+              21.3924,
+              22.1958,
+              23.0494,
+              23.5328,
+              24.3627,
+              25.5067,
+              26.2242,
+              27.0102,
+              28.9464,
+              30.7909,
+              32.4907,
+              34.065,
+              36.604,
+              39.0801,
+              39.4634,
+              39.4634,
+              39.4634,
+              39.4549,
+              39.4549,
+              39.52
+            ],
+            "steps": 19,
+            "reversal_count": 1,
+            "has_reversal": true,
+            "max_drop": 0.0085,
+            "reversals": [
+              {
+                "from_year": 2021,
+                "to_year": 2022,
+                "pred_from": 39.4634,
+                "pred_to": 39.4549,
+                "drop": 0.0085
+              }
+            ]
+          },
+          {
+            "label": "TOYOTA AQUA",
+            "bucket": "common",
+            "years": [
+              2011,
+              2012,
+              2013,
+              2014,
+              2015,
+              2016,
+              2017,
+              2018,
+              2019,
+              2020,
+              2021,
+              2022,
+              2023,
+              2024
+            ],
+            "predictions": [
+              67.2597,
+              67.8112,
+              72.7106,
+              79.3899,
+              88.7476,
+              98.7639,
+              112.8657,
+              119.3392,
+              122.9613,
+              122.9613,
+              122.9613,
+              122.9613,
+              122.9613,
+              122.9024
+            ],
+            "steps": 13,
+            "reversal_count": 1,
+            "has_reversal": true,
+            "max_drop": 0.0589,
+            "reversals": [
+              {
+                "from_year": 2023,
+                "to_year": 2024,
+                "pred_from": 122.9613,
+                "pred_to": 122.9024,
+                "drop": 0.0589
+              }
+            ]
+          },
+          {
+            "label": "SUZUKI WAGON R",
+            "bucket": "common",
+            "years": [
+              2008,
+              2009,
+              2010,
+              2011,
+              2012,
+              2013,
+              2014,
+              2015,
+              2016,
+              2017,
+              2018,
+              2019,
+              2020,
+              2021,
+              2022,
+              2023,
+              2024
+            ],
+            "predictions": [
+              43.5297,
+              44.4379,
+              46.3061,
+              47.5292,
+              48.2177,
+              49.9876,
+              52.7949,
+              55.8533,
+              58.9493,
+              63.7376,
+              67.4682,
+              70.0546,
+              70.0546,
+              70.0546,
+              70.0461,
+              70.0461,
+              70.2161
+            ],
+            "steps": 16,
+            "reversal_count": 1,
+            "has_reversal": true,
+            "max_drop": 0.0085,
+            "reversals": [
+              {
+                "from_year": 2021,
+                "to_year": 2022,
+                "pred_from": 70.0546,
+                "pred_to": 70.0461,
+                "drop": 0.0085
+              }
+            ]
+          },
+          {
+            "label": "DAIHATSU MOVE",
+            "bucket": "rare",
+            "years": [
+              2006,
+              2007,
+              2008,
+              2009,
+              2010,
+              2011,
+              2012,
+              2013,
+              2014,
+              2015,
+              2016,
+              2017,
+              2018,
+              2019,
+              2020,
+              2021,
+              2022
+            ],
+            "predictions": [
+              38.7363,
+              40.7419,
+              41.9738,
+              44.5534,
+              45.4013,
+              46.1733,
+              46.9606,
+              48.23,
+              51.1721,
+              53.6727,
+              58.8906,
+              63.2986,
+              66.4397,
+              68.1109,
+              68.1109,
+              68.1109,
+              68.1024
+            ],
+            "steps": 16,
+            "reversal_count": 1,
+            "has_reversal": true,
+            "max_drop": 0.0085,
+            "reversals": [
+              {
+                "from_year": 2021,
+                "to_year": 2022,
+                "pred_from": 68.1109,
+                "pred_to": 68.1024,
+                "drop": 0.0085
+              }
+            ]
+          },
+          {
+            "label": "MICRO PANDA LC 1.0",
+            "bucket": "rare",
+            "years": [
+              2010,
+              2011,
+              2012,
+              2013,
+              2014,
+              2015,
+              2016,
+              2017,
+              2018,
+              2019,
+              2020,
+              2021,
+              2022
+            ],
+            "predictions": [
+              23.2668,
+              23.9408,
+              24.8036,
+              25.5738,
+              26.8726,
+              28.1834,
+              31.1163,
+              32.6449,
+              35.4023,
+              34.9588,
+              34.9588,
+              34.9588,
+              34.9504
+            ],
+            "steps": 12,
+            "reversal_count": 2,
+            "has_reversal": true,
+            "max_drop": 0.4434,
+            "reversals": [
+              {
+                "from_year": 2018,
+                "to_year": 2019,
+                "pred_from": 35.4023,
+                "pred_to": 34.9588,
+                "drop": 0.4434
+              },
+              {
+                "from_year": 2021,
+                "to_year": 2022,
+                "pred_from": 34.9588,
+                "pred_to": 34.9504,
+                "drop": 0.0085
+              }
+            ]
+          },
+          {
+            "label": "NISSAN CEFIRO",
+            "bucket": "rare",
+            "years": [
+              1998,
+              1999,
+              2000,
+              2001,
+              2002,
+              2003,
+              2004,
+              2005,
+              2006,
+              2007,
+              2008,
+              2009,
+              2010,
+              2011,
+              2012,
+              2013,
+              2014,
+              2015
+            ],
+            "predictions": [
+              33.7541,
+              34.7444,
+              35.8346,
+              38.4777,
+              40.8619,
+              41.9257,
+              42.1447,
+              44.088,
+              47.4702,
+              52.3801,
+              54.2034,
+              58.7901,
+              65.4561,
+              67.9777,
+              68.9176,
+              69.9005,
+              78.3932,
+              83.1568
+            ],
+            "steps": 17,
+            "reversal_count": 0,
+            "has_reversal": false,
+            "max_drop": 0.0,
+            "reversals": []
+          },
+          {
+            "label": "TOYOTA YARIS CROSS HYBRID GR",
+            "bucket": "unseen",
+            "years": [
+              2015,
+              2016,
+              2017,
+              2018,
+              2019,
+              2020,
+              2021,
+              2022,
+              2023,
+              2024
+            ],
+            "predictions": [
+              96.7485,
+              110.9217,
+              125.8623,
+              136.8854,
+              141.5887,
+              141.5887,
+              141.5887,
+              141.5887,
+              141.5887,
+              141.0889
+            ],
+            "steps": 9,
+            "reversal_count": 1,
+            "has_reversal": true,
+            "max_drop": 0.4998,
+            "reversals": [
+              {
+                "from_year": 2023,
+                "to_year": 2024,
+                "pred_from": 141.5887,
+                "pred_to": 141.0889,
+                "drop": 0.4998
+              }
+            ]
+          },
+          {
+            "label": "AUDI A1 RS",
+            "bucket": "unseen",
+            "years": [
+              2011,
+              2012,
+              2013,
+              2014,
+              2015,
+              2016,
+              2017,
+              2018,
+              2019,
+              2020,
+              2021
+            ],
+            "predictions": [
+              72.8183,
+              76.643,
+              89.6006,
+              102.4038,
+              115.1685,
+              125.7533,
+              138.0192,
+              150.6416,
+              175.8732,
+              175.8732,
+              175.8732
+            ],
+            "steps": 10,
+            "reversal_count": 0,
+            "has_reversal": false,
+            "max_drop": 0.0,
+            "reversals": []
+          }
+        ]
+      },
+      "broad_monotonicity": {
+        "total_profiles": 250,
+        "profiles_with_reversal": 55,
+        "profile_violation_rate_pct": 22.0,
+        "total_adjacent_steps": 2240,
+        "reversal_steps": 65,
+        "step_reversal_rate_pct": 2.9,
+        "max_single_year_drop": 0.8431,
+        "mean_reversal_magnitude": 0.2255,
+        "by_bucket": {
+          "common": {
+            "total_profiles": 121,
+            "profiles_with_reversal": 28,
+            "profile_violation_rate_pct": 23.14,
+            "total_adjacent_steps": 1094,
+            "reversal_steps": 32,
+            "step_reversal_rate_pct": 2.93,
+            "max_single_year_drop": 0.8431
+          },
+          "rare": {
+            "total_profiles": 83,
+            "profiles_with_reversal": 17,
+            "profile_violation_rate_pct": 20.48,
+            "total_adjacent_steps": 746,
+            "reversal_steps": 20,
+            "step_reversal_rate_pct": 2.68,
+            "max_single_year_drop": 0.8431
+          },
+          "unseen": {
+            "total_profiles": 46,
+            "profiles_with_reversal": 10,
+            "profile_violation_rate_pct": 21.74,
+            "total_adjacent_steps": 400,
+            "reversal_steps": 13,
+            "step_reversal_rate_pct": 3.25,
+            "max_single_year_drop": 0.5669
+          }
+        }
+      }
+    }
+  },
+  "secondary_post_inspection_test_check": {
+    "disclosure": "Held-out test metrics were previously inspected during Task 10. This comparison was run once strictly after validation assessment and was not used for hyperparameter selection.",
+    "unconstrained": {
+      "metrics": {
+        "n_samples": 1427,
+        "mae": 6.1654,
+        "rmse": 12.6881,
+        "r2": 0.9262,
+        "median_ae": 3.0768,
+        "mape_pct": 13.8841,
+        "mean_actual": 56.0214,
+        "mean_predicted": 55.1103,
+        "prediction_bias": -0.9111,
+        "pred_min": 4.7177,
+        "pred_max": 394.4957,
+        "negative_raw_predictions_count": 0
+      },
+      "subgroups": {
+        "overlap_rule": "'seen_brand_model' (freq >= 1) and 'unseen_brand_model' (freq == 0) partition the test set cleanly; 'seen_brand_model' further partitions into 'seen_rare_brand_model_1_to_9' and 'seen_common_brand_model_ge_10'. 'rare_or_unseen_lt_10_overlapping' combines freq == 0 and 1 <= freq < 10.",
+        "subgroups": {
+          "seen_brand_model": {
+            "n_samples": 1281,
+            "share_pct": 89.77,
+            "metrics": {
+              "n_samples": 1281,
+              "mae": 5.5559,
+              "rmse": 11.3696,
+              "r2": 0.9303,
+              "median_ae": 2.8817,
+              "mape_pct": 12.4125,
+              "mean_actual": 55.5253,
+              "mean_predicted": 54.722,
+              "prediction_bias": -0.8033,
+              "pred_min": 4.7177,
+              "pred_max": 365.383,
+              "negative_raw_predictions_count": 0
+            }
+          },
+          "unseen_brand_model": {
+            "n_samples": 146,
+            "share_pct": 10.23,
+            "metrics": {
+              "n_samples": 146,
+              "mae": 11.5133,
+              "rmse": 20.9597,
+              "r2": 0.9124,
+              "median_ae": 5.7132,
+              "mape_pct": 26.7953,
+              "mean_actual": 60.374,
+              "mean_predicted": 58.5166,
+              "prediction_bias": -1.8573,
+              "pred_min": 7.3233,
+              "pred_max": 394.4957,
+              "negative_raw_predictions_count": 0
+            }
+          },
+          "seen_rare_brand_model_1_to_9": {
+            "n_samples": 254,
+            "share_pct": 17.8,
+            "metrics": {
+              "n_samples": 254,
+              "mae": 10.2023,
+              "rmse": 21.1484,
+              "r2": 0.9157,
+              "median_ae": 4.5812,
+              "mape_pct": 19.4478,
+              "mean_actual": 65.0461,
+              "mean_predicted": 60.7185,
+              "prediction_bias": -4.3277,
+              "pred_min": 4.7177,
+              "pred_max": 365.383,
+              "negative_raw_predictions_count": 0
+            }
+          },
+          "seen_common_brand_model_ge_10": {
+            "n_samples": 1027,
+            "share_pct": 71.97,
+            "metrics": {
+              "n_samples": 1027,
+              "mae": 4.4067,
+              "rmse": 7.115,
+              "r2": 0.9481,
+              "median_ae": 2.6389,
+              "mape_pct": 10.6726,
+              "mean_actual": 53.1706,
+              "mean_predicted": 53.239,
+              "prediction_bias": 0.0684,
+              "pred_min": 5.1904,
+              "pred_max": 190.6371,
+              "negative_raw_predictions_count": 0
+            }
+          },
+          "rare_or_unseen_lt_10_overlapping": {
+            "n_samples": 400,
+            "share_pct": 28.03,
+            "metrics": {
+              "n_samples": 400,
+              "mae": 10.6808,
+              "rmse": 21.0797,
+              "r2": 0.9146,
+              "median_ae": 4.9712,
+              "mape_pct": 22.1296,
+              "mean_actual": 63.3408,
+              "mean_predicted": 59.9148,
+              "prediction_bias": -3.426,
+              "pred_min": 4.7177,
+              "pred_max": 394.4957,
+              "negative_raw_predictions_count": 0
+            }
+          }
+        }
+      }
+    },
+    "constrained": {
+      "metrics": {
+        "n_samples": 1427,
+        "mae": 6.3239,
+        "rmse": 13.2019,
+        "r2": 0.9201,
+        "median_ae": 3.1604,
+        "mape_pct": 14.3435,
+        "mean_actual": 56.0214,
+        "mean_predicted": 54.4399,
+        "prediction_bias": -1.5814,
+        "pred_min": 3.8382,
+        "pred_max": 358.8443,
+        "negative_raw_predictions_count": 0
+      },
+      "subgroups": {
+        "overlap_rule": "'seen_brand_model' (freq >= 1) and 'unseen_brand_model' (freq == 0) partition the test set cleanly; 'seen_brand_model' further partitions into 'seen_rare_brand_model_1_to_9' and 'seen_common_brand_model_ge_10'. 'rare_or_unseen_lt_10_overlapping' combines freq == 0 and 1 <= freq < 10.",
+        "subgroups": {
+          "seen_brand_model": {
+            "n_samples": 1281,
+            "share_pct": 89.77,
+            "metrics": {
+              "n_samples": 1281,
+              "mae": 5.6318,
+              "rmse": 11.7162,
+              "r2": 0.926,
+              "median_ae": 2.8956,
+              "mape_pct": 12.6584,
+              "mean_actual": 55.5253,
+              "mean_predicted": 54.119,
+              "prediction_bias": -1.4063,
+              "pred_min": 7.73,
+              "pred_max": 358.8443,
+              "negative_raw_predictions_count": 0
+            }
+          },
+          "unseen_brand_model": {
+            "n_samples": 146,
+            "share_pct": 10.23,
+            "metrics": {
+              "n_samples": 146,
+              "mae": 12.3968,
+              "rmse": 22.3403,
+              "r2": 0.9004,
+              "median_ae": 6.6672,
+              "mape_pct": 29.1283,
+              "mean_actual": 60.374,
+              "mean_predicted": 57.2557,
+              "prediction_bias": -3.1183,
+              "pred_min": 3.8382,
+              "pred_max": 357.5163,
+              "negative_raw_predictions_count": 0
+            }
+          },
+          "seen_rare_brand_model_1_to_9": {
+            "n_samples": 254,
+            "share_pct": 17.8,
+            "metrics": {
+              "n_samples": 254,
+              "mae": 10.3781,
+              "rmse": 22.1183,
+              "r2": 0.9078,
+              "median_ae": 4.6449,
+              "mape_pct": 19.6915,
+              "mean_actual": 65.0461,
+              "mean_predicted": 60.2422,
+              "prediction_bias": -4.804,
+              "pred_min": 7.73,
+              "pred_max": 358.8443,
+              "negative_raw_predictions_count": 0
+            }
+          },
+          "seen_common_brand_model_ge_10": {
+            "n_samples": 1027,
+            "share_pct": 71.97,
+            "metrics": {
+              "n_samples": 1027,
+              "mae": 4.4579,
+              "rmse": 7.087,
+              "r2": 0.9485,
+              "median_ae": 2.5962,
+              "mape_pct": 10.919,
+              "mean_actual": 53.1706,
+              "mean_predicted": 52.6046,
+              "prediction_bias": -0.566,
+              "pred_min": 7.9561,
+              "pred_max": 181.5895,
+              "negative_raw_predictions_count": 0
+            }
+          },
+          "rare_or_unseen_lt_10_overlapping": {
+            "n_samples": 400,
+            "share_pct": 28.03,
+            "metrics": {
+              "n_samples": 400,
+              "mae": 11.1149,
+              "rmse": 22.1996,
+              "r2": 0.9053,
+              "median_ae": 5.0823,
+              "mape_pct": 23.1359,
+              "mean_actual": 63.3408,
+              "mean_predicted": 59.1521,
+              "prediction_bias": -4.1887,
+              "pred_min": 3.8382,
+              "pred_max": 358.8443,
+              "negative_raw_predictions_count": 0
+            }
+          }
+        }
+      }
+    }
+  },
+  "ctr_ablation_validation": {
+    "max_ctr_complexity": 1,
+    "effective_iterations": 342,
+    "train_runtime_sec": 11.1047,
+    "metrics": {
+      "n_samples": 1406,
+      "mae": 6.8394,
+      "rmse": 12.416,
+      "r2": 0.9115,
+      "median_ae": 4.081,
+      "mape_pct": 16.7881,
+      "mean_actual": 52.868,
+      "mean_predicted": 51.4083,
+      "prediction_bias": -1.4597,
+      "pred_min": 6.3052,
+      "pred_max": 290.8263,
+      "negative_raw_predictions_count": 0
+    },
+    "representative_reversal_steps": 0,
+    "representative_max_drop": 0.0,
+    "broad_reversal_steps": 0,
+    "broad_total_steps": 2240,
+    "broad_profile_violation_rate_pct": 0.0
+  },
+  "generated_figures": {
+    "representative_curves": "reports/figures/monotonicity_representative_curves.png",
+    "model_comparison": "reports/figures/monotonicity_model_comparison.png"
+  },
+  "recommendation": {
+    "verdict": "KEEP_UNCONSTRAINED_OR_REVIEW_TRADEOFF",
+    "headline": "Trade-off observed \u2014 review predictive metric shift carefully before deciding whether to replace the unconstrained production model.",
+    "validation_mae_delta": 0.3162,
+    "validation_mae_pct_change": 5.44,
+    "validation_rmse_delta": 0.3013,
+    "validation_rmse_pct_change": 2.72,
+    "validation_r2_delta": -0.0039,
+    "validation_mape_delta_pp": -0.12,
+    "validation_profile_violation_reduction_pp": 39.6,
+    "validation_step_reversal_reduction_pp": 10.23
+  }
+}

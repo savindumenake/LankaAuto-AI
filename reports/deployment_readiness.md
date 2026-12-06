@@ -16,7 +16,7 @@
 | Baseline Linear Pipeline | `models/baseline_linear_pipeline.joblib` | `38,643` bytes (~37.7 KiB) | `712F8EC614B93720C01C28AE94E2E9F1EF479002DB4F4A12FE172D11401D5363` | Ignored (`models/*`) | No (academic comparison only) |
 | Model Metadata | `models/model_metadata.json` | `3,964` bytes | `336D2A8A8AE1B57779467767B58DAFFD75C50ADA54B45EAD86CA9EEF7903B470` | Tracked (`!models/model_metadata.json`) | **Yes** |
 | Feature Schema | `models/feature_schema.json` | `6,669` bytes | `6BD3808D03CB6F00C715E4FF7D471B412D4824D71C34919DA474BB3896BE919B` | Tracked (`!models/feature_schema.json`) | **Yes** |
-| Training Coverage Metadata | `models/training_coverage.json` | `82,816` bytes (~80.9 KiB) | `1DD91096A07BF59BFAA145021B0FE288F32B0F00326F3C5CABF739E2FFBFB8A3` | Tracked on `main` (`!models/training_coverage.json`) | **Yes** (for UI dropdowns & warnings) |
+| Training Coverage Metadata | `models/training_coverage.json` | `301,788` bytes (~294.7 KiB) | `A3D8053B62C7A5EB82EF667B394FB7D88078BCECB9EDF221D6446534596AB7A0` | Tracked (`!models/training_coverage.json`) | **Yes** (for UI dropdowns & year/model warnings) |
 
 ---
 

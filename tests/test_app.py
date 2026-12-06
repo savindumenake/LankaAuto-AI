@@ -130,3 +130,19 @@ def test_missing_model_artifact_handled_without_fake_prediction(monkeypatch) -> 
     assert len(at.error) >= 1
     assert "missing" in at.error[0].value.lower() or "not found" in at.error[0].value.lower()
     assert len(at.metric) == 0
+
+
+def test_price_estimator_sparse_year_and_brand_model_year_warnings() -> None:
+    """Verify UI renders manufacture-year and brand-model-year reliability warnings."""
+    at = AppTest.from_file(APP_PATH, default_timeout=15).run()
+    at.sidebar.radio[0].set_value("Price Estimator").run()
+
+    at.number_input(key="estimator_year").set_value(2022).run()
+    at.button[0].click().run()
+    assert not at.exception
+    assert any(m.value.startswith("LKR ") for m in at.metric)
+
+    warn_text = " ".join(w.value for w in at.warning)
+    assert "2020–2024" in warn_text
+    assert "40 final training listings (47 in the full 9,273-row cleaned dataset)" in warn_text
+    assert "outside the observed training year range" in warn_text

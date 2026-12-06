@@ -1,3 +1,5 @@
+
+
 # Project Status — LankaAuto AI
 
 **Project:** LankaAuto AI — Sri Lankan Used Vehicle Price Prediction System  
@@ -138,6 +140,15 @@
 - Authored `reports/submission_evidence.md` consolidating verified dataset statistics, preprocessing reconciliation, modeling & tuning results, held-out & chronological evaluation, deployment/repository URLs, governance limitations, and automated test results.
 - Updated `PROJECT_STATUS.md`, `reports/deployment_readiness.md`, `reports/deployment_guide.md`, and `reports/production_verification_checklist.md`.
 
+### Post-Submission Reliability Improvement: Manufacture-Year Consistency Experiment & Coverage Warnings
+- Diagnosed manufacture-year price reversals in the deployed CatBoost model (`reports/monotonicity_experiment_report.md`, `reports/monotonicity_metrics.json`, `src/monotonicity_experiment.py`), comparing against `monotone_constraints={"manufacture_year": 1}` and a strict `max_ctr_complexity=1` variant on `train` (`6,440`) → `validation` (`1,406`):
+  - Existing unconstrained `T09`: Validation MAE `5.8117`, year-step reversal rate `11.88%` (250 validation specs).
+  - Constrained `monotone_constraints={"manufacture_year": 1}`: Validation MAE `6.1279`, reversal rate `1.65%` (residual dips caused by unconstrained `OnlineCtr` feature combinations).
+  - Strict variant (`max_ctr_complexity=1`): Validation MAE `6.8394`, reversal rate `0%` on the finite evaluated benchmark (not a claim of universal monotonicity).
+  - Held-out test metrics (`n = 1,427`) had previously been inspected, so validation accuracy governed selection.
+- **Final Decision:** Retained the existing unconstrained production model (`models/catboost_model.cbm`, unchanged SHA-256 `301868837DCC9369FE39B375D7A55F5606A4F2894375D1B34401119CB22AA905`) without manual prediction smoothing or clamping.
+- **Implemented Reliability Warnings (`src/coverage_metadata.py`, `src/inference.py`, `ui/price_estimator.py`):** Regenerated `models/training_coverage.json` (`301,788` bytes, SHA-256 `A3D8053B62C7A5EB82EF667B394FB7D88078BCECB9EDF221D6446534596AB7A0`) with aggregate `manufacture_year_counts`, `brand_model_year_counts`, and `brand_model_year_ranges` from the `7,846`-row training set, clearly distinguishing the `47` cleaned-dataset `2020–2024` records from the `40` final training-set `2020–2024` records. Added consistency and coverage tests in `tests/test_monotonicity.py` (skipping cleanly when ignored experimental `.cbm` is absent), `tests/test_inference.py`, and `tests/test_app.py`.
+
 ---
 
 ## 2. Technical Decisions
@@ -179,6 +190,7 @@
 | Governance Review & Full Test Suite (Task 16) | Passed | `36 passed`; raw/cleaned CSVs and trained model SHA-256 checksums unchanged; zero CSVs or model binaries tracked by Git |
 | Clean Deployment Simulation & Readiness (Task 17) | Passed | Isolated 36-file bundle (no `data/` folder) passed `AppTest` across all 4 pages, real LKR/Lakhs prediction, and corrupt-model SHA-256 rejection; `pip check`, `inference --demo`, and `36` pytest tests passed |
 | Public Cloud Deployment & Verification (Tasks 18–19) | Deployed / Partial Automated Browser Check | Live at `https://lankaauto-ai.streamlit.app/` (`main` @ `1e1eaa7`); owner screenshots confirm all 4 cloud-hosted pages render cleanly; automated Chrome DevTools browser verification unavailable (`DevToolsActivePort` ENOENT) and left unchecked without fabrication |
+| Manufacture-Year Consistency & Coverage Warnings (`feat/year-coverage-warnings`) | Passed | Retained `models/catboost_model.cbm` unchanged; extended `models/training_coverage.json` (`301,788` bytes) with year & brand-model-year reliability warnings; documented experiment trade-off (`5.8117` vs `6.1279` vs `6.8394` val MAE); full `pytest` suite passed |
 
 ---
 
