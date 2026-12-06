@@ -1,88 +1,97 @@
-# Data Card — SriLankan Vehicle(Car) Price Dataset
+# Data Card — SriLankan Vehicle(Car) Price Dataset (LankaAuto AI)
 
-## 1. Dataset Overview
+## 1. Dataset Title & Description
 
 - **Dataset Title:** SriLankan Vehicle(Car) Price Dataset
-- **Publisher:** Prasad Nirmal
-- **Platform:** Kaggle
+- **Project Curated Derivative:** `vehicles_cleaned.csv` (LankaAuto AI — Sri Lankan Used Vehicle Price Prediction System)
+- **Original Publisher:** Prasad Nirmal (Kaggle)
 - **Original Source URL:** https://www.kaggle.com/datasets/prasadnirmal/srilankan-second-vehiclecar-price-dataset
-- **Data Collection Sources:** Scraped vehicle listings from **Ikman.lk** and **Riyasewana.com** (Sri Lankan online vehicle marketplaces)
-- **Local File Path:** `data/raw/car_price_dataset.csv` (excluded from Git tracking)
-- **File Size:** `1,401,533` bytes (~1.34 MiB)
-- **SHA-256 Checksum:** `4208D2673CF4D9C8D3D6042DC8A1B97004671812441975F5879550059FBCE1AB`
-- **Actual Dimensions:** `9,788` records (rows) × `17` columns
+- **Upstream Collection Sources:** Scraped vehicle listings from **Ikman.lk** and **Riyasewana.com** (Sri Lankan online classified vehicle marketplaces)
+- **Collection Period:** `2024-12-03` to `2025-02-05` (`64` days — historical listing snapshot)
+- **Intended Academic Use:** Supervised regression modeling and evaluation for the **CM3720 Machine Learning Individual Continuous Assessment** (predicting historical used vehicle asking prices in Sri Lanka). Not intended for real-world financial appraisal, commercial valuation, or unauthorized public redistribution.
 
 ---
 
-## 2. Schema and Column Descriptions
+## 2. Raw & Cleaned Dataset Dimensions and Checksums
 
-The table below reflects the exact original column names, pandas-inferred data types, and evidence observed from `data/raw/car_price_dataset.csv` and the Kaggle dataset page screenshot. No data cleaning, renaming, or type conversion has been performed.
+| Artifact | Local Path (Ignored by Git) | Dimensions | File Size | SHA-256 Checksum |
+|---|---|---|---:|---|
+| Raw Source CSV | `data/raw/car_price_dataset.csv` | `9,788` rows × `17` cols | `1,401,533` bytes | `4208D2673CF4D9C8D3D6042DC8A1B97004671812441975F5879550059FBCE1AB` |
+| Cleaned Base CSV | `data/processed/vehicles_cleaned.csv` | `9,273` rows × `13` cols | `744,085` bytes | `6CD66020CE020EA6CB141A66F415E09928BDE18387521DE40F2142D4128889E2` |
 
-| # | Original Column Name | Pandas Dtype | Evidence-Based Description | Observed Sample Values |
+---
+
+## 3. Feature Descriptions & Data Types (Cleaned Schema — 13 Columns)
+
+| # | Column Name | Role | Dtype | Description & Constraints |
 |---|---|---|---|---|
-| 1 | `Unnamed: 0` | `int64` | Appears to be an exported sequential row index from prior preprocessing. | `0`, `1`, `2`, `3`, `4` |
-| 2 | `Brand` | `str` | Vehicle manufacturer / make. | `'AUDI'`, `'AUSTIN'`, `'BAJAJ'`, `'BMW'`, `'BYD'` |
-| 3 | `Model` | `str` | Specific vehicle model name or trim variant. | `'A1'`, `'A1 RS'`, `'A3'`, `'A3 S LINE'`, `'A3 S-LINE'` |
-| 4 | `YOM` | `int64` | Year of Manufacture of the vehicle. | `2016`, `2017`, `2018`, `2015`, `2001` |
-| 5 | `Engine (cc)` | `float64` | Engine capacity in cubic centimeters (cc). | `990.0`, `1000.0`, `1500.0`, `1750.0`, `999.0` |
-| 6 | `Gear` | `str` | Transmission type. | `'Automatic'`, `'Manual'` |
-| 7 | `Fuel Type` | `str` | Fuel or powertrain category. | `'Petrol'`, `'Diesel'`, `'Hybrid'`, `'Electric'` |
-| 8 | `Millage(KM)` | `float64` | **Audit finding (Task 03):** Exact deterministic function `(2025 - YOM) * 11,000` (`r = -1.0`) across all `9,788` rows rather than independent odometer readings. | `99000.0`, `88000.0`, `77000.0`, `110000.0`, `264000.0` |
-| 9 | `Town` | `str` | Sri Lankan town or city listed for the vehicle. | `'Gampaha'`, `'Colombo'`, `'Dehiwala-Mount-Lavinia'`, `'Negombo'`, `'Matara'` |
-| 10 | `Date` | `str` | Date the listing was posted on the marketplace (ISO-like date strings observed). | `'2025-02-05'`, `'2025-01-14'`, `'2025-01-23'`, `'2024-12-21'` |
-| 11 | `Leasing` | `str` | Leasing status associated with the listing (note: Kaggle description mentions Yes/No, whereas CSV contains descriptive labels). | `'No Leasing'`, `'Ongoing Lease'` |
-| 12 | `Condition` | `str` | Stated vehicle condition. Audit confirmed only `'USED'` (`9,694`) and `'NEW'` (`94`); no `'Reconditioned'` records present. | `'USED'`, `'NEW'` |
-| 13 | `AIR CONDITION` | `str` | Availability of air conditioning. | `'Available'`, `'Not_Available'` |
-| 14 | `POWER STEERING` | `str` | Availability of power steering. | `'Available'`, `'Not_Available'` |
-| 15 | `POWER MIRROR` | `str` | Availability of power mirrors. | `'Available'`, `'Not_Available'` |
-| 16 | `POWER WINDOW` | `str` | Availability of power windows. | `'Available'`, `'Not_Available'` |
-| 17 | `Price` | `float64` | **Target variable:** Vehicle listing price. Exact currency/scaling unit is not explicitly specified in the header or Kaggle snippet and requires verification. | `100.0`, `97.0`, `98.5`, `107.0`, `99.5` |
+| 1 | `brand` | Categorical Feature | `str` | Vehicle manufacturer (`47` unique brands in cleaned data; `46` in final training population). |
+| 2 | `model` | Categorical Feature | `str` | Specific vehicle model/trim (`1,514` unique models; `1,530` `(brand, model)` pairs). |
+| 3 | `transmission` | Categorical Feature | `str` | Transmission type (`Automatic`, `Manual`). |
+| 4 | `fuel_type` | Categorical Feature | `str` | Powertrain category (`Petrol`, `Hybrid`, `Diesel`, `Electric`). |
+| 5 | `town` | Categorical Feature | `str` | Sri Lankan listing town/city (`107` unique towns). |
+| 6 | `manufacture_year` | Numerical Feature | `int64` | Vehicle year of manufacture (`1956`–`2024`). |
+| 7 | `engine_cc` | Numerical Feature | `float64` | Engine capacity in cubic centimeters (`600.0`–`4,800.0` cc). |
+| 8 | `air_condition` | Binary Feature | `int64` | Air conditioning availability (`1` = Available, `0` = Not_Available). |
+| 9 | `power_steering` | Binary Feature | `int64` | Power steering availability (`1` = Available, `0` = Not_Available). |
+| 10 | `power_mirror` | Binary Feature | `int64` | Power mirror availability (`1` = Available, `0` = Not_Available). |
+| 11 | `power_window` | Binary Feature | `int64` | Power window availability (`1` = Available, `0` = Not_Available). |
+| 12 | `listing_date` | Metadata (Excluded from X) | `str` | ISO posting date (`YYYY-MM-DD`, `2024-12-03` to `2025-02-05`); used only for temporal checks. |
+| 13 | `price` | **Target Variable** | `float64` | **Historical vehicle listing price** (`2.65`–`790.0`, median `43.5`, mean `53.70`). |
 
 ---
 
-## 3. Processed Dataset Summary (Task 04 — Distinct from Raw CSV)
+## 4. Target Definition & Unverified Currency Scale
 
-The raw dataset above (`data/raw/car_price_dataset.csv`) remains completely unmodified. A cleaned, modeling-ready base table is generated reproducibly via `python -m src.preprocessing`:
-
-- **Local Processed File:** `data/processed/vehicles_cleaned.csv` (excluded from Git tracking)
-- **File Size:** `744,085` bytes
-- **SHA-256 Checksum:** `6CD66020CE020EA6CB141A66F415E09928BDE18387521DE40F2142D4128889E2`
-- **Cleaned Dimensions:** `9,273` records × `13` columns (`515` rows removed: `18` confirmed duplicates, `94` `'NEW'` vehicles, `403` `'Ongoing Lease'` listings)
-- **Removed Columns (4):** `Unnamed: 0` (exported index), `Millage(KM)` (deterministic function of `YOM`), `Condition` (constant `'USED'`), `Leasing` (constant `'No Leasing'`)
-- **Standardized Columns (13):** `brand`, `model`, `manufacture_year`, `engine_cc`, `transmission`, `fuel_type`, `town`, `listing_date` (ISO `YYYY-MM-DD`, retained as split metadata only), `air_condition`, `power_steering`, `power_mirror`, `power_window` (binary `0`/`1`), `price` (original unconverted numeric scale: `2.65`–`790.0`, median `43.5`)
-- **Cardinality:** `47` brands, `1,514` models, `1,530` `(brand, model)` pairs, `107` towns; `0` missing values; `0` exact 13-column duplicates (`1,017` extra rows sharing the 7-column core vehicle group key retained for Task 06 group-aware splitting).
+- **Semantic Meaning:** `price` represents seller-posted **asking (listing) prices**, not confirmed transaction or final selling prices.
+- **Unverified Currency Scale:** Neither the CSV header nor the Kaggle dataset page explicitly specifies the exact unit. Observed numeric magnitudes (e.g., `43.5` median, `78.69` for a 2016 Toyota Vitz) are consistent with **LKR lakhs** (`1 Lakh = LKR 100,000`), which is adopted solely as a **documented working assumption** for UI display (`prediction × 100,000`) while keeping all raw/cleaned CSV values and model outputs unconverted.
 
 ---
 
-## 4. Intended Use
+## 5. Data Cleaning Methodology & Removed Columns
 
-- **Primary Use:** Academic supervised regression modeling for the **CM3720 Machine Learning Individual Continuous Assessment** (**LankaAuto AI** — Sri Lankan Used Vehicle Price Prediction System).
-- **Target Variable:** `Price`, representing the **vehicle listing price** posted on online marketplaces. It must **not** be interpreted or described as a confirmed final transaction or selling price.
-- **Out-of-Scope Uses:** Real-world financial appraisal, commercial resale valuation, or public dataset redistribution without independent verification of upstream licensing permissions.
+Reproducible pipeline (`python -m src.preprocessing`) applies deterministic sequential filtering (`9,788` → `9,273` rows, `515` removed, zero double-counting):
 
----
-
-## 5. Declared License and Legal Status
-
-- **Declared Kaggle License:** MIT (confirmed via the Kaggle dataset page screenshot provided by the project owner).
-- **Upstream Redistribution Status:** **Unverified.** The dataset is compiled from scraped listings on Ikman.lk and Riyasewana.com. Original website terms of service and redistribution permissions have not been independently verified. See [LICENSE_NOTICE.md](LICENSE_NOTICE.md) and [SOURCES.md](SOURCES.md) for full details.
+1. **Removed `Unnamed: 0`:** Exported CSV index artifact (`9,788` unique values) posing row-ordering leakage risk.
+2. **Removed Confirmed Duplicates (`18` rows):** Exact duplicates across all 16 original non-index columns (`keep='first'`).
+3. **Filtered to `USED` Vehicles (`94` `'NEW'` rows removed):** Aligns strictly with the used-vehicle scope; constant `Condition` column then dropped.
+4. **Filtered to `No Leasing` (`403` `'Ongoing Lease'` rows removed):** Prevents mixing hand/down-payment lease prices with full vehicle asking prices; constant `Leasing` column then dropped.
+5. **Removed Deterministic Mileage (`Millage(KM)`):** Task 03 auditing proved `Millage(KM) = (2025 - YOM) × 11,000` (Pearson `r = -1.0`) across all `9,788` raw rows. Because it is a synthetic formula rather than observed odometer mileage, it was excluded to prevent exact multicollinearity.
 
 ---
 
-## 6. Known Limitations
+## 6. Potential Relistings & Leakage-Aware Splitting
 
-1. **Listing Prices vs. Transaction Prices:** `Price` reflects seller-posted asking prices rather than verified sale prices, which may include negotiation margins, negotiable placeholders, or listing errors.
-2. **Unverified Price Unit / Scale:** `Price` ranges from `2.65` to `790.0` (median `43.0`, IQR `26.25`–`69.75`). While numerically consistent with LKR lakhs (`100,000 LKR`), the exact unit has not been confirmed by the publisher and must not be converted without confirmation.
-3. **Deterministic / Synthetic Mileage Column:** Task 03 auditing proved that `Millage(KM)` equals `(2025 - YOM) * 11,000` for all `9,788` rows (`r = -1.0`), meaning genuine odometer mileage is unavailable in this dataset and `Millage(KM)` must be excluded from modeling to prevent exact multicollinearity.
-4. **Short Historical Collection Window:** All `9,788` listing dates fall between `2024-12-03` and `2025-02-05` (`64` days). This is a short historical snapshot and must not be described as current market data.
-5. **Duplicates and Mixed Vehicle Conditions:** Excluding `Unnamed: 0`, there are `18` confirmed exact duplicate rows and `1,099` additional possible duplicate rows sharing core vehicle attributes. The dataset also contains `94` `'NEW'` records alongside `9,694` `'USED'` records.
-6. **Unverified Upstream Rights:** Raw and unverified processed datasets cannot be committed to Git or redistributed publicly until upstream permissions are resolved.
+- **Grouping:** `9,273` cleaned rows map to `8,256` unique 7-attribute core vehicle groups (`brand`, `model`, `manufacture_year`, `engine_cc`, `transmission`, `fuel_type`, `town`; `685` multi-row groups containing `1,702` rows).
+- **Important Distinction:** Multi-row groups represent *possible relistings or identical-specification vehicles*, not confirmed identical physical vehicles.
+- **Splits (`python -m src.data_split`, `GroupShuffleSplit`, `seed=42`):** `train` (`6,440` rows, `5,779` groups), `validation` (`1,406` rows, `1,238` groups), `test` (`1,427` rows, `1,239` groups) — zero group overlap and zero row overlap.
 
 ---
 
-## 7. Unresolved Questions (For Task 05+ and Governance)
+## 7. Limitations, Representation Bias & Ethical Considerations
 
-1. **Price Unit Confirmation:** Confirm directly with the Kaggle publisher or original listings whether `price` is scaled in LKR lakhs (`100,000 LKR`).
-2. **Possible Relisted Duplicates:** In the cleaned dataset, `1,017` extra rows share the core vehicle group key (`brand`, `model`, `manufacture_year`, `engine_cc`, `transmission`, `fuel_type`, `town`); Task 06 must use group-aware splitting to prevent train/test leakage.
-3. **High-Cardinality `model` and Rare Categories:** `model` has `1,514` unique values in the cleaned dataset; rare categories are intentionally retained for CatBoost/pipeline handling inside training folds.
-4. **Upstream Redistribution Permissions:** Can any derivative or subset of the dataset be redistributed, or must the repository remain strictly code-only with local-only raw and processed CSVs?
+- **Historical Snapshot Bias:** Captures only `64` days (`Dec 2024 – Feb 2025`) during Sri Lanka's post-import-restriction market; does not reflect current 2026 market prices.
+- **Marketplace Supply Bias:** Top 10 brands (`TOYOTA`, `SUZUKI`, `NISSAN`, etc.) account for `90.21%` of cleaned listings, reflecting online classifieds supply rather than national vehicle registrations.
+- **Long-Tail Sparsity:** `1,346` of `1,514` models have `< 10` records (`10.23%` of test rows have unseen `brand_model` pairs), increasing prediction error on rare trims.
+- **Missing Key Determinants:** True odometer mileage, accident/service history, physical condition grade, and ownership count are absent.
+- **Ethical & Responsible Use:** The dataset contains no personal seller names, phone numbers, or addresses in its 17 columns. However, upstream scraping terms must be respected: do not redistribute row-level CSVs publicly without verified permission, and never present historical asking-price estimates as certified appraisals or current market valuations.
+
+---
+
+## 8. Licensing, Attribution & Publication Eligibility Status
+
+- **Declared Kaggle License:** **MIT** (confirmed via `KaggleLicenseImage.png` for Prasad Nirmal's upload).
+- **Upstream Redistribution Verification (Accessed `2026-12-06`):** **Not Permitted / Unverified.** Ikman.lk's Terms & Conditions (Saltside Technologies AB) explicitly prohibit copying, reproducing, or redistributing site material without written permission; Riyasewana.com does not grant third-party scraping or public redistribution rights.
+- **Publication Eligibility Status:** **Blocked for direct public CSV redistribution** without written upstream permission or explicit institutional/lecturer exception. Recommended path: publish a **reproducible dataset preparation package** (Option C: code, Data Card, checksums, aggregate reports, and original Kaggle link) pending lecturer guidance. See `reports/dataset_publication_review.md` and `data/LICENSE_NOTICE.md`.
+
+---
+
+## 9. Local Reproduction Instructions
+
+1. Download `car_price_dataset.csv` from https://www.kaggle.com/datasets/prasadnirmal/srilankan-second-vehiclecar-price-dataset and place it at `data/raw/car_price_dataset.csv`.
+2. Verify SHA-256 (`4208D2673CF4D9C8D3D6042DC8A1B97004671812441975F5879550059FBCE1AB`) and run:
+   ```powershell
+   python -m src.data_audit
+   python -m src.preprocessing
+   python -m src.data_split
+   ```

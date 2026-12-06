@@ -19,7 +19,7 @@
 - **Processed Local File (Task 04):** `data/processed/vehicles_cleaned.csv` (`9,273` rows × `13` columns, `744,085` bytes; `USED` & `No Leasing` scope; confirmed duplicates, index, and deterministic mileage removed; excluded from Git)
 - **Target Variable:** `price` (`Price` in raw CSV) — vehicle **listing price**, not confirmed transaction or selling price; range `2.65`–`790.0` (original unconverted scale, unit unverified)
 - **License & Governance Status:** Declared **MIT** on Kaggle (confirmed via project owner screenshot), while original marketplace redistribution permissions remain **unverified**. Raw and processed datasets are excluded from Git tracking.
-- **Documentation:** See `data/DATA_CARD.md`, `data/SOURCES.md`, `data/LICENSE_NOTICE.md`, `data/dataset_metadata.json`, `models/feature_schema.json`, `models/model_metadata.json`, `reports/dataset_acquisition.md`, `reports/dataset_quality_audit.md`, `reports/preprocessing_report.md`, `reports/eda_report.md`, `reports/data_split_report.md`, `reports/model_training_report.md`, `reports/model_evaluation_report.md`, `reports/inference_report.md`, and `reports/deployment_readiness.md`.
+- **Documentation:** See `data/DATA_CARD.md`, `data/SOURCES.md`, `data/LICENSE_NOTICE.md`, `data/PUBLICATION_DESCRIPTION.md`, `data/dataset_metadata.json`, `models/feature_schema.json`, `models/model_metadata.json`, `reports/dataset_acquisition.md`, `reports/dataset_quality_audit.md`, `reports/preprocessing_report.md`, `reports/eda_report.md`, `reports/data_split_report.md`, `reports/model_training_report.md`, `reports/model_evaluation_report.md`, `reports/inference_report.md`, `reports/application_report.md`, `reports/deployment_readiness.md`, `reports/dataset_publication_review.md`, and `reports/dataset_publication_checklist.md`.
 
 ## Model Evaluation Summary (Tasks 07–10)
 
@@ -174,7 +174,7 @@ streamlit run app.py
 
 ## Current Limitations
 
-- **Development Stage:** Tasks 01–15 are complete (data engineering, EDA, leakage-aware splitting, model training/tuning/evaluation, verified inference pipeline, and the 4-page Streamlit application). Public deployment to Streamlit Community Cloud (Tasks 16–18) has not started.
+- **Development Stage:** Tasks 01–16 are complete (data engineering, EDA, leakage-aware splitting, model training/tuning/evaluation, verified inference pipeline, 4-page Streamlit application, and dataset publishing governance review). Public deployment to Streamlit Community Cloud (Tasks 17–18) is pending explicit artifact distribution approval.
 - **Historical Listing Prices Only:** Listings span `2024-12-03` to `2025-02-05` (`64` days) and represent seller-posted asking prices rather than current 2026 market transaction prices.
 - **No Genuine Odometer Mileage:** `Millage(KM)` was excluded because it was an exact deterministic function of `YOM` (`(2025 - YOM) * 11,000`, `r = -1.0`).
 - **Unseen Rare Models:** `10.23%` of test rows contain `brand_model` pairs unseen in the 7,846-row refit training set (CatBoost MAE `11.51` vs `5.56` on seen models); the Price Estimator emits explicit `Rare` / `Unseen` coverage warnings without fabricating confidence scores.

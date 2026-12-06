@@ -3,7 +3,7 @@
 **Project:** LankaAuto AI — Sri Lankan Used Vehicle Price Prediction System  
 **Module:** CM3720 Machine Learning (Individual Continuous Assessment)  
 **Last Updated:** 2026-12-06  
-**Current Phase:** Tasks 12–15 Complete (Streamlit Application Architecture, Price Estimator, Model Performance Dashboard, Integration & Testing)
+**Current Phase:** Task 16 Complete (Dataset Publishing Preparation & Governance Review — Actual Public Publication Pending Approval)
 
 ---
 
@@ -112,6 +112,16 @@
 - Built Dataset & Methodology page documenting provenance, cleaning reconciliation, removed deterministic mileage, 11-feature schema, group-aware splits (`6,440` / `1,406` / `1,427`), and 4 aggregate EDA charts (zero row-level exposure).
 - Added 6 Streamlit `AppTest` & currency-formatting tests in `tests/test_app.py`; full `pytest` suite passed (`36 passed`) and live HTTP smoke test returned `200 ok`.
 - Updated UI display formatting to show Sri Lankan Rupees (`prediction × 100,000`, e.g., `LKR 7,869,160`) prominently with equivalent `Lakhs` (`78.69 Lakhs`) underneath and the disclosure `"Currency conversion assumes the source dataset expresses prices in LKR lakhs."`, while preserving original model outputs, datasets, R², and MAPE unchanged.
+
+### Task 16: Dataset Publishing Preparation and Governance Review
+- Conducted source, license, and upstream marketplace terms verification (accessed `2026-12-06`):
+  - Verified Kaggle source (`https://www.kaggle.com/datasets/prasadnirmal/srilankan-second-vehiclecar-price-dataset`, Publisher: Prasad Nirmal, declared MIT license via `KaggleLicenseImage.png`).
+  - Verified Ikman.lk (Saltside Technologies AB) Terms & Conditions explicitly prohibit copying, reproducing, or redistributing site material without written permission; Riyasewana.com (Riyasewana Lanka (Pvt) Ltd) does not grant third-party scraping or public redistribution rights.
+  - Confirmed `Price` currency unit is not explicitly documented by the publisher (LKR lakhs remains a documented working assumption).
+- Upgraded `data/DATA_CARD.md` to a full academic Data Card and updated `data/LICENSE_NOTICE.md` with verified upstream findings.
+- Authored `reports/dataset_publication_review.md`, `reports/dataset_publication_checklist.md`, and copy-ready `data/PUBLICATION_DESCRIPTION.md` (zero fake URLs).
+- Recommended **Option C** (reproducible dataset preparation package without CSV redistribution, pending lecturer confirmation) and **reviewed repository inclusion** of `models/catboost_model.cbm` (`5.37 MiB`) + `models/training_coverage.json` (`80.9 KiB`) for Streamlit Community Cloud once explicitly approved.
+- Updated `reports/deployment_readiness.md`, `README.md`, and `PROJECT_STATUS.md`. No datasets or model binaries were published or committed.
 - Authored `reports/application_report.md` and updated `README.md`, `PROJECT_STATUS.md`, and `reports/deployment_readiness.md`.
 
 ---
@@ -152,6 +162,7 @@
 | Full Test Suite (`pytest`, Task 11) | Passed | `30 passed` across all 9 test modules |
 | Streamlit Application Integration (`AppTest` + HTTP, Tasks 12–15) | Passed | `tests/test_app.py` (5/5 `AppTest` cases passed: 4 pages, CTA, dependent selectors, real prediction, cache reuse, unseen/invalid/missing-model handling); live HTTP `/_stcore/health` and `/` returned `200` |
 | Full Test Suite (`pytest`, Tasks 12–15) | Passed | `35 passed in 22.19s` across all 10 test modules |
+| Governance Review & Full Test Suite (Task 16) | Passed | `36 passed`; raw/cleaned CSVs and trained model SHA-256 checksums unchanged; zero CSVs or model binaries tracked by Git |
 
 ---
 
@@ -165,10 +176,11 @@
 - **Historical Listing Scope:** Listings cover `2024-12-03` to `2025-02-05` (`64` days) and represent seller-posted asking prices rather than current transaction prices.
 
 ### Pending Work
-- Tasks 16–18: Dataset publishing governance review and public deployment to Streamlit Community Cloud (deciding artifact distribution for `models/catboost_model.cbm` and `models/training_coverage.json`), plus final manual desktop/mobile browser check.
+- **Decision Gate (Owner / Lecturer):** Approve Option C (reproducible preparation package without CSV redistribution) vs. cleared manual CSV publication, and approve repository inclusion of `models/catboost_model.cbm` (`5.37 MiB`) and `models/training_coverage.json` (`80.9 KiB`) for deployment.
+- Tasks 17–18: Public deployment to Streamlit Community Cloud, live deployment verification, and final academic submission packaging.
 
 ---
 
 ## 5. Next Task
 
-**Next Milestone — Tasks 16–18 (Pending User Instruction):** Dataset Publishing Governance Review and Public Deployment to Streamlit Community Cloud. Do not proceed until explicitly instructed.
+**Next Milestone — Tasks 17–18 (Pending Explicit Owner/Lecturer Approval):** Public Deployment to Streamlit Community Cloud and Final Submission Verification. Do not publish datasets or model artifacts without explicit approval.
