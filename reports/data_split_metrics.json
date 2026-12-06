@@ -1,0 +1,156 @@
+{
+  "integrity": {
+    "cleaned_data_path": "data/processed/vehicles_cleaned.csv",
+    "cleaned_sha256_expected": "6CD66020CE020EA6CB141A66F415E09928BDE18387521DE40F2142D4128889E2",
+    "cleaned_sha256": "6CD66020CE020EA6CB141A66F415E09928BDE18387521DE40F2142D4128889E2",
+    "cleaned_checksum_matches_task04": true,
+    "total_rows": 9273,
+    "total_columns": 13,
+    "feature_schema_path": "models/feature_schema.json"
+  },
+  "grouping": {
+    "key_columns": [
+      "brand",
+      "model",
+      "manufacture_year",
+      "engine_cc",
+      "transmission",
+      "fuel_type",
+      "town"
+    ],
+    "total_rows": 9273,
+    "unique_groups": 8256,
+    "multi_row_groups": 685,
+    "rows_in_multi_row_groups": 1702,
+    "max_group_size": 15
+  },
+  "primary_group_splits": {
+    "method": "GroupShuffleSplit",
+    "random_seed": 42,
+    "target_ratios": {
+      "train": 0.7,
+      "validation": 0.15,
+      "test": 0.15
+    },
+    "train": {
+      "rows": 6440,
+      "row_share_pct": 69.45,
+      "unique_groups": 5779,
+      "listing_date_min": "2024-12-03",
+      "listing_date_max": "2025-02-05",
+      "price_min": 2.65,
+      "price_median": 43.316,
+      "price_mean": 53.3667,
+      "price_max": 790.0
+    },
+    "validation": {
+      "rows": 1406,
+      "row_share_pct": 15.16,
+      "unique_groups": 1238,
+      "listing_date_min": "2024-12-04",
+      "listing_date_max": "2025-02-05",
+      "price_min": 4.0,
+      "price_median": 42.75,
+      "price_mean": 52.868,
+      "price_max": 360.0
+    },
+    "test": {
+      "rows": 1427,
+      "row_share_pct": 15.39,
+      "unique_groups": 1239,
+      "listing_date_min": "2024-12-04",
+      "listing_date_max": "2025-02-05",
+      "price_min": 3.4,
+      "price_median": 45.5,
+      "price_mean": 56.0214,
+      "price_max": 450.0
+    }
+  },
+  "overlap_and_accounting_verification": {
+    "group_overlap_count": 0,
+    "row_overlap_count": 0,
+    "total_accounted_rows": 9273,
+    "all_rows_accounted": true,
+    "original_price_preserved": true,
+    "deterministic_reproducibility_verified": true
+  },
+  "secondary_chronological_protocol": {
+    "cutoff_date": "2025-02-03",
+    "raw_train_rows_before_purge": 7688,
+    "purged_rows": 328,
+    "purged_unique_groups": 196,
+    "final_train_rows": 7360,
+    "final_test_rows": 1585,
+    "train_unique_groups": 6719,
+    "test_unique_groups": 1537,
+    "train_date_min": "2024-12-03",
+    "train_date_max": "2025-02-02",
+    "test_date_min": "2025-02-03",
+    "test_date_max": "2025-02-05"
+  },
+  "feature_coverage": {
+    "brand": {
+      "total_unique": 47,
+      "train_unique": 46,
+      "train_coverage_pct": 97.87,
+      "val_unseen_category_count": 0,
+      "val_unseen_row_count": 0,
+      "val_unseen_row_pct": 0.0,
+      "test_unseen_category_count": 1,
+      "test_unseen_row_count": 1,
+      "test_unseen_row_pct": 0.07
+    },
+    "brand_model": {
+      "total_unique": 1530,
+      "train_unique": 1246,
+      "train_coverage_pct": 81.44,
+      "val_unseen_category_count": 143,
+      "val_unseen_row_count": 152,
+      "val_unseen_row_pct": 10.81,
+      "test_unseen_category_count": 152,
+      "test_unseen_row_count": 158,
+      "test_unseen_row_pct": 11.07
+    },
+    "fuel_type": {
+      "total_unique": 4,
+      "train_unique": 4,
+      "train_coverage_pct": 100.0,
+      "val_unseen_category_count": 0,
+      "val_unseen_row_count": 0,
+      "val_unseen_row_pct": 0.0,
+      "test_unseen_category_count": 0,
+      "test_unseen_row_count": 0,
+      "test_unseen_row_pct": 0.0
+    },
+    "transmission": {
+      "total_unique": 2,
+      "train_unique": 2,
+      "train_coverage_pct": 100.0,
+      "val_unseen_category_count": 0,
+      "val_unseen_row_count": 0,
+      "val_unseen_row_pct": 0.0,
+      "test_unseen_category_count": 0,
+      "test_unseen_row_count": 0,
+      "test_unseen_row_pct": 0.0
+    },
+    "town": {
+      "total_unique": 107,
+      "train_unique": 106,
+      "train_coverage_pct": 99.07,
+      "val_unseen_category_count": 0,
+      "val_unseen_row_count": 0,
+      "val_unseen_row_pct": 0.0,
+      "test_unseen_category_count": 1,
+      "test_unseen_row_count": 1,
+      "test_unseen_row_pct": 0.07
+    }
+  },
+  "local_split_artifacts": {
+    "train_csv": "data/processed/train.csv",
+    "validation_csv": "data/processed/validation.csv",
+    "test_csv": "data/processed/test.csv",
+    "split_manifest_csv": "data/processed/split_manifest.csv",
+    "chrono_train_csv": "data/processed/chrono_train.csv",
+    "chrono_test_csv": "data/processed/chrono_test.csv"
+  }
+}
