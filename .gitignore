@@ -40,6 +40,8 @@ models/*
 !models/.gitkeep
 !models/feature_schema.json
 !models/model_metadata.json
+!models/catboost_model.cbm
+!models/training_coverage.json
 catboost_info/
 
 # Logs and temporary files

@@ -1,0 +1,2 @@
+# Preserve binary integrity of native CatBoost model across Windows/Linux checkouts
+*.cbm binary
