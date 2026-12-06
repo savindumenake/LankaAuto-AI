@@ -3,7 +3,7 @@
 **Project:** LankaAuto AI — Sri Lankan Used Vehicle Price Prediction System  
 **Module:** CM3720 Machine Learning (Individual Continuous Assessment)  
 **Last Updated:** 2026-12-06  
-**Current Phase:** Task 06 Complete (Feature Engineering and Leakage-Aware Data Splitting)
+**Current Phase:** Tasks 07–10 Complete (Baseline, CatBoost, Hyperparameter Tuning, and Final Model Evaluation)
 
 ---
 
@@ -81,6 +81,19 @@
 - Saved local-only split CSVs (`train.csv`, `validation.csv`, `test.csv`, `split_manifest.csv`, `chrono_train.csv`, `chrono_test.csv`) under `data/processed/` (ignored by `.gitignore`) and wrote `reports/data_split_metrics.json` and `reports/data_split_report.md`.
 - Added focused unit tests in `tests/test_feature_engineering.py` and `tests/test_data_split.py`; full `pytest` suite passed (`18 passed`).
 
+### Tasks 07–10: Model Training, Hyperparameter Tuning, and Final Evaluation
+- Implemented shared training/evaluation/persistence utilities (`src/training_utils.py`), baseline linear pipelines (`src/train_baseline.py`), CatBoost training (`src/train_catboost.py`), bounded 10-trial tuning (`src/tune_model.py`), final evaluation/charts/persistence (`src/evaluate_models.py`), and single reproducible CLI entry point (`python -m src.train_models` in `src/train_models.py`).
+- **Task 07 (Baseline Validation, `n=1,406`):** Compared `linear_regression_raw` (MAE `8.3504`, RMSE `18.0572`, R² `0.8129`), `linear_regression_log1p` (MAE `6.2977`, RMSE `14.9156`, R² `0.8723`), and separately labeled `ridge_regression_log1p` (MAE `5.9846`, RMSE `13.4831`, R² `0.8957`); selected genuine `linear_regression_log1p` as baseline.
+- **Task 08 (Default CatBoost Validation, `n=1,406`):** `catboost_default_raw` (MAE `6.5375`, RMSE `11.6919`, R² `0.9216`) vs `catboost_default_log1p` (MAE `6.3316`, RMSE `13.5892`, R² `0.8940`).
+- **Task 09 (Bounded Tuning, 10 trials on `train -> val`, 0 failed):** Selected `T09_raw_d8_lr005_i800_l25` (`target_transform=raw`, `depth=8`, `learning_rate=0.05`, `l2_leaf_reg=5.0`, `random_strength=1.0`, `effective_iterations=778`) with validation MAE `5.8117`, RMSE `11.0710`, R² `0.9297`.
+- **Task 10 (Locked Refit on `train + val` `7,846` rows, Held-Out Test `n=1,427`):**
+  - Baseline (`linear_regression_log1p`): MAE `7.1357`, RMSE `20.2873`, R² `0.8113`, Median AE `2.6385`, MAPE `14.97%`.
+  - Tuned CatBoost (`T09_raw_d8_lr005_i800_l25`): MAE `6.1654` (`-13.60%`), RMSE `12.6881` (`-37.46%`), R² `0.9262` (`+0.1149`), Median AE `3.0768`, MAPE `13.88%`.
+  - Unseen `brand_model` subgroup (`n=146`, `10.23%`): CatBoost MAE `11.5133` vs Baseline `24.2759`.
+  - Secondary chronological check (`chrono_train` `7,360` → `chrono_test` `1,585`, 3-day window `2025-02-03` to `2025-02-05`): CatBoost MAE `6.1314`, RMSE `14.0003`, R² `0.8873` vs Baseline MAE `6.8362`, RMSE `21.4208`, R² `0.7361`.
+- Persisted local-only `models/baseline_linear_pipeline.joblib` and `models/catboost_model.cbm` (reload equivalence verified; excluded from Git), wrote tracked `models/model_metadata.json`, `reports/tuning_results.json`, `reports/model_metrics.json`, `reports/model_training_report.md`, `reports/model_evaluation_report.md`, and 5 evaluation PNG charts in `reports/figures/`.
+- Added unit tests in `tests/test_model_training.py` and `tests/test_model_evaluation.py`; full `pytest` suite passed (`24 passed`).
+
 ---
 
 ## 2. Technical Decisions
@@ -113,6 +126,8 @@
 | Full Test Suite (`pytest`, Task 05) | Passed | `13 passed` (`tests/test_data_audit.py`, `tests/test_preprocessing.py`, `tests/test_eda.py`) |
 | Feature Schema & Leakage-Aware Splits (Task 06) | Passed | `python -m src.data_split` verified cleaned SHA-256, saved `models/feature_schema.json`, created deterministic 70/15/15 group splits (`0` group/row overlap) and purged 80/20 chronological splits, and wrote valid `reports/data_split_metrics.json` and `reports/data_split_report.md` |
 | Full Test Suite (`pytest`, Task 06) | Passed | `18 passed in 10.40s` (`test_data_audit`, `test_preprocessing`, `test_eda`, `test_feature_engineering`, `test_data_split`) |
+| Training, Tuning & Evaluation Milestone (Tasks 07–10) | Passed | `python -m src.train_models` completed in `132.45s`; Tuned CatBoost Test MAE `6.1654`, RMSE `12.6881`, R² `0.9262` vs Baseline MAE `7.1357`, RMSE `20.2873`, R² `0.8113`; both persisted models verified on reload |
+| Full Test Suite (`pytest`, Tasks 07–10) | Passed | `24 passed in 11.74s` across all 7 test modules |
 
 ---
 
@@ -126,12 +141,12 @@
 - **Historical Listing Scope:** Listings cover `2024-12-03` to `2025-02-05` (`64` days) and represent seller-posted asking prices rather than current transaction prices.
 
 ### Pending Work
-- Tasks 07–10: Baseline model training (`LinearRegression` pipeline + optional `Ridge`), advanced `CatBoostRegressor` training, hyperparameter tuning (group-aware CV / validation set), and final untouched test-set + secondary chronological evaluation.
-- Model serialization (`joblib`) and Streamlit application integration (`app.py`) with unseen/rare category warnings.
-- End-to-end tests (`pytest`) and deployment to Streamlit Community Cloud.
+- Task 11: Model persistence and inference pipeline integration (input validation, unseen/rare category warning module, clean prediction wrapper).
+- Streamlit application UI integration (`app.py`) and end-to-end tests (`pytest`).
+- Deployment preparation for Streamlit Community Cloud.
 
 ---
 
 ## 5. Next Task
 
-**Next Milestone — Tasks 07–10 (Pending User Instruction):** Baseline Linear Regression training, CatBoost Regressor training, hyperparameter tuning (using training folds / validation set only), and final evaluation on the untouched primary test set plus the secondary chronological robustness split. Do not proceed until explicitly instructed.
+**Task 11 – Model Persistence and Inference Pipeline Integration (Pending User Instruction):** Build the clean, validated inference module loading `models/catboost_model.cbm` and `models/model_metadata.json` with unseen/rare `brand_model` warnings and strict schema enforcement. Do not proceed until explicitly instructed.
