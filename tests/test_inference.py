@@ -111,3 +111,75 @@ def test_saved_model_inference_equivalence_and_no_csv_dependency() -> None:
     # Verify model_metadata.json is valid JSON
     meta = json.loads(DEFAULT_MODEL_METADATA_PATH.read_text(encoding="utf-8"))
     assert meta["recommended_deployment_model"] == "catboost"
+
+
+def test_manufacture_year_and_brand_model_year_coverage_warnings() -> None:
+    """Verify manufacture-year and brand-model-year coverage warnings and prediction invariance."""
+    clear_model_cache()
+    clear_coverage_cache()
+
+    cov_meta = {
+        "training_population_rows": 7846,
+        "post_2019_training_count": 40,
+        "post_2019_cleaned_reference_count": 47,
+        "brand_model_counts": {"TOYOTA | VITZ": 284, "HONDA | INSIGHT": 12},
+        "town_counts": {"Colombo": 792},
+        "numerical_training_ranges": {
+            "manufacture_year": {"min": 1956, "max": 2024},
+            "engine_cc": {"min": 600.0, "max": 4800.0},
+        },
+        "manufacture_year_counts": {"1979": 8, "2016": 450, "2017": 300, "2022": 5},
+        "brand_model_year_counts": {
+            "TOYOTA | VITZ | 2016": 42,
+            "TOYOTA | VITZ | 2017": 3,
+            "HONDA | INSIGHT | 2016": 0,
+        },
+        "brand_model_year_ranges": {
+            "TOYOTA | VITZ": {"min": 1999, "max": 2019},
+            "HONDA | INSIGHT": {"min": 2009, "max": 2018},
+        },
+    }
+
+    # 1. Well-covered year & brand-model-year -> zero warnings
+    ok = evaluate_input_coverage(_common_vehicle(), cov_meta)
+    assert ok["manufacture_year_training_count"] == 450
+    assert ok["brand_model_year_training_count"] == 42
+    assert ok["coverage_warnings"] == []
+
+    # 2. Post-2019 sparse year + outside brand-model observed range -> both warnings
+    post2019 = evaluate_input_coverage(dict(_common_vehicle(), manufacture_year=2022), cov_meta)
+    assert post2019["manufacture_year_training_count"] == 5
+    assert post2019["brand_model_year_training_count"] == 0
+    assert any("40 final training listings (47 in the full 9,273-row cleaned dataset)" in w for w in post2019["coverage_warnings"])
+    assert any("outside the observed training year range [1999, 2019]" in w for w in post2019["coverage_warnings"])
+
+    # 3. Limited brand-model-year coverage (< 5) inside well-covered year
+    limited_bmy = evaluate_input_coverage(dict(_common_vehicle(), manufacture_year=2017), cov_meta)
+    assert any("Limited brand-model-year training coverage" in w for w in limited_bmy["coverage_warnings"])
+
+    # 4. Zero direct records inside observed brand-model range
+    zero_bmy = evaluate_input_coverage(
+        dict(_common_vehicle(), brand="HONDA", model="INSIGHT", manufacture_year=2016),
+        cov_meta,
+    )
+    assert any("No direct training records for 'HONDA INSIGHT' manufactured in 2016" in w for w in zero_bmy["coverage_warnings"])
+
+    # 5. Sparse pre-2020 year (< 25)
+    old_yr = evaluate_input_coverage(dict(_common_vehicle(), manufacture_year=1979), cov_meta)
+    assert any("Poorly represented manufacture year (1979)" in w for w in old_yr["coverage_warnings"])
+
+    # 6. Overall out-of-range year (2025)
+    oob = evaluate_input_coverage(dict(_common_vehicle(), manufacture_year=2025), cov_meta)
+    assert any("outside the observed training range [1956, 2024]" in w for w in oob["coverage_warnings"])
+
+    # 7. Real prediction on baseline common vehicle remains identical (no post-processing)
+    real_res = predict_vehicle_price(_common_vehicle())
+    assert real_res["predicted_price"] == 78.6916
+    assert real_res["manufacture_year_training_count"] >= 25
+    assert real_res["brand_model_year_training_count"] >= 5
+
+    # 8. Real prediction on post-2019 TOYOTA VITZ (2022) emits sparse-year and brand-model-year warnings
+    real_2022 = predict_vehicle_price(dict(_common_vehicle(), manufacture_year=2022))
+    assert real_2022["manufacture_year_training_count"] == 5
+    assert any("40 final training listings (47 in the full 9,273-row cleaned dataset)" in w for w in real_2022["warnings"])
+    assert any("outside the observed training year range" in w for w in real_2022["warnings"])

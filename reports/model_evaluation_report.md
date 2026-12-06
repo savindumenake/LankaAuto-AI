@@ -78,3 +78,23 @@
   - `actual_vs_predicted_aggregated`: `reports/figures/actual_vs_predicted_aggregated.png`
   - `residual_distribution`: `reports/figures/residual_distribution.png`
   - `catboost_feature_importance`: `reports/figures/catboost_feature_importance.png`
+
+---
+
+## 6. Post-Evaluation Manufacture Year Consistency Investigation
+
+A post-deployment diagnostic (`python -m src.monotonicity_experiment`, full details in `reports/monotonicity_experiment_report.md` and `reports/monotonicity_metrics.json`) identified manufacture-year price reversals when holding all other 10 features fixed—particularly in sparsely represented post-2019 years (only `47` listings in `2020–2024` across the `9,273`-row cleaned dataset, corresponding to `40` listings in the `7,846`-row final `train + validation` refit population).
+
+### Accuracy-versus-Consistency Trade-off (`train` 6,440 → `validation` 1,406)
+
+| Variant | Val MAE | Val RMSE | Val R² | Year-Step Reversal Rate (250 Specs) | Notes |
+|---|---:|---:|---:|---:|---|
+| **Existing Unconstrained (`T09`, Retained)** | **`5.8117`** | **`11.0710`** | **`0.9297`** | `11.88%` | Best overall predictive accuracy. |
+| Constrained (`monotone_constraints={"manufacture_year": 1}`) | `6.1279` | `11.3723` | `0.9258` | `1.65%` | Cuts severe drops, but leaves minor `OnlineCtr`-combination reversals (`<= 0.84` units) and increases MAE by `+5.44%`. |
+| Strict Variant (`monotone_constraints={"manufacture_year": 1}`, `max_ctr_complexity=1`) | `6.8394` | `12.4160` | `0.9115` | `0%` *(evaluated benchmark)* | Eliminates reversals on the evaluated finite benchmark (not a claim of universal monotonicity), but degrades MAE by `+17.68%` by disabling mixed CTR interactions. |
+
+> **Methodological Disclosure:** Held-out test results (`n = 1,427`) from Section 1 had already been inspected prior to this investigation; therefore, candidate assessment relied strictly on the validation split, with any secondary test check (`6.1654` vs. `6.3239` MAE) treated as post-inspection confirmation rather than model selection.
+
+### Final Reliability Decision
+- **Retain Existing Production Model:** Keep `models/catboost_model.cbm` (`T09_raw_d8_lr005_i800_l25`) unchanged with no manual prediction smoothing or clamping, because it achieves superior overall predictive performance (`5.8117` val MAE vs. `6.1279` constrained and `6.8394` strict variant).
+- **Mitigation via Coverage Warnings:** Extend `src/coverage_metadata.py`, `src/inference.py`, and `ui/price_estimator.py` to emit explicit reliability warnings when `manufacture_year` (`< 25` records, explicitly distinguishing `40` final training vs. `47` cleaned `2020–2024` listings) or `(brand, model, manufacture_year)` (`< 5` records or outside the brand-model's observed training year span) has sparse representation.
