@@ -19,7 +19,7 @@
 - **Processed Local File (Task 04):** `data/processed/vehicles_cleaned.csv` (`9,273` rows × `13` columns, `744,085` bytes; `USED` & `No Leasing` scope; confirmed duplicates, index, and deterministic mileage removed; excluded from Git)
 - **Target Variable:** `price` (`Price` in raw CSV) — vehicle **listing price**, not confirmed transaction or selling price; range `2.65`–`790.0` (original unconverted scale, unit unverified)
 - **License & Governance Status:** Declared **MIT** on Kaggle (confirmed via project owner screenshot), while original marketplace redistribution permissions remain **unverified**. Raw and processed datasets are excluded from Git tracking.
-- **Documentation:** See `data/DATA_CARD.md`, `data/SOURCES.md`, `data/LICENSE_NOTICE.md`, `data/dataset_metadata.json`, `models/feature_schema.json`, `models/model_metadata.json`, `reports/dataset_acquisition.md`, `reports/dataset_quality_audit.md`, `reports/preprocessing_report.md`, `reports/eda_report.md`, `reports/data_split_report.md`, `reports/model_training_report.md`, and `reports/model_evaluation_report.md`.
+- **Documentation:** See `data/DATA_CARD.md`, `data/SOURCES.md`, `data/LICENSE_NOTICE.md`, `data/dataset_metadata.json`, `models/feature_schema.json`, `models/model_metadata.json`, `reports/dataset_acquisition.md`, `reports/dataset_quality_audit.md`, `reports/preprocessing_report.md`, `reports/eda_report.md`, `reports/data_split_report.md`, `reports/model_training_report.md`, `reports/model_evaluation_report.md`, `reports/inference_report.md`, and `reports/deployment_readiness.md`.
 
 ## Model Evaluation Summary (Tasks 07–10)
 
@@ -50,7 +50,14 @@ All models were selected strictly on the validation set (`n = 1,406`, primary me
 
 ```text
 LankaAuto-AI/
-├── .streamlit/          # Streamlit configuration (secrets excluded from Git)
+├── .streamlit/
+│   └── config.toml                    # Restrained navy/white/neutral Streamlit theme
+├── ui/
+│   ├── components.py                  # Cached artifact loaders and shared UI helpers
+│   ├── overview.py                    # Overview page with verified KPIs and workflow
+│   ├── price_estimator.py             # 11-feature Price Estimator backed by src.inference
+│   ├── model_performance.py           # Held-out test, subgroup, and chronological dashboard
+│   └── dataset_methodology.py         # Provenance, cleaning, group splits, and EDA highlights
 ├── data/
 │   ├── raw/                     # Raw datasets (excluded from Git via .gitignore)
 │   ├── processed/               # Processed datasets (excluded from Git until verified)
@@ -76,7 +83,10 @@ LankaAuto-AI/
 │   ├── model_training_report.md       # Tasks 07–09 training and tuning report
 │   ├── model_evaluation_report.md     # Task 10 held-out test and chronological evaluation report
 │   ├── model_metrics.json             # Tasks 07–10 machine-readable metrics
-│   └── tuning_results.json            # Task 09 bounded hyperparameter tuning trials
+│   ├── tuning_results.json            # Task 09 bounded hyperparameter tuning trials
+│   ├── inference_report.md            # Task 11 inference contract and smoke-test report
+│   ├── deployment_readiness.md        # Tasks 11/15 Streamlit Cloud deployment readiness review
+│   └── application_report.md          # Tasks 12–15 Streamlit application implementation report
 ├── src/
 │   ├── data_audit.py                  # Reproducible Task 03 dataset quality audit
 │   ├── preprocessing.py               # Reproducible Task 04 data cleaning pipeline
@@ -88,7 +98,11 @@ LankaAuto-AI/
 │   ├── train_catboost.py              # Task 08 CatBoostRegressor training
 │   ├── tune_model.py                  # Task 09 bounded 10-trial CatBoost tuning
 │   ├── evaluate_models.py             # Task 10 evaluation, subgroups, charts, and persistence
-│   └── train_models.py                # Single CLI entry point for Tasks 07–10
+│   ├── train_models.py                # Single CLI entry point for Tasks 07–10
+│   ├── coverage_metadata.py           # Task 11 aggregate training coverage builder & lookup
+│   ├── input_validation.py            # Task 11 strict 11-feature prediction input contract
+│   ├── model_loader.py                # Task 11 SHA-256 verified cached native CatBoost loader
+│   └── inference.py                   # Task 11 reusable inference service & CLI smoke test
 ├── tests/
 │   ├── test_data_audit.py             # Unit tests for dataset quality audit
 │   ├── test_preprocessing.py          # Unit tests for preprocessing pipeline
@@ -96,8 +110,11 @@ LankaAuto-AI/
 │   ├── test_feature_engineering.py    # Unit tests for feature schema and grouping
 │   ├── test_data_split.py             # Unit tests for group-aware & chronological splits
 │   ├── test_model_training.py         # Unit tests for training, transforms, and reload
-│   └── test_model_evaluation.py       # Unit tests for metrics, group isolation, and subgroups
-├── app.py               # Streamlit application entry point
+│   ├── test_model_evaluation.py       # Unit tests for metrics, group isolation, and subgroups
+│   ├── test_input_validation.py       # Unit tests for Task 11 input validation contract
+│   ├── test_inference.py              # Unit & integration tests for loader, coverage, inference
+│   └── test_app.py                    # Tasks 12–15 Streamlit AppTest integration tests
+├── app.py               # Streamlit multi-page application entry point
 ├── PROJECT_STATUS.md    # Incremental task progress and validation log
 ├── README.md            # Project documentation
 ├── requirements.txt     # Direct project dependencies
@@ -136,7 +153,7 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-### 4. Run the Reproducible Data, EDA, Split, Training Pipelines, and Tests
+### 4. Run the Reproducible Data, Training, Inference Smoke Test, and Test Suite
 
 ```powershell
 python -m src.data_audit
@@ -144,6 +161,8 @@ python -m src.preprocessing
 python -m src.eda
 python -m src.data_split
 python -m src.train_models
+python -m src.coverage_metadata
+python -m src.inference --demo
 pytest -v
 ```
 
@@ -155,8 +174,8 @@ streamlit run app.py
 
 ## Current Limitations
 
-- **Development Stage:** Tasks 01–10 are complete (data engineering, EDA, leakage-aware splitting, baseline & CatBoost training, hyperparameter tuning, and final evaluation). Inference pipeline and Streamlit prediction UI integration (Task 11+) have not started; `app.py` remains the placeholder status page.
+- **Development Stage:** Tasks 01–15 are complete (data engineering, EDA, leakage-aware splitting, model training/tuning/evaluation, verified inference pipeline, and the 4-page Streamlit application). Public deployment to Streamlit Community Cloud (Tasks 16–18) has not started.
 - **Historical Listing Prices Only:** Listings span `2024-12-03` to `2025-02-05` (`64` days) and represent seller-posted asking prices rather than current 2026 market transaction prices.
 - **No Genuine Odometer Mileage:** `Millage(KM)` was excluded because it was an exact deterministic function of `YOM` (`(2025 - YOM) * 11,000`, `r = -1.0`).
-- **Unseen Rare Models:** `10.23%` of test rows contain `brand_model` pairs unseen in the 7,846-row refit training set (CatBoost MAE `11.51` vs `5.56` on seen models), motivating explicit low-confidence warnings in the future application UI.
-- **Dataset & Licensing:** Upstream redistribution permissions from Ikman.lk and Riyasewana.com remain unverified, so raw, cleaned, split CSVs, and binary model files stay excluded from Git. `price` units remain unverified and unconverted.
+- **Unseen Rare Models:** `10.23%` of test rows contain `brand_model` pairs unseen in the 7,846-row refit training set (CatBoost MAE `11.51` vs `5.56` on seen models); the Price Estimator emits explicit `Rare` / `Unseen` coverage warnings without fabricating confidence scores.
+- **Dataset & Deployment Governance:** Upstream redistribution permissions from Ikman.lk and Riyasewana.com remain unverified, so raw/processed CSVs, binary model files (`models/catboost_model.cbm`), and `models/training_coverage.json` stay excluded from Git. See `reports/deployment_readiness.md` for Streamlit Community Cloud artifact distribution options. Model outputs remain on the original dataset scale; UI display converts values to LKR (`× 100,000`) and Lakhs under the documented working assumption that source prices are in LKR lakhs (pending publisher confirmation).

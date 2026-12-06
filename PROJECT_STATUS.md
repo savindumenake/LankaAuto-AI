@@ -3,7 +3,7 @@
 **Project:** LankaAuto AI — Sri Lankan Used Vehicle Price Prediction System  
 **Module:** CM3720 Machine Learning (Individual Continuous Assessment)  
 **Last Updated:** 2026-12-06  
-**Current Phase:** Tasks 07–10 Complete (Baseline, CatBoost, Hyperparameter Tuning, and Final Model Evaluation)
+**Current Phase:** Tasks 12–15 Complete (Streamlit Application Architecture, Price Estimator, Model Performance Dashboard, Integration & Testing)
 
 ---
 
@@ -94,6 +94,26 @@
 - Persisted local-only `models/baseline_linear_pipeline.joblib` and `models/catboost_model.cbm` (reload equivalence verified; excluded from Git), wrote tracked `models/model_metadata.json`, `reports/tuning_results.json`, `reports/model_metrics.json`, `reports/model_training_report.md`, `reports/model_evaluation_report.md`, and 5 evaluation PNG charts in `reports/figures/`.
 - Added unit tests in `tests/test_model_training.py` and `tests/test_model_evaluation.py`; full `pytest` suite passed (`24 passed`).
 
+### Task 11: Model Persistence and Inference Pipeline Integration
+- Implemented portable, cached native CatBoost loader (`src/model_loader.py`) verifying file existence, SHA-256 checksum against `models/model_metadata.json`, and canonical 11-feature ordering against `models/feature_schema.json` and `model.feature_names_`.
+- Implemented strict 11-feature prediction input contract (`src/input_validation.py`) rejecting missing/unexpected fields (including `price`, `listing_date`, IDs), invalid numeric/binary/controlled-categorical values, while accepting valid unseen `brand`, `model`, and `town` strings for warning-backed inference.
+- Generated local-only aggregate training coverage metadata (`models/training_coverage.json` via `src/coverage_metadata.py`) strictly from the `7,846`-row `train + validation` refit population (`46` brands, `1,389` brand-model pairs, `106` towns; zero row-level records or prices; `test.csv` excluded).
+- Implemented reusable inference service and 4-case CLI smoke test (`src/inference.py`, `python -m src.inference --demo`) with zero runtime dependency on raw or processed CSVs, preserving raw target scale (no `expm1`) and nonnegative floor policy:
+  - Common (`TOYOTA VITZ`, 2016): `predicted_price = 78.6916` (`common`, `284` training records).
+  - Unseen (`TOYOTA YARIS CROSS HYBRID GR`, 2022): `predicted_price = 148.3632` (`unseen`, explicit warning emitted).
+  - Invalid numerical input (`engine_cc = -500.0`) rejected with `ValueError`; missing model rejected with `FileNotFoundError`.
+- Authored `reports/inference_report.md` and `reports/deployment_readiness.md` (documenting `5.37 MiB` CatBoost artifact, minimal deployment bundle, Streamlit Community Cloud artifact distribution options, and governance blockers).
+- Added focused unit & integration tests in `tests/test_input_validation.py` and `tests/test_inference.py`; full `pytest` suite passed (`30 passed`).
+
+### Tasks 12–15: Streamlit Application Development, Integration, and Testing
+- Configured restrained navy/white/neutral theme in `.streamlit/config.toml` and implemented modular Streamlit UI (`app.py`, `ui/components.py`, `ui/overview.py`, `ui/price_estimator.py`, `ui/model_performance.py`, `ui/dataset_methodology.py`).
+- Integrated all 11 canonical prediction features with dependent brand→model selection, custom/unseen entry support, explicit `"Estimate Listing Price"` action calling `src.inference.predict_vehicle_price()`, training coverage banners (`Common`/`Rare`/`Unseen`), and mandatory historical & unverified-unit disclaimers.
+- Built Model Performance Dashboard from verified `reports/model_metrics.json`, `reports/tuning_results.json`, and 5 evaluation PNG charts, including seen/rare/unseen subgroup metrics and secondary chronological evaluation caveats.
+- Built Dataset & Methodology page documenting provenance, cleaning reconciliation, removed deterministic mileage, 11-feature schema, group-aware splits (`6,440` / `1,406` / `1,427`), and 4 aggregate EDA charts (zero row-level exposure).
+- Added 6 Streamlit `AppTest` & currency-formatting tests in `tests/test_app.py`; full `pytest` suite passed (`36 passed`) and live HTTP smoke test returned `200 ok`.
+- Updated UI display formatting to show Sri Lankan Rupees (`prediction × 100,000`, e.g., `LKR 7,869,160`) prominently with equivalent `Lakhs` (`78.69 Lakhs`) underneath and the disclosure `"Currency conversion assumes the source dataset expresses prices in LKR lakhs."`, while preserving original model outputs, datasets, R², and MAPE unchanged.
+- Authored `reports/application_report.md` and updated `README.md`, `PROJECT_STATUS.md`, and `reports/deployment_readiness.md`.
+
 ---
 
 ## 2. Technical Decisions
@@ -128,6 +148,10 @@
 | Full Test Suite (`pytest`, Task 06) | Passed | `18 passed in 10.40s` (`test_data_audit`, `test_preprocessing`, `test_eda`, `test_feature_engineering`, `test_data_split`) |
 | Training, Tuning & Evaluation Milestone (Tasks 07–10) | Passed | `python -m src.train_models` completed in `132.45s`; Tuned CatBoost Test MAE `6.1654`, RMSE `12.6881`, R² `0.9262` vs Baseline MAE `7.1357`, RMSE `20.2873`, R² `0.8113`; both persisted models verified on reload |
 | Full Test Suite (`pytest`, Tasks 07–10) | Passed | `24 passed in 11.74s` across all 7 test modules |
+| Inference Pipeline & CLI Smoke Test (Task 11) | Passed | `python -m src.coverage_metadata` & `python -m src.inference --demo` passed all 4 checks; predictions verified equivalent to direct CatBoost load; zero CSV runtime dependency |
+| Full Test Suite (`pytest`, Task 11) | Passed | `30 passed` across all 9 test modules |
+| Streamlit Application Integration (`AppTest` + HTTP, Tasks 12–15) | Passed | `tests/test_app.py` (5/5 `AppTest` cases passed: 4 pages, CTA, dependent selectors, real prediction, cache reuse, unseen/invalid/missing-model handling); live HTTP `/_stcore/health` and `/` returned `200` |
+| Full Test Suite (`pytest`, Tasks 12–15) | Passed | `35 passed in 22.19s` across all 10 test modules |
 
 ---
 
@@ -141,12 +165,10 @@
 - **Historical Listing Scope:** Listings cover `2024-12-03` to `2025-02-05` (`64` days) and represent seller-posted asking prices rather than current transaction prices.
 
 ### Pending Work
-- Task 11: Model persistence and inference pipeline integration (input validation, unseen/rare category warning module, clean prediction wrapper).
-- Streamlit application UI integration (`app.py`) and end-to-end tests (`pytest`).
-- Deployment preparation for Streamlit Community Cloud.
+- Tasks 16–18: Dataset publishing governance review and public deployment to Streamlit Community Cloud (deciding artifact distribution for `models/catboost_model.cbm` and `models/training_coverage.json`), plus final manual desktop/mobile browser check.
 
 ---
 
 ## 5. Next Task
 
-**Task 11 – Model Persistence and Inference Pipeline Integration (Pending User Instruction):** Build the clean, validated inference module loading `models/catboost_model.cbm` and `models/model_metadata.json` with unseen/rare `brand_model` warnings and strict schema enforcement. Do not proceed until explicitly instructed.
+**Next Milestone — Tasks 16–18 (Pending User Instruction):** Dataset Publishing Governance Review and Public Deployment to Streamlit Community Cloud. Do not proceed until explicitly instructed.
