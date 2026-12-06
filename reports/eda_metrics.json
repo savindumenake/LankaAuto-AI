@@ -1,0 +1,448 @@
+{
+  "overview": {
+    "rows": 9273,
+    "columns": 13,
+    "listing_date_min": "2024-12-03",
+    "listing_date_max": "2025-02-05",
+    "price_unit_status": "unverified_original_scale"
+  },
+  "numerical_summary": {
+    "manufacture_year": {
+      "count": 9273,
+      "mean": 2006.78,
+      "std": 9.8525,
+      "min": 1956.0,
+      "p5": 1987.0,
+      "q1": 2001.0,
+      "median": 2009.0,
+      "q3": 2015.0,
+      "p95": 2018.0,
+      "p99": 2019.0,
+      "max": 2024.0,
+      "iqr": 14.0,
+      "skewness": -1.0634
+    },
+    "engine_cc": {
+      "count": 9273,
+      "mean": 1259.2479,
+      "std": 405.0606,
+      "min": 600.0,
+      "p5": 650.0,
+      "q1": 1000.0,
+      "median": 1300.0,
+      "q3": 1500.0,
+      "p95": 1997.0,
+      "p99": 2352.8,
+      "max": 4800.0,
+      "iqr": 500.0,
+      "skewness": 0.517
+    },
+    "price": {
+      "count": 9273,
+      "mean": 53.6996,
+      "std": 43.366,
+      "min": 2.65,
+      "p5": 10.75,
+      "q1": 26.5,
+      "median": 43.5,
+      "q3": 69.8111,
+      "p95": 125.0,
+      "p99": 223.42,
+      "max": 790.0,
+      "iqr": 43.3111,
+      "skewness": 3.438
+    }
+  },
+  "price_log1p_skewness": -0.2325,
+  "brand_and_model": {
+    "unique_brands": 47,
+    "unique_models": 1514,
+    "unique_brand_model_pairs": 1530,
+    "rare_models_lt_10_count": 1346,
+    "top_10_brands_share_pct": 90.21,
+    "top_10_brands": [
+      {
+        "brand": "TOYOTA",
+        "count": 2959,
+        "pct": 31.91,
+        "median_price": 66.5
+      },
+      {
+        "brand": "SUZUKI",
+        "count": 2355,
+        "pct": 25.4,
+        "median_price": 41.0
+      },
+      {
+        "brand": "NISSAN",
+        "count": 1173,
+        "pct": 12.65,
+        "median_price": 29.5
+      },
+      {
+        "brand": "HONDA",
+        "count": 631,
+        "pct": 6.8,
+        "median_price": 76.5
+      },
+      {
+        "brand": "MITSUBISHI",
+        "count": 268,
+        "pct": 2.89,
+        "median_price": 13.5
+      },
+      {
+        "brand": "PERODUA",
+        "count": 247,
+        "pct": 2.66,
+        "median_price": 41.35
+      },
+      {
+        "brand": "MICRO",
+        "count": 229,
+        "pct": 2.47,
+        "median_price": 26.75
+      },
+      {
+        "brand": "HYUNDAI",
+        "count": 173,
+        "pct": 1.87,
+        "median_price": 24.0
+      },
+      {
+        "brand": "MAZDA",
+        "count": 168,
+        "pct": 1.81,
+        "median_price": 30.45
+      },
+      {
+        "brand": "MERCEDES-BENZ",
+        "count": 162,
+        "pct": 1.75,
+        "median_price": 135.25
+      }
+    ],
+    "top_10_models": [
+      {
+        "model": "ALTO",
+        "count": 366,
+        "pct": 3.95,
+        "median_price": 31.925
+      },
+      {
+        "model": "VITZ",
+        "count": 349,
+        "pct": 3.76,
+        "median_price": 60.1125
+      },
+      {
+        "model": "WAGON R STINGRAY",
+        "count": 274,
+        "pct": 2.95,
+        "median_price": 68.3129
+      },
+      {
+        "model": "MARUTI",
+        "count": 214,
+        "pct": 2.31,
+        "median_price": 17.4
+      },
+      {
+        "model": "WAGON R",
+        "count": 191,
+        "pct": 2.06,
+        "median_price": 58.5
+      },
+      {
+        "model": "VIVA ELITE",
+        "count": 162,
+        "pct": 1.75,
+        "median_price": 41.075
+      },
+      {
+        "model": "AQUA",
+        "count": 159,
+        "pct": 1.71,
+        "median_price": 74.75
+      },
+      {
+        "model": "SWIFT",
+        "count": 151,
+        "pct": 1.63,
+        "median_price": 42.0
+      },
+      {
+        "model": "AXIO",
+        "count": 141,
+        "pct": 1.52,
+        "median_price": 92.0
+      },
+      {
+        "model": "FB15",
+        "count": 118,
+        "pct": 1.27,
+        "median_price": 39.25
+      }
+    ]
+  },
+  "manufacture_year_eras": {
+    "<=1989": 730,
+    "1990-1999": 1198,
+    "2000-2009": 2725,
+    "2010-2019": 4573,
+    "2020-2024": 47
+  },
+  "engine_capacity_brackets": {
+    "<=1000 cc": 3582,
+    "1001-1500 cc": 4541,
+    "1501-2000 cc": 1001,
+    ">2000 cc": 149
+  },
+  "fuel_type_summary": [
+    {
+      "category": "Petrol",
+      "count": 7447,
+      "pct": 80.31,
+      "price_median": 38.7739,
+      "price_mean": 49.95,
+      "price_q1": 25.5,
+      "price_q3": 64.0,
+      "price_iqr": 38.5,
+      "median_manufacture_year": 2008.0
+    },
+    {
+      "category": "Hybrid",
+      "count": 1185,
+      "pct": 12.78,
+      "price_median": 73.75,
+      "price_mean": 82.9766,
+      "price_q1": 65.75,
+      "price_q3": 89.7,
+      "price_iqr": 23.95,
+      "median_manufacture_year": 2015.0
+    },
+    {
+      "category": "Diesel",
+      "count": 577,
+      "pct": 6.22,
+      "price_median": 25.0,
+      "price_mean": 40.7859,
+      "price_q1": 16.5,
+      "price_q3": 35.0,
+      "price_iqr": 18.5,
+      "median_manufacture_year": 1996.0
+    },
+    {
+      "category": "Electric",
+      "count": 64,
+      "pct": 0.69,
+      "price_median": 53.5,
+      "price_mean": 64.342,
+      "price_q1": 48.35,
+      "price_q3": 64.7875,
+      "price_iqr": 16.4375,
+      "median_manufacture_year": 2014.0
+    }
+  ],
+  "transmission_summary": [
+    {
+      "category": "Automatic",
+      "count": 6014,
+      "pct": 64.85,
+      "price_median": 61.5,
+      "price_mean": 69.6906,
+      "price_q1": 43.0,
+      "price_q3": 79.75,
+      "price_iqr": 36.75,
+      "median_manufacture_year": 2012.0
+    },
+    {
+      "category": "Manual",
+      "count": 3259,
+      "pct": 35.15,
+      "price_median": 22.95,
+      "price_mean": 24.1906,
+      "price_q1": 14.75,
+      "price_q3": 32.0,
+      "price_iqr": 17.25,
+      "median_manufacture_year": 2003.0
+    }
+  ],
+  "equipment_availability": {
+    "air_condition": {
+      "available_count": 9088,
+      "available_pct": 98.0,
+      "not_available_count": 185,
+      "median_price_when_available": 44.675,
+      "median_price_when_not_available": 13.0
+    },
+    "power_steering": {
+      "available_count": 8456,
+      "available_pct": 91.19,
+      "not_available_count": 817,
+      "median_price_when_available": 49.5,
+      "median_price_when_not_available": 15.5
+    },
+    "power_mirror": {
+      "available_count": 6904,
+      "available_pct": 74.45,
+      "not_available_count": 2369,
+      "median_price_when_available": 56.5,
+      "median_price_when_not_available": 22.0
+    },
+    "power_window": {
+      "available_count": 7579,
+      "available_pct": 81.73,
+      "not_available_count": 1694,
+      "median_price_when_available": 53.9,
+      "median_price_when_not_available": 17.5211
+    }
+  },
+  "correlations": {
+    "pearson": {
+      "manufacture_year": {
+        "manufacture_year": 1.0,
+        "engine_cc": -0.4044,
+        "air_condition": 0.1872,
+        "power_steering": 0.3212,
+        "power_mirror": 0.3349,
+        "power_window": 0.4593,
+        "price": 0.5048
+      },
+      "engine_cc": {
+        "manufacture_year": -0.4044,
+        "engine_cc": 1.0,
+        "air_condition": -0.0366,
+        "power_steering": 0.093,
+        "power_mirror": 0.1446,
+        "power_window": 0.0446,
+        "price": 0.2001
+      },
+      "air_condition": {
+        "manufacture_year": 0.1872,
+        "engine_cc": -0.0366,
+        "air_condition": 1.0,
+        "power_steering": 0.0318,
+        "power_mirror": 0.1428,
+        "power_window": 0.1521,
+        "price": 0.1122
+      },
+      "power_steering": {
+        "manufacture_year": 0.3212,
+        "engine_cc": 0.093,
+        "air_condition": 0.0318,
+        "power_steering": 1.0,
+        "power_mirror": 0.4504,
+        "power_window": 0.563,
+        "price": 0.2449
+      },
+      "power_mirror": {
+        "manufacture_year": 0.3349,
+        "engine_cc": 0.1446,
+        "air_condition": 0.1428,
+        "power_steering": 0.4504,
+        "power_mirror": 1.0,
+        "power_window": 0.6362,
+        "price": 0.3869
+      },
+      "power_window": {
+        "manufacture_year": 0.4593,
+        "engine_cc": 0.0446,
+        "air_condition": 0.1521,
+        "power_steering": 0.563,
+        "power_mirror": 0.6362,
+        "power_window": 1.0,
+        "price": 0.346
+      },
+      "price": {
+        "manufacture_year": 0.5048,
+        "engine_cc": 0.2001,
+        "air_condition": 0.1122,
+        "power_steering": 0.2449,
+        "power_mirror": 0.3869,
+        "power_window": 0.346,
+        "price": 1.0
+      }
+    },
+    "spearman": {
+      "manufacture_year": {
+        "manufacture_year": 1.0,
+        "engine_cc": -0.4411,
+        "air_condition": 0.1434,
+        "power_steering": 0.2546,
+        "power_mirror": 0.28,
+        "power_window": 0.3836,
+        "price": 0.6524
+      },
+      "engine_cc": {
+        "manufacture_year": -0.4411,
+        "engine_cc": 1.0,
+        "air_condition": -0.0323,
+        "power_steering": 0.1079,
+        "power_mirror": 0.1732,
+        "power_window": 0.0664,
+        "price": 0.0949
+      },
+      "air_condition": {
+        "manufacture_year": 0.1434,
+        "engine_cc": -0.0323,
+        "air_condition": 1.0,
+        "power_steering": 0.0318,
+        "power_mirror": 0.1428,
+        "power_window": 0.1521,
+        "price": 0.166
+      },
+      "power_steering": {
+        "manufacture_year": 0.2546,
+        "engine_cc": 0.1079,
+        "air_condition": 0.0318,
+        "power_steering": 1.0,
+        "power_mirror": 0.4504,
+        "power_window": 0.563,
+        "price": 0.379
+      },
+      "power_mirror": {
+        "manufacture_year": 0.28,
+        "engine_cc": 0.1732,
+        "air_condition": 0.1428,
+        "power_steering": 0.4504,
+        "power_mirror": 1.0,
+        "power_window": 0.6362,
+        "price": 0.5456
+      },
+      "power_window": {
+        "manufacture_year": 0.3836,
+        "engine_cc": 0.0664,
+        "air_condition": 0.1521,
+        "power_steering": 0.563,
+        "power_mirror": 0.6362,
+        "power_window": 1.0,
+        "price": 0.5143
+      },
+      "price": {
+        "manufacture_year": 0.6524,
+        "engine_cc": 0.0949,
+        "air_condition": 0.166,
+        "power_steering": 0.379,
+        "power_mirror": 0.5456,
+        "power_window": 0.5143,
+        "price": 1.0
+      }
+    }
+  },
+  "integrity": {
+    "processed_data_path": "data/processed/vehicles_cleaned.csv",
+    "processed_sha256_expected": "6CD66020CE020EA6CB141A66F415E09928BDE18387521DE40F2142D4128889E2",
+    "processed_sha256": "6CD66020CE020EA6CB141A66F415E09928BDE18387521DE40F2142D4128889E2",
+    "checksum_matches_task04": true
+  },
+  "generated_figures": {
+    "price_distribution": "reports/figures/price_distribution.png",
+    "top_vehicle_brands": "reports/figures/top_vehicle_brands.png",
+    "year_vs_price": "reports/figures/year_vs_price.png",
+    "engine_vs_price": "reports/figures/engine_vs_price.png",
+    "fuel_type_vs_price": "reports/figures/fuel_type_vs_price.png",
+    "transmission_vs_price": "reports/figures/transmission_vs_price.png",
+    "numerical_correlation": "reports/figures/numerical_correlation.png"
+  }
+}
