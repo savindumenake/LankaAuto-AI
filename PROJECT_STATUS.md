@@ -3,7 +3,7 @@
 **Project:** LankaAuto AI — Sri Lankan Used Vehicle Price Prediction System  
 **Module:** CM3720 Machine Learning (Individual Continuous Assessment)  
 **Last Updated:** 2026-12-06  
-**Current Phase:** Task 11 Complete (Model Persistence and Inference Pipeline Integration)
+**Current Phase:** Tasks 12–15 Complete (Streamlit Application Architecture, Price Estimator, Model Performance Dashboard, Integration & Testing)
 
 ---
 
@@ -105,6 +105,15 @@
 - Authored `reports/inference_report.md` and `reports/deployment_readiness.md` (documenting `5.37 MiB` CatBoost artifact, minimal deployment bundle, Streamlit Community Cloud artifact distribution options, and governance blockers).
 - Added focused unit & integration tests in `tests/test_input_validation.py` and `tests/test_inference.py`; full `pytest` suite passed (`30 passed`).
 
+### Tasks 12–15: Streamlit Application Development, Integration, and Testing
+- Configured restrained navy/white/neutral theme in `.streamlit/config.toml` and implemented modular Streamlit UI (`app.py`, `ui/components.py`, `ui/overview.py`, `ui/price_estimator.py`, `ui/model_performance.py`, `ui/dataset_methodology.py`).
+- Integrated all 11 canonical prediction features with dependent brand→model selection, custom/unseen entry support, explicit `"Estimate Listing Price"` action calling `src.inference.predict_vehicle_price()`, training coverage banners (`Common`/`Rare`/`Unseen`), and mandatory historical & unverified-unit disclaimers.
+- Built Model Performance Dashboard from verified `reports/model_metrics.json`, `reports/tuning_results.json`, and 5 evaluation PNG charts, including seen/rare/unseen subgroup metrics and secondary chronological evaluation caveats.
+- Built Dataset & Methodology page documenting provenance, cleaning reconciliation, removed deterministic mileage, 11-feature schema, group-aware splits (`6,440` / `1,406` / `1,427`), and 4 aggregate EDA charts (zero row-level exposure).
+- Added 6 Streamlit `AppTest` & currency-formatting tests in `tests/test_app.py`; full `pytest` suite passed (`36 passed`) and live HTTP smoke test returned `200 ok`.
+- Updated UI display formatting to show Sri Lankan Rupees (`prediction × 100,000`, e.g., `LKR 7,869,160`) prominently with equivalent `Lakhs` (`78.69 Lakhs`) underneath and the disclosure `"Currency conversion assumes the source dataset expresses prices in LKR lakhs."`, while preserving original model outputs, datasets, R², and MAPE unchanged.
+- Authored `reports/application_report.md` and updated `README.md`, `PROJECT_STATUS.md`, and `reports/deployment_readiness.md`.
+
 ---
 
 ## 2. Technical Decisions
@@ -141,6 +150,8 @@
 | Full Test Suite (`pytest`, Tasks 07–10) | Passed | `24 passed in 11.74s` across all 7 test modules |
 | Inference Pipeline & CLI Smoke Test (Task 11) | Passed | `python -m src.coverage_metadata` & `python -m src.inference --demo` passed all 4 checks; predictions verified equivalent to direct CatBoost load; zero CSV runtime dependency |
 | Full Test Suite (`pytest`, Task 11) | Passed | `30 passed` across all 9 test modules |
+| Streamlit Application Integration (`AppTest` + HTTP, Tasks 12–15) | Passed | `tests/test_app.py` (5/5 `AppTest` cases passed: 4 pages, CTA, dependent selectors, real prediction, cache reuse, unseen/invalid/missing-model handling); live HTTP `/_stcore/health` and `/` returned `200` |
+| Full Test Suite (`pytest`, Tasks 12–15) | Passed | `35 passed in 22.19s` across all 10 test modules |
 
 ---
 
@@ -154,10 +165,10 @@
 - **Historical Listing Scope:** Listings cover `2024-12-03` to `2025-02-05` (`64` days) and represent seller-posted asking prices rather than current transaction prices.
 
 ### Pending Work
-- Tasks 12–15: Streamlit application development and integration (`app.py`), UI input controls backed by `src/inference.py` and coverage warnings, model performance display, end-to-end UI tests, and Streamlit Community Cloud deployment.
+- Tasks 16–18: Dataset publishing governance review and public deployment to Streamlit Community Cloud (deciding artifact distribution for `models/catboost_model.cbm` and `models/training_coverage.json`), plus final manual desktop/mobile browser check.
 
 ---
 
 ## 5. Next Task
 
-**Next Milestone — Tasks 12–15 (Pending User Instruction):** Streamlit Application Development, Inference Integration, End-to-End Testing, and Deployment Preparation for Streamlit Community Cloud. Do not proceed until explicitly instructed.
+**Next Milestone — Tasks 16–18 (Pending User Instruction):** Dataset Publishing Governance Review and Public Deployment to Streamlit Community Cloud. Do not proceed until explicitly instructed.

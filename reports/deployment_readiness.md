@@ -31,12 +31,12 @@
 
 For Streamlit Community Cloud deployment (Tasks 12–15), the application needs ONLY:
 
-- `app.py` (Streamlit UI entry point)
-- `requirements.txt`
+- `app.py`, `.streamlit/config.toml`, `requirements.txt`
+- `ui/__init__.py`, `ui/components.py`, `ui/overview.py`, `ui/price_estimator.py`, `ui/model_performance.py`, `ui/dataset_methodology.py`
 - `src/__init__.py`, `src/feature_engineering.py`, `src/training_utils.py`, `src/input_validation.py`, `src/coverage_metadata.py`, `src/model_loader.py`, `src/inference.py`
 - `models/feature_schema.json`, `models/model_metadata.json`
 - `models/catboost_model.cbm` (~5.37 MiB) and `models/training_coverage.json` *(subject to artifact distribution & licensing review below)*
-- Optional read-only display artifacts: `reports/model_metrics.json` and evaluation PNGs in `reports/figures/`
+- Read-only dashboard display artifacts: `reports/preprocessing_metrics.json`, `reports/data_split_metrics.json`, `reports/model_metrics.json`, `reports/tuning_results.json`, and `reports/figures/*.png`
 
 Raw datasets (`data/raw/*`), processed splits (`data/processed/*`), training scripts, and unit tests are **not** required at runtime.
 
@@ -59,4 +59,4 @@ Because `models/catboost_model.cbm` (~5.37 MiB) and `models/training_coverage.js
 
 1. **Upstream Redistribution Review:** Original marketplace (Ikman.lk / Riyasewana.com) terms of service have not been independently verified; trained models and derived category lists must not be assumed automatically free of redistribution concerns without review.
 2. **Unverified Price Unit:** The UI must display predictions strictly in `"original dataset units"` (not LKR/lakhs) unless publisher confirmation is obtained.
-3. **Streamlit UI Integration Pending:** `app.py` is still the Task 01 placeholder; full UI integration occurs in Tasks 12–15.
+3. **Public Deployment Pending (Tasks 16–18):** The 4-page Streamlit application (`app.py` + `ui/`) is implemented and verified locally (`35` pytest tests passing), but has not yet been publicly deployed to Streamlit Community Cloud.

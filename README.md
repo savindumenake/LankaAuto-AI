@@ -50,7 +50,14 @@ All models were selected strictly on the validation set (`n = 1,406`, primary me
 
 ```text
 LankaAuto-AI/
-├── .streamlit/          # Streamlit configuration (secrets excluded from Git)
+├── .streamlit/
+│   └── config.toml                    # Restrained navy/white/neutral Streamlit theme
+├── ui/
+│   ├── components.py                  # Cached artifact loaders and shared UI helpers
+│   ├── overview.py                    # Overview page with verified KPIs and workflow
+│   ├── price_estimator.py             # 11-feature Price Estimator backed by src.inference
+│   ├── model_performance.py           # Held-out test, subgroup, and chronological dashboard
+│   └── dataset_methodology.py         # Provenance, cleaning, group splits, and EDA highlights
 ├── data/
 │   ├── raw/                     # Raw datasets (excluded from Git via .gitignore)
 │   ├── processed/               # Processed datasets (excluded from Git until verified)
@@ -78,7 +85,8 @@ LankaAuto-AI/
 │   ├── model_metrics.json             # Tasks 07–10 machine-readable metrics
 │   ├── tuning_results.json            # Task 09 bounded hyperparameter tuning trials
 │   ├── inference_report.md            # Task 11 inference contract and smoke-test report
-│   └── deployment_readiness.md        # Task 11 Streamlit Cloud deployment readiness review
+│   ├── deployment_readiness.md        # Tasks 11/15 Streamlit Cloud deployment readiness review
+│   └── application_report.md          # Tasks 12–15 Streamlit application implementation report
 ├── src/
 │   ├── data_audit.py                  # Reproducible Task 03 dataset quality audit
 │   ├── preprocessing.py               # Reproducible Task 04 data cleaning pipeline
@@ -104,8 +112,9 @@ LankaAuto-AI/
 │   ├── test_model_training.py         # Unit tests for training, transforms, and reload
 │   ├── test_model_evaluation.py       # Unit tests for metrics, group isolation, and subgroups
 │   ├── test_input_validation.py       # Unit tests for Task 11 input validation contract
-│   └── test_inference.py              # Unit & integration tests for loader, coverage, inference
-├── app.py               # Streamlit application entry point
+│   ├── test_inference.py              # Unit & integration tests for loader, coverage, inference
+│   └── test_app.py                    # Tasks 12–15 Streamlit AppTest integration tests
+├── app.py               # Streamlit multi-page application entry point
 ├── PROJECT_STATUS.md    # Incremental task progress and validation log
 ├── README.md            # Project documentation
 ├── requirements.txt     # Direct project dependencies
@@ -165,8 +174,8 @@ streamlit run app.py
 
 ## Current Limitations
 
-- **Development Stage:** Tasks 01–11 are complete (data engineering, EDA, leakage-aware splitting, model training/tuning/evaluation, and verified inference pipeline). Streamlit prediction UI integration (Tasks 12–15) has not started; `app.py` remains the placeholder status page.
+- **Development Stage:** Tasks 01–15 are complete (data engineering, EDA, leakage-aware splitting, model training/tuning/evaluation, verified inference pipeline, and the 4-page Streamlit application). Public deployment to Streamlit Community Cloud (Tasks 16–18) has not started.
 - **Historical Listing Prices Only:** Listings span `2024-12-03` to `2025-02-05` (`64` days) and represent seller-posted asking prices rather than current 2026 market transaction prices.
 - **No Genuine Odometer Mileage:** `Millage(KM)` was excluded because it was an exact deterministic function of `YOM` (`(2025 - YOM) * 11,000`, `r = -1.0`).
-- **Unseen Rare Models:** `10.23%` of test rows contain `brand_model` pairs unseen in the 7,846-row refit training set (CatBoost MAE `11.51` vs `5.56` on seen models); `src/inference.py` emits explicit `rare` / `unseen` coverage warnings without fabricating confidence scores.
-- **Dataset & Deployment Governance:** Upstream redistribution permissions from Ikman.lk and Riyasewana.com remain unverified, so raw/processed CSVs, binary model files (`models/catboost_model.cbm`), and `models/training_coverage.json` stay excluded from Git. See `reports/deployment_readiness.md` for Streamlit Community Cloud distribution options. `price` units remain unverified and unconverted.
+- **Unseen Rare Models:** `10.23%` of test rows contain `brand_model` pairs unseen in the 7,846-row refit training set (CatBoost MAE `11.51` vs `5.56` on seen models); the Price Estimator emits explicit `Rare` / `Unseen` coverage warnings without fabricating confidence scores.
+- **Dataset & Deployment Governance:** Upstream redistribution permissions from Ikman.lk and Riyasewana.com remain unverified, so raw/processed CSVs, binary model files (`models/catboost_model.cbm`), and `models/training_coverage.json` stay excluded from Git. See `reports/deployment_readiness.md` for Streamlit Community Cloud artifact distribution options. Model outputs remain on the original dataset scale; UI display converts values to LKR (`× 100,000`) and Lakhs under the documented working assumption that source prices are in LKR lakhs (pending publisher confirmation).
