@@ -9,7 +9,7 @@
 **Suggested Subdomain:** `lankaauto-ai`  
 **Deployment Portal:** https://share.streamlit.io/
 
-> **Governance Gate:** Public deployment is **NOT** yet live. Before pushing `models/catboost_model.cbm` and `models/training_coverage.json` to GitHub, confirm distribution clearance under `reports/dataset_publication_review.md`. Neither repository-owner nor lecturer approval independently grants third-party website redistribution rights.
+> **Deployment & Governance Notice:** On `2026-12-06`, the project owner elected to proceed with academic Streamlit Community Cloud deployment using `models/catboost_model.cbm` and `models/training_coverage.json`, acknowledging that upstream marketplace (Ikman.lk / Riyasewana.com) redistribution rights remain unverified and no third-party legal clearance has been obtained. Raw and processed CSV datasets remain strictly excluded from Git. The application is **not yet publicly deployed** until the manual Git push and Streamlit Cloud launch steps below are completed.
 
 ---
 
@@ -38,8 +38,8 @@ Zero Windows-specific packages; verified compatible with Python `3.12.7`:
 - **UI Package (6):** `ui/__init__.py`, `ui/components.py`, `ui/overview.py`, `ui/price_estimator.py`, `ui/model_performance.py`, `ui/dataset_methodology.py`
 - **Inference Source (7):** `src/__init__.py`, `src/feature_engineering.py`, `src/training_utils.py`, `src/input_validation.py`, `src/coverage_metadata.py`, `src/model_loader.py`, `src/inference.py`
 - **Model & Schema Artifacts (4):**
-  - `models/catboost_model.cbm` (`5,626,500` bytes / `5.37 MiB`, SHA-256: `301868837DCC9369FE39B375D7A55F5606A4F2894375D1B34401119CB22AA905`) *(currently ignored)*
-  - `models/training_coverage.json` (`82,816` bytes / `80.9 KiB`, SHA-256: `1DD91096A07BF59BFAA145021B0FE288F32B0F00326F3C5CABF739E2FFBFB8A3`) *(currently ignored)*
+  - `models/catboost_model.cbm` (`5,626,500` bytes / `5.37 MiB`, SHA-256: `301868837DCC9369FE39B375D7A55F5606A4F2894375D1B34401119CB22AA905`) *(allowed via `.gitignore`)*
+  - `models/training_coverage.json` (`82,816` bytes / `80.9 KiB`, SHA-256: `1DD91096A07BF59BFAA145021B0FE288F32B0F00326F3C5CABF739E2FFBFB8A3`) *(allowed via `.gitignore`)*
   - `models/feature_schema.json` (`6,669` bytes, SHA-256: `6BD3808D03CB6F00C715E4FF7D471B412D4824D71C34919DA474BB3896BE919B`)
   - `models/model_metadata.json` (`3,964` bytes, SHA-256: `336D2A8A8AE1B57779467767B58DAFFD75C50ADA54B45EAD86CA9EEF7903B470`)
 - **Read-Only Display Metrics & Charts (16):** `reports/preprocessing_metrics.json`, `reports/data_split_metrics.json`, `reports/model_metrics.json`, `reports/tuning_results.json`, and 12 aggregate PNG charts under `reports/figures/`.
